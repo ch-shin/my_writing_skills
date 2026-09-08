@@ -1,0 +1,331 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{bias_1,bias_2,bias_inherit_1}
+\citation{CLIP_base}
+\newlabel{sec:abs}{{}{1}{}{noticebox.caption.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Label distribution mismatch example in zero-shot classification. In the Oxford-IIIT-Pet dataset, the ground-truth labels are uniformly distributed, while zero-shot models exhibit biased predictions toward certain classes. This bias is influenced by the distribution of labels in the pretraining task.\relax }}{1}{figure.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:motivating_class_balance}{{1}{1}{Label distribution mismatch example in zero-shot classification. In the Oxford-IIIT-Pet dataset, the ground-truth labels are uniformly distributed, while zero-shot models exhibit biased predictions toward certain classes. This bias is influenced by the distribution of labels in the pretraining task.\relax }{figure.caption.2}{}}
+\citation{CLIP_base}
+\citation{wei2021finetuned,liu2023visual}
+\citation{peyre2019computational,santambrogio2015optimal}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and Problem Formulation}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Background}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Zero-shot Models.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Optimal Transport.}{2}{section*.4}\protected@file@percent }
+\citation{lipton2018detectingbbse,azizzadenesheli2019regularizedrlls,garg2020unifiedmlls}
+\citation{alexandari2020maximum}
+\citation{tachet2020domain}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces \textsc  {OTTER}\relax }}{3}{algorithm.1}\protected@file@percent }
+\newlabel{alg:main}{{1}{3}{\SYSNAME \relax }{algorithm.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Distribution and Label Shifts.}{3}{section*.5}\protected@file@percent }
+\newlabel{eq:label_shift_1}{{2.1}{3}{Distribution and Label Shifts}{section*.5}{}}
+\newlabel{eq:label_shift_2}{{2.1}{3}{Distribution and Label Shifts}{section*.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Problem Formulation}{3}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Proposed Framework}{3}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{3}{Proposed Framework}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Example.}{3}{section*.6}\protected@file@percent }
+\citation{zhu2024generalized}
+\@writefile{toc}{\contentsline {paragraph}{Extension to Online Predictions}{4}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Theoretical Results}{4}{section.4}\protected@file@percent }
+\newlabel{sec:theoretical_results}{{4}{4}{Theoretical Results}{section.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Classification as optimal transport.}{4}{section*.8}\protected@file@percent }
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem\nobreakspace  {}4.1\else \numberline {4.1}Theorem\fi }{4}{theorem.4.1}\protected@file@percent }
+\newlabel{thm:classification_as_ot}{{4.1}{4}{}{theorem.4.1}{}}
+\citation{robinson1973bounds}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Label Shift Invariance}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem\nobreakspace  {}4.2\else \numberline {4.2}Theorem\fi }{5}{theorem.4.2}\protected@file@percent }
+\newlabel{thm:label_shift_invariance}{{4.2}{5}{}{theorem.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}General Perturbation Sensitivity}{5}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:perturbTheory}{{4.2}{5}{General Perturbation Sensitivity}{subsection.4.2}{}}
+\newlabel{eq: LP_primal}{{1}{5}{General Perturbation Sensitivity}{equation.4.1}{}}
+\citation{hoffman1952approximate}
+\citation{CLIP_base}
+\citation{devlin2018bert}
+\citation{liusie2023mitigating}
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem\nobreakspace  {}4.3\else \numberline {4.3}Theorem\fi }{6}{theorem.4.3}\protected@file@percent }
+\newlabel{thm:perturbation_bound}{{4.3}{6}{}{theorem.4.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Effectiveness of R-\textsc  {OTTER}}{6}{subsection.4.3}\protected@file@percent }
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem\nobreakspace  {}4.4\else \numberline {4.4}Theorem\fi }{6}{theorem.4.4}\protected@file@percent }
+\newlabel{thm:rotter}{{4.4}{6}{}{theorem.4.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experiments}{6}{section.5}\protected@file@percent }
+\newlabel{sec:experiments}{{5}{6}{Experiments}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Real Data Experiments}{6}{subsection.5.1}\protected@file@percent }
+\newlabel{subsec:exp_real}{{5.1}{6}{Real Data Experiments}{subsection.5.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Accuracy (\%) in zero-shot image classification (ViT-B/16) and text classification (BERT). We use the true label distribution as the label distribution specification. The numbers in parentheses for Prior Matching represent the standard deviation of 10 different samplings of the validation set. $\textsc  {OTTER}$ produces improvements nearly across-the-board, with an average lift of 4.9\% in image classification and 15.5\% in text classification, outperforming prior matching in almost all cases.\relax }}{7}{table.caption.9}\protected@file@percent }
+\newlabel{tab:exp1_true_balance_img}{{1}{7}{Accuracy (\%) in zero-shot image classification (ViT-B/16) and text classification (BERT). We use the true label distribution as the label distribution specification. The numbers in parentheses for Prior Matching represent the standard deviation of 10 different samplings of the validation set. $\SYSNAME $ produces improvements nearly across-the-board, with an average lift of 4.9\% in image classification and 15.5\% in text classification, outperforming prior matching in almost all cases.\relax }{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Synthetic Experiments}{7}{subsection.5.2}\protected@file@percent }
+\newlabel{subsec:synthetic_exp}{{5.2}{7}{Synthetic Experiments}{subsection.5.2}{}}
+\citation{lipton2018detectingbbse,azizzadenesheli2019regularizedrlls,garg2020unifiedmlls}
+\citation{lipton2018detectingbbse}
+\newlabel{fig:synthetic-score-perturbation}{{2a}{8}{Prediction accuracy changes with perturbed confidence score.\relax }{figure.caption.10}{}}
+\newlabel{sub@fig:synthetic-score-perturbation}{{a}{8}{Prediction accuracy changes with perturbed confidence score.\relax }{figure.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Synthetic experiment results. X-axis represents total variation distance between the source and the target distribution, describing label shift severity. Y-axis represents prediction accuracy. Curves represent different methods and noise levels. Our approaches dramatically outperform the baseline at higher mismatch levels.\relax }}{8}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:synthetic}{{2}{8}{Synthetic experiment results. X-axis represents total variation distance between the source and the target distribution, describing label shift severity. Y-axis represents prediction accuracy. Curves represent different methods and noise levels. Our approaches dramatically outperform the baseline at higher mismatch levels.\relax }{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Few-shot adaptation with label distribution estimation}{8}{subsection.5.3}\protected@file@percent }
+\newlabel{subsubsec:exp2_fewshot}{{5.3}{8}{Few-shot adaptation with label distribution estimation}{subsection.5.3}{}}
+\newlabel{fig:bbse-estimation-error}{{3a}{8}{BBSE estimation error\relax }{figure.caption.12}{}}
+\newlabel{sub@fig:bbse-estimation-error}{{a}{8}{BBSE estimation error\relax }{figure.caption.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Ablation on the number of samples in few-shot learning. In (a), BBSE estimates become more precise as the number of samples increases, and OTTER accuracy improves in (b). Combining OTTER with linear probing consistently improves accuracy. \relax }}{8}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:num_sample_ablation_main}{{4}{8}{Ablation on the number of samples in few-shot learning. In (a), BBSE estimates become more precise as the number of samples increases, and OTTER accuracy improves in (b). Combining OTTER with linear probing consistently improves accuracy. \relax }{figure.caption.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Accuracy (\%) with $\textsc  {OTTER}$ combined with class balance estimation. ZS BBSE denotes BBSE label distribution estimation based on zero-shot prediction scores, and LP BBSE denotes BBSE label distribution estimation based on linear probing prediction scores. We report the mean of 10 different random samplings of the validation set. $\textsc  {OTTER}$ produces moderate improvements when combined with linear probing in image classification tasks. In text classification tasks, $\textsc  {OTTER}$ significantly improves accuracy, up to 15.1\%, even with noisy label distribution estimation.\relax }}{9}{table.caption.11}\protected@file@percent }
+\newlabel{tab:exp2_fewshot_full}{{2}{9}{Accuracy (\%) with $\SYSNAME $ combined with class balance estimation. ZS BBSE denotes BBSE label distribution estimation based on zero-shot prediction scores, and LP BBSE denotes BBSE label distribution estimation based on linear probing prediction scores. We report the mean of 10 different random samplings of the validation set. $\SYSNAME $ produces moderate improvements when combined with linear probing in image classification tasks. In text classification tasks, $\SYSNAME $ significantly improves accuracy, up to 15.1\%, even with noisy label distribution estimation.\relax }{table.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Zero-shot prediction improvement with class hierarchy}{9}{subsection.5.4}\protected@file@percent }
+\newlabel{subsubsec:exp_hierarchy}{{5.4}{9}{Zero-shot prediction improvement with class hierarchy}{subsection.5.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Accuracy (\%) with hierarchical $\textsc  {OTTER}$ (H-$\textsc  {OTTER}$). (H-$\textsc  {OTTER}$) yields additional improvements over $\textsc  {OTTER}$, up to 5.1\%, using the hierarchy information of labels.\relax }}{9}{table.caption.13}\protected@file@percent }
+\newlabel{tab:exp3_hotter}{{3}{9}{Accuracy (\%) with hierarchical $\SYSNAME $ (H-$\SYSNAME $). (H-$\SYSNAME $) yields additional improvements over $\SYSNAME $, up to 5.1\%, using the hierarchy information of labels.\relax }{table.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Effectiveness of R-\textsc  {OTTER}}{9}{subsection.5.5}\protected@file@percent }
+\newlabel{subsubsec:exp_rotter}{{5.5}{9}{Effectiveness of \ROTTER }{subsection.5.5}{}}
+\citation{zheng2023selectionbias1,dalvidiscovering,choi2024selectionbias2,wei2024selectionbias3}
+\citation{zheng2023selectionbias1}
+\citation{hendrycks2020mmlu}
+\citation{clark2018arcchallenge}
+\citation{talmor2019csqa}
+\citation{touvron2023llama}
+\citation{vicuna2023}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Accuracy (\%) of naive zero-shot, \textsc  {OTTER}, and R-\textsc  {OTTER}\ in zero-shot image classification (ViT-B/16)\relax }}{10}{table.caption.16}\protected@file@percent }
+\newlabel{tab:exp6_rotter}{{4}{10}{Accuracy (\%) of naive zero-shot, \OTTER , and \ROTTER \ in zero-shot image classification (ViT-B/16)\relax }{table.caption.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Mitigation of selection bias via \textsc  {OTTER}.\relax }}{10}{table.caption.19}\protected@file@percent }
+\newlabel{tab:selection_bias}{{5}{10}{Mitigation of selection bias via \SYSNAME .\relax }{table.caption.19}{}}
+\@writefile{toc}{\contentsline {paragraph}{Setup and Procedure.}{10}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Results.}{10}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Mitigating selection bias in LLM multiple-choice questions}{10}{subsection.5.6}\protected@file@percent }
+\newlabel{subsec:exp_selection_bias}{{5.6}{10}{Mitigating selection bias in LLM multiple-choice questions}{subsection.5.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Setup and Procedure.}{10}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Results.}{10}{table.caption.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{10}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{10}{Conclusion}{section.6}{}}
+\bibdata{main}
+\bibcite{adila2023zero}{{1}{2023}{{Adila et~al.}}{{Adila, Shin, Cai, and Sala}}}
+\bibcite{bias_inherit_1}{{2}{2021}{{Agarwal et~al.}}{{Agarwal, Krueger, Clark, Radford, Kim, and Brundage}}}
+\bibcite{alexandari2020maximum}{{3}{2020}{{Alexandari et~al.}}{{Alexandari, Kundaje, and Shrikumar}}}
+\bibcite{an2023more}{{4}{2023}{{An et~al.}}{{An, Zhu, Panaitescu-Liess, Mummadi, and Huang}}}
+\bibcite{aze2002sensitivity}{{5}{2002}{{Az{\'e} and Corvellec}}{{}}}
+\bibcite{azizzadenesheli2019regularizedrlls}{{6}{2019}{{Azizzadenesheli et~al.}}{{Azizzadenesheli, Liu, Yang, and Anandkumar}}}
+\bibcite{dataset_civilcomments}{{7}{2019}{{Borkan et~al.}}{{Borkan, Dixon, Sorensen, Thain, and Vasserman}}}
+\bibcite{dataset_food101}{{8}{2014}{{Bossard et~al.}}{{Bossard, Guillaumin, and Van~Gool}}}
+\bibcite{chang2022unified}{{9}{2022}{{Chang et~al.}}{{Chang, Shi, Tuan, and Wang}}}
+\bibcite{chawla2002smote}{{10}{2002}{{Chawla et~al.}}{{Chawla, Bowyer, Hall, and Kegelmeyer}}}
+\bibcite{vicuna2023}{{11}{2023}{{Chiang et~al.}}{{Chiang, Li, Lin, Sheng, Wu, Zhang, Zheng, Zhuang, Zhuang, Gonzalez, Stoica, and Xing}}}
+\bibcite{choi2024selectionbias2}{{12}{2024}{{Choi et~al.}}{{Choi, Xu, Xue, Eckman, and Reddy}}}
+\bibcite{chuang2023debiasing}{{13}{2023}{{Chuang et~al.}}{{Chuang, Jampani, Li, Torralba, and Jegelka}}}
+\bibcite{dataset_dtd}{{14}{2014}{{Cimpoi et~al.}}{{Cimpoi, Maji, Kokkinos, Mohamed, and Vedaldi}}}
+\bibcite{clark2018arcchallenge}{{15}{2018}{{Clark et~al.}}{{Clark, Cowhey, Etzioni, Khot, Sabharwal, Schoenick, and Tafjord}}}
+\bibcite{dataset_stl10}{{16}{2011}{{Coates et~al.}}{{Coates, Ng, and Lee}}}
+\bibcite{dalvidiscovering}{{17}{}{{Dalvi et~al.}}{{Dalvi, Khan, Alam, Durrani, Xu, and Sajjad}}}
+\bibcite{dataset_imagenet}{{18}{2009}{{Deng et~al.}}{{Deng, Dong, Socher, Li, Li, and Fei-Fei}}}
+\bibcite{devlin2018bert}{{19}{2018}{{Devlin et~al.}}{{Devlin, Chang, Lee, and Toutanova}}}
+\bibcite{dataset_gender_bias1}{{20}{2020}{{Dinan et~al.}}{{Dinan, Fan, Wu, Weston, Kiela, and Williams}}}
+\bibcite{bias_1}{{21}{2018}{{Dixon et~al.}}{{Dixon, Li, Sorensen, Thain, and Vasserman}}}
+\bibcite{dataset_caltech101}{{22}{2006}{{Fei-Fei et~al.}}{{Fei-Fei, Fergus, and Perona}}}
+\bibcite{fernandez2018learning}{{23}{2018}{{Fern{\'a}ndez et~al.}}{{Fern{\'a}ndez, Garc{\'\i }a, Galar, Prati, Krawczyk, and Herrera}}}
+\bibcite{garg2020unifiedmlls}{{24}{2020}{{Garg et~al.}}{{Garg, Wu, Balakrishnan, and Lipton}}}
+\bibcite{dataset_caltech256}{{25}{2007}{{Griffin et~al.}}{{Griffin, Holub, and Perona}}}
+\bibcite{guo2022learning}{{26}{2022}{{Guo et~al.}}{{Guo, Li, Zhao, Zhou, Zha, et~al.}}}
+\bibcite{dataset_eurosat}{{27}{2019}{{Helber et~al.}}{{Helber, Bischke, Dengel, and Borth}}}
+\bibcite{hendrycks2020mmlu}{{28}{2020}{{Hendrycks et~al.}}{{Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}}}
+\bibcite{dataset_imagenet-r}{{29}{2021}{{Hendrycks et~al.}}{{Hendrycks, Basart, Mu, Kadavath, Wang, Dorundo, Desai, Zhu, Parajuli, Guo, et~al.}}}
+\bibcite{hoffman1952approximate}{{30}{1952}{{Hoffman}}{{}}}
+\bibcite{kahana2022improvingclippr}{{31}{2022}{{Kahana et~al.}}{{Kahana, Cohen, and Hoshen}}}
+\bibcite{dataset_stanfordcar}{{32}{2013}{{Krause et~al.}}{{Krause, Stark, Deng, and Fei-Fei}}}
+\bibcite{dataset_cifar}{{33}{2009}{{Krizhevsky et~al.}}{{Krizhevsky, Hinton, et~al.}}}
+\bibcite{lipton2018detecting}{{34}{2018{}}{{Lipton et~al.}}{{Lipton, Wang, and Smola}}}
+\bibcite{lipton2018detectingbbse}{{35}{2018{}}{{Lipton et~al.}}{{Lipton, Wang, and Smola}}}
+\bibcite{liu2023visual}{{36}{2023}{{Liu et~al.}}{{Liu, Li, Wu, and Lee}}}
+\bibcite{liusie2023mitigating}{{37}{2023}{{Liusie et~al.}}{{Liusie, Manakul, and Gales}}}
+\bibcite{loshchilov2018adamw}{{38}{2018}{{Loshchilov and Hutter}}{{}}}
+\bibcite{mathew2021hatexplain}{{39}{2021}{{Mathew et~al.}}{{Mathew, Saha, Yimam, Biemann, Goyal, and Mukherjee}}}
+\bibcite{menon2022visual}{{40}{2022}{{Menon and Vondrick}}{{}}}
+\bibcite{amazon_data}{{41}{2019}{{Ni et~al.}}{{Ni, Li, and McAuley}}}
+\bibcite{dataset_flower102}{{42}{2008}{{Nilsback and Zisserman}}{{}}}
+\bibcite{novack2023chils}{{43}{2023}{{Novack et~al.}}{{Novack, McAuley, Lipton, and Garg}}}
+\bibcite{dataset_pet}{{44}{2012}{{Parkhi et~al.}}{{Parkhi, Vedaldi, Zisserman, and Jawahar}}}
+\bibcite{pena2021new}{{45}{2021}{{Pena et~al.}}{{Pena, Vera, and Zuluaga}}}
+\bibcite{pena2024easily}{{46}{2024}{{Pe{\~n}a}}{{}}}
+\bibcite{peng2021optimallongtail}{{47}{2021}{{Peng et~al.}}{{Peng, Sun, and Li}}}
+\bibcite{peyre2019computational}{{48}{2019}{{Peyr{\'e} et~al.}}{{Peyr{\'e}, Cuturi, et~al.}}}
+\bibcite{CLIP_base}{{49}{2021}{{Radford et~al.}}{{Radford, Kim, Hallacy, Ramesh, Goh, Agarwal, Sastry, Askell, Mishkin, Clark, et~al.}}}
+\bibcite{bert_embedder}{{50}{2019}{{Reimers and Gurevych}}{{}}}
+\bibcite{roberts2023geometry}{{51}{2023}{{Roberts et~al.}}{{Roberts, Li, Adila, Cromp, Huang, Zhao, and Sala}}}
+\bibcite{robinson1973bounds}{{52}{1973}{{Robinson}}{{}}}
+\bibcite{santambrogio2015optimal}{{53}{2015}{{Santambrogio}}{{}}}
+\bibcite{shi2024relative}{{54}{2024}{{Shi et~al.}}{{Shi, Zhen, Zhang, and Yan}}}
+\bibcite{tachet2020domain}{{55}{2020}{{Tachet~des Combes et~al.}}{{Tachet~des Combes, Zhao, Wang, and Gordon}}}
+\bibcite{tai2021sinkhorn}{{56}{2021}{{Tai et~al.}}{{Tai, Bailis, and Valiant}}}
+\bibcite{talmor2019csqa}{{57}{2019}{{Talmor et~al.}}{{Talmor, Herzig, Lourie, and Berant}}}
+\bibcite{thai2010cost}{{58}{2010}{{Thai-Nghe et~al.}}{{Thai-Nghe, Gantner, and Schmidt-Thieme}}}
+\bibcite{bias_2}{{59}{2011}{{Torralba and Efros}}{{}}}
+\bibcite{touvron2023llama}{{60}{2023}{{Touvron et~al.}}{{Touvron, Lavril, Izacard, Martinet, Lachaux, Lacroix, Rozi{\`e}re, Goyal, Hambro, Azhar, et~al.}}}
+\bibcite{dataset_cub}{{61}{2011}{{Wah et~al.}}{{Wah, Branson, Welinder, Perona, and Belongie}}}
+\bibcite{wang2022solar}{{62}{2022}{{Wang et~al.}}{{Wang, Xia, Li, Mao, Feng, Chen, and Zhao}}}
+\bibcite{dataset_imagenet-sketch}{{63}{2019}{{Wang et~al.}}{{Wang, Ge, Lipton, and Xing}}}
+\bibcite{wei2021finetuned}{{64}{2021}{{Wei et~al.}}{{Wei, Bosma, Zhao, Guu, Yu, Lester, Du, Dai, and Le}}}
+\bibcite{wei2024selectionbias3}{{65}{2024}{{Wei et~al.}}{{Wei, Wu, Huang, and Chen}}}
+\bibcite{xian2023fair}{{66}{2023}{{Xian et~al.}}{{Xian, Yin, and Zhao}}}
+\bibcite{dataset_sun397}{{67}{2010}{{Xiao et~al.}}{{Xiao, Hays, Ehinger, Oliva, and Torralba}}}
+\bibcite{zhang2024p}{{68}{2024}{{Zhang et~al.}}{{Zhang, Ren, and He}}}
+\bibcite{zheng2023selectionbias1}{{69}{2023}{{Zheng et~al.}}{{Zheng, Zhou, Meng, Zhou, and Huang}}}
+\bibcite{zhou2022learnprompt}{{70}{2022}{{Zhou et~al.}}{{Zhou, Yang, Loy, and Liu}}}
+\bibcite{zhu2024generalized}{{71}{2024}{{Zhu et~al.}}{{Zhu, Tang, Sun, and Zhang}}}
+\bibstyle{plainnat}
+\citation{liusie2023mitigating}
+\citation{lipton2018detectingbbse}
+\citation{chuang2023debiasing,adila2023zero}
+\citation{menon2022visual,novack2023chils,an2023more}
+\citation{roberts2023geometry}
+\citation{lipton2018detectingbbse,azizzadenesheli2019regularizedrlls,garg2020unifiedmlls}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Glossary}{16}{appendix.A}\protected@file@percent }
+\newlabel{appsec:glossary}{{A}{16}{Glossary}{appendix.A}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Glossary\relax }}{16}{table.caption.23}\protected@file@percent }
+\newlabel{tab:glossary}{{6}{16}{Glossary\relax }{table.caption.23}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Extended Related Work}{16}{appendix.B}\protected@file@percent }
+\newlabel{sec:related_works}{{B}{16}{Extended Related Work}{appendix.B}{}}
+\citation{liusie2023mitigating}
+\citation{kahana2022improvingclippr}
+\citation{tai2021sinkhorn}
+\citation{wang2022solar}
+\citation{zhang2024p}
+\citation{guo2022learning}
+\citation{shi2024relative}
+\citation{xian2023fair}
+\citation{peng2021optimallongtail}
+\citation{chang2022unified}
+\citation{fernandez2018learning}
+\citation{chawla2002smote}
+\citation{thai2010cost}
+\citation{liusie2023mitigating}
+\citation{loshchilov2018adamw}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Algorithm details}{17}{appendix.C}\protected@file@percent }
+\newlabel{appsec:algorithm_details}{{C}{17}{Algorithm details}{appendix.C}{}}
+\@writefile{toc}{\contentsline {paragraph}{Prior matching}{17}{section*.24}\protected@file@percent }
+\citation{lipton2018detectingbbse,azizzadenesheli2019regularizedrlls,garg2020unifiedmlls}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Black Box Shift Estimator (BBSE)\relax }}{18}{algorithm.2}\protected@file@percent }
+\newlabel{alg:bbse}{{2}{18}{Black Box Shift Estimator (BBSE)\relax }{algorithm.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Black Box Shift Estimation (BBSE)}{18}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {D}Theory details}{18}{appendix.D}\protected@file@percent }
+\newlabel{appsec:theory_details}{{D}{18}{Theory details}{appendix.D}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}Proof of Theorem \ref  {thm:classification_as_ot}}{18}{subsection.D.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Proof of Theorem \ref  {thm:label_shift_invariance}}{18}{subsection.D.2}\protected@file@percent }
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem\nobreakspace  {}D.1\else \numberline {D.1}Theorem\fi }{18}{theorem.D.1}\protected@file@percent }
+\newlabel{thm:invariant_col_perturb}{{D.1}{18}{}{theorem.D.1}{}}
+\citation{robinson1973bounds}
+\citation{robinson1973bounds}
+\@writefile{loe}{\contentsline {corollary}{\ifthmt@listswap Corollary\nobreakspace  {}D.2\else \numberline {D.2}Corollary\fi }{19}{corollary.D.2}\protected@file@percent }
+\newlabel{cor:invariance_ot}{{D.2}{19}{}{corollary.D.2}{}}
+\citation{hoffman1952approximate}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.3}Proof of Theorem \ref  {thm:perturbation_bound}}{20}{subsection.D.3}\protected@file@percent }
+\@writefile{loe}{\contentsline {lemma}{\ifthmt@listswap Lemma\nobreakspace  {}D.3\else \numberline {D.3}Lemma\fi \thmtformatoptarg {\cite  {robinson1973bounds}, Corollary 3.1.}}{20}{lemma.D.3}\protected@file@percent }
+\newlabel{thm:imported}{{D.3}{20}{\cite {robinson1973bounds}, Corollary 3.1}{lemma.D.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Proof of Theorem \ref  {thm:perturbation_bound}}{20}{section*.26}\protected@file@percent }
+\citation{robinson1973bounds}
+\citation{aze2002sensitivity,pena2021new,pena2024easily}
+\citation{robinson1973bounds}
+\citation{lipton2018detectingbbse,azizzadenesheli2019regularizedrlls,garg2020unifiedmlls}
+\citation{lipton2018detecting}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.4}Bounding label distribution estimation errors in few-shot learning}{21}{subsection.D.4}\protected@file@percent }
+\@writefile{loe}{\contentsline {lemma}{\ifthmt@listswap Lemma\nobreakspace  {}D.4\else \numberline {D.4}Lemma\fi }{21}{lemma.D.4}\protected@file@percent }
+\newlabel{lem:cb_sample_complexity}{{D.4}{21}{}{lemma.D.4}{}}
+\@writefile{loe}{\contentsline {lemma}{\ifthmt@listswap Lemma\nobreakspace  {}D.5\else \numberline {D.5}Lemma\fi }{21}{lemma.D.5}\protected@file@percent }
+\newlabel{lem:lipton}{{D.5}{21}{}{lemma.D.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.5}Bounding the perturbation on cost matrix}{22}{subsection.D.5}\protected@file@percent }
+\@writefile{loe}{\contentsline {lemma}{\ifthmt@listswap Lemma\nobreakspace  {}D.6\else \numberline {D.6}Lemma\fi }{22}{lemma.D.6}\protected@file@percent }
+\newlabel{lem:deltac}{{D.6}{22}{}{lemma.D.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.6}Proof of Theorem \ref  {thm:rotter}}{23}{subsection.D.6}\protected@file@percent }
+\newlabel{appsubsec:rotter_proof}{{D.6}{23}{Proof of Theorem \ref {thm:rotter}}{subsection.D.6}{}}
+\citation{dataset_cifar}
+\citation{dataset_caltech101}
+\citation{dataset_caltech256}
+\citation{dataset_food101}
+\citation{dataset_stl10}
+\citation{dataset_sun397}
+\citation{dataset_flower102}
+\citation{dataset_eurosat}
+\citation{dataset_pet}
+\citation{dataset_stanfordcar}
+\citation{dataset_dtd}
+\citation{dataset_cub}
+\citation{dataset_imagenet}
+\citation{dataset_imagenet-r}
+\citation{dataset_imagenet-sketch}
+\citation{amazon_data}
+\citation{dataset_gender_bias1}
+\citation{dataset_civilcomments}
+\citation{mathew2021hatexplain}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Statistics of the test dataset in each task. Class imbalance is measured by $\cfrac {\qopname  \relax m{max}_{j\in [K]}P_t(Y=j)}{\qopname  \relax m{min}_{j\in [K]}P_t(Y=j)}$.\relax }}{24}{table.caption.29}\protected@file@percent }
+\newlabel{tab:data_imbalance}{{7}{24}{Statistics of the test dataset in each task. Class imbalance is measured by $\cfrac {\max _{j\in [K]}P_t(Y=j)}{\min _{j\in [K]}P_t(Y=j)}$.\relax }{table.caption.29}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Experiment details}{24}{appendix.E}\protected@file@percent }
+\newlabel{appsec:experiment_details}{{E}{24}{Experiment details}{appendix.E}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.1}Datasets}{24}{subsection.E.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Zeroshot image classification datasets}{24}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Zeroshot text classification datasets}{24}{section*.28}\protected@file@percent }
+\citation{CLIP_base}
+\citation{bert_embedder}
+\citation{kahana2022improvingclippr}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces CLIP Zero-shot image classification accuracy (\%)\relax }}{25}{table.caption.33}\protected@file@percent }
+\newlabel{tab:exp_true_cb_img}{{8}{25}{CLIP Zero-shot image classification accuracy (\%)\relax }{table.caption.33}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.2}Zero-shot classification setup}{25}{subsection.E.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Image zero-shot classification}{25}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Text zero-shot classification}{25}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.3}Detailed experiment results of Section \ref  {subsec:exp_real}}{25}{subsection.E.3}\protected@file@percent }
+\newlabel{appsec:exp1_exact_prior}{{E.3}{25}{Detailed experiment results of Section \ref {subsec:exp_real}}{subsection.E.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ablation on zero-shot models}{25}{section*.32}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces CLIP Zero-shot image classification accuracy (\%) continued.\relax }}{26}{table.caption.34}\protected@file@percent }
+\newlabel{tab:exp_true_cb_img2}{{9}{26}{CLIP Zero-shot image classification accuracy (\%) continued.\relax }{table.caption.34}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Text embedding zero-shot classification mean accuracy and standard deviation (\%)\relax }}{26}{table.caption.35}\protected@file@percent }
+\newlabel{tab:exp1_true_balance_txt_full}{{10}{26}{Text embedding zero-shot classification mean accuracy and standard deviation (\%)\relax }{table.caption.35}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ablation on the class balance specification}{26}{section*.36}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Ablation experiment on the class balance specification. X-axis represents the total variation distance between the class specification true class balance $P_t(Y)$ and $\hat  {P}_t(Y)$. Y-axis represents accuracy. ViT-B/16 is used as the image zero-shot classifier, and BERT is used as the text zero-shot classifier.\relax }}{27}{figure.caption.37}\protected@file@percent }
+\newlabel{fig:exp01_semisynthetic_cb}{{5}{27}{Ablation experiment on the class balance specification. X-axis represents the total variation distance between the class specification true class balance $P_t(Y)$ and $\hat {P}_t(Y)$. Y-axis represents accuracy. ViT-B/16 is used as the image zero-shot classifier, and BERT is used as the text zero-shot classifier.\relax }{figure.caption.37}{}}
+\@writefile{toc}{\contentsline {paragraph}{Inference time comparison}{27}{section*.38}\protected@file@percent }
+\citation{zhou2022learnprompt,menon2022visual}
+\citation{menon2022visual}
+\citation{menon2022visual}
+\citation{menon2022visual}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Inference time comparison with pre-computed embeddings (in seconds).\relax }}{28}{table.caption.39}\protected@file@percent }
+\newlabel{tab:time_comparison}{{11}{28}{Inference time comparison with pre-computed embeddings (in seconds).\relax }{table.caption.39}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Accuracy in the prompt-enhanced zero-shot classification by Classification by Description (CD) \cite  {menon2022visual}. $\textsc  {OTTER}$ further improves accuracy with refined prompts.\relax }}{28}{table.caption.41}\protected@file@percent }
+\newlabel{tab:otter_cbd}{{12}{28}{Accuracy in the prompt-enhanced zero-shot classification by Classification by Description (CD) \cite {menon2022visual}. $\SYSNAME $ further improves accuracy with refined prompts.\relax }{table.caption.41}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ablation on prompts}{28}{section*.40}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Class balance estimation error with BBSE in Section \ref  {subsubsec:exp2_fewshot}. We report the mean of 10 different random samplings of the validation set. Lower is better.\relax }}{29}{table.caption.43}\protected@file@percent }
+\newlabel{tab:exp2_bbse_cb_errors}{{13}{29}{Class balance estimation error with BBSE in Section \ref {subsubsec:exp2_fewshot}. We report the mean of 10 different random samplings of the validation set. Lower is better.\relax }{table.caption.43}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.4}Detailed experiment results of Section \ref  {subsubsec:exp2_fewshot}}{29}{subsection.E.4}\protected@file@percent }
+\newlabel{appsec:exp2_fewshot}{{E.4}{29}{Detailed experiment results of Section \ref {subsubsec:exp2_fewshot}}{subsection.E.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Label distribution estimation errors}{29}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Ablation experiments on linear probing}{29}{section*.44}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Ablation experiment on the number of samples. We report the mean of 10 different samplings in each setting. We use ViT-B/16 for image classification, and BERT for text classification.\relax }}{30}{figure.caption.46}\protected@file@percent }
+\newlabel{fig:ablation_num_samples}{{6}{30}{Ablation experiment on the number of samples. We report the mean of 10 different samplings in each setting. We use ViT-B/16 for image classification, and BERT for text classification.\relax }{figure.caption.46}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Comparison between $\textsc  {OTTER}$, LP, and LP+$\textsc  {OTTER}$ with varying the number of samples. We report the mean of 10 different samplings in each setting. We use ViT-B/16 for image classification, and BERT for text classification.\relax }}{30}{figure.caption.48}\protected@file@percent }
+\newlabel{fig:ablation_num_samples_lp_vs_otter}{{7}{30}{Comparison between $\SYSNAME $, LP, and LP+$\SYSNAME $ with varying the number of samples. We report the mean of 10 different samplings in each setting. We use ViT-B/16 for image classification, and BERT for text classification.\relax }{figure.caption.48}{}}
+\@writefile{toc}{\contentsline {paragraph}{Ablation experiments on the number of examples per class}{30}{section*.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Comparison between $\textsc  {OTTER}$ and Linear Probing with varying number of classes}{30}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.5}Detailed experiment setup and results of Section \ref  {subsubsec:exp_hierarchy}}{30}{subsection.E.5}\protected@file@percent }
+\newlabel{appsec:exp_hierarch}{{E.5}{30}{Detailed experiment setup and results of Section \ref {subsubsec:exp_hierarchy}}{subsection.E.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Class hierarchy}{30}{section*.49}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Class balance estimation error in the Section \ref  {subsubsec:exp_hierarchy} experiment. Class balance estimation error is measured by total variation distance. We report the mean of 10 different samplings of the validation set. H-BBSE denotes the class balance estimation using hierarchy upon BBSE.\relax }}{31}{table.caption.51}\protected@file@percent }
+\newlabel{tab:exp3_hotter_bbse_ce}{{14}{31}{Class balance estimation error in the Section \ref {subsubsec:exp_hierarchy} experiment. Class balance estimation error is measured by total variation distance. We report the mean of 10 different samplings of the validation set. H-BBSE denotes the class balance estimation using hierarchy upon BBSE.\relax }{table.caption.51}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Synthetic experiment result with R-\textsc  {OTTER}. As expected, R-\textsc  {OTTER}\ can successfully resolve the effects of label shift.\relax }}{31}{figure.caption.54}\protected@file@percent }
+\newlabel{fig:exp_synthetic_r-otter}{{8}{31}{Synthetic experiment result with \ROTTER . As expected, \ROTTER \ can successfully resolve the effects of label shift.\relax }{figure.caption.54}{}}
+\@writefile{toc}{\contentsline {paragraph}{Class balance estimation error}{31}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.6}Synthetic experiments with R-\textsc  {OTTER}}{31}{subsection.E.6}\protected@file@percent }
+\newlabel{appsubsec:rotter_synthetic}{{E.6}{31}{Synthetic experiments with \ROTTER }{subsection.E.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Setup and Procedure.}{31}{section*.52}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Results}{31}{section*.53}\protected@file@percent }
+\gdef \@abspage@last{38}

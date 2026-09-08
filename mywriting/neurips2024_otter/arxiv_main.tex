@@ -1,0 +1,146 @@
+\documentclass[letterpaper]{article} %DO NOT CHANGE THIS
+\input{math_commands}
+
+\usepackage{times}  %Required
+\usepackage{helvet}  %Required
+\usepackage{courier}  %Required
+\usepackage{url}  %Required
+\usepackage{graphicx}  %Required
+\frenchspacing  %Required
+\setlength{\pdfpagewidth}{8.5in}  %Required
+\setlength{\pdfpageheight}{11in}  %Required
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+%\usepackage{lmodern}
+% \usepackage{hyperref}       % hyperlinks
+% \usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{tikz}
+\usetikzlibrary{shapes.misc, positioning}
+\usepackage{thmtools,thm-restate}
+% \usepackage{cite}
+\usepackage{parskip}
+\usepackage{authblk}
+\usepackage{amsmath}  % Define \boldsymbol (in amsbsy too) and align
+\usepackage{amsthm}
+\usepackage{wrapfig}
+\usepackage{xcolor}
+\usepackage{arydshln}
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage[numbers,sort]{natbib}
+\newcommand{\yrcite}[1]{\citeyearpar{#1}}
+
+%Allowing tables to go next to figures
+\usepackage{floatrow}
+% Table float box with bottom caption, box width adjusted to content
+\newfloatcommand{capbtabbox}{table}[][\FBwidth]
+
+% Macros used in the paper
+\usepackage{macros}
+\usepackage{basic}
+
+% Additional packages
+\usepackage{bbm}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{arydshln}
+\usepackage{color}
+\usepackage{colortbl}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+
+\title{OTTER: Improving Zero-Shot Classification via Optimal Transport}
+
+\newcommand{\SYSNAME}{\textsc{OTTER}}
+\newcommand{\OTTER}{\SYSNAME}
+
+ \renewcommand\Authsep{\hspace{2em}}
+ \renewcommand\Authand{\hspace{2em}}
+ \renewcommand\Authands{\hspace{2em}}
+
+ \renewcommand\Authfont{\normalfont}
+ \renewcommand\Affilfont{\small}
+
+ \author[$\dagger$]{Changho Shin}
+ \author[$\dagger$]{Jitian Zhao}
+ \author[$\dagger$]{Sonia Cromp}
+ \author[$\dagger$]{Harit Vishwakarma}
+ \author[$\dagger$]{Frederic~Sala}
+
+ \affil[$\dagger$]{University of Wisconsin-Madison}
+ \affil[ ]{\footnotesize{\texttt{\{cshin23, jzhao326, cromp, hvishwakarma, fsala\}@wisc.edu}}}
+\begin{document}
+
+\maketitle
+
+\input{sections/0_abstract}
+\input{sections/1_intro}
+\input{sections/2_method}
+\input{sections/3_theory}
+\input{sections/4_experiments}
+\input{sections/5_related_works}
+\input{sections/6_conclusion}
+
+% \newpage
+\subsubsection*{Acknowledgments}
+We thank Nick Roberts, John Cooper, Albert Ge, Daniel McNeela, and Zhiqi Gao for their helpful feedback and discussion.
+
+% \paragraph{Impact statement} This paper presents work whose goal is to advance the field of Machine Learning. There are many potential societal
+% consequences of our work, none which we feel must be specifically highlighted here. As of now, we are not aware of additional potential societal impacts beyond the typical
+% implications associated with zero-shot models.
+
+\bibliography{main}
+\bibliographystyle{plainnat}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\appendix
+\onecolumn
+\section*{Appendix}
+The appendix contains glossary, algorithm details, proofs, and detailed experimental results. The glossary contains a convenient reminder of our terminology (Appendix \ref{appsec:glossary}).
+%
+% Appendix \ref{appsec:more_background} provides more related works and discussion about the relationship between our work and related papers.
+Appendix \ref{appsec:algorithm_details} describes the relevant algorithms used in our experiments, including Prior Matching \cite{liusie2023mitigating} and BBSE \cite{lipton2018detectingbbse}.
+%
+Appendix \ref{appsec:theory_details} provides the proofs of theorems that appeared in Section \ref{sec:theoretical_results}.
+%
+Finally, we give more details and analysis of the experiments and provide additional experiment results in Appendix \ref{appsec:experiment_details}
+% In Appendix \ref{appendix:exp_details}, we give more details and analysis of the experiments and provide additional experiment results.
+% --> Do we actually need a separated appendix section for this?
+% Finally, Appendix \ref{appendix:addition_exps} entails additional experiments combining $\comnivore$ with other methods to highlight its versatility.
+
+\input{appendices/0_glossary}
+% \input{appendices/1_more_background}
+\input{appendices/2_algorithm_details}
+\input{appendices/3_theory_details}
+\input{appendices/4_experiment_details}
+
+
+\end{document}
+

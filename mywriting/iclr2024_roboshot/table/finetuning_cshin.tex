@@ -1,0 +1,28 @@
+\begin{table}[ht!]
+\small
+\caption{Self-training (ST) on CLIP ViT-B-32. We apply GRIP \cite{menghini2023enhancing} as a baseline of self-training.  ST (GRIP) uses zero-shot predicitons as pseudo-labels, ST (GRIP) + RS uses roboshot predictions as pseudo labels. ST (GRIP) + RS$^2$ applies \SYSNAME upon ST (GRIP + \SYSNAME). We trained for 3 epochs using top 10, 20, 30\% confident data. While it improves some cases, we can observe that pure \SYSNAME comparable performance without further training, especially for worst group.}
+
+% 
+
+
+   \label{tab:text_performance}
+   \centering
+   \begin{tabular}{lcccccccccc}
+    \toprule
+    \multirow{2}{*}{Dataset} & \multicolumn{2}{c}{$\SYSNAME$} & \multicolumn{2}{c}{ST (GRIP)} & \multicolumn{2}{c}{ST (GRIP)+RS} & \multicolumn{2}{c}{ST (GRIP) + RS$^2$}\\ 
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}  \cmidrule(lr){8-9}
+    & AVG & WG($\uparrow$) & AVG & WG($\uparrow$)& AVG & WG($\uparrow$) & AVG & WG($\uparrow$) \\
+    \toprule
+    \multirow{1}{*}{Waterbirds} & 82.0 & \cellcolor{blue!20}{\textbf{54.5}}  &  89.9 & 45.3 & 88.8 & 47.5 &  88.1 & 49.1 \\
+     \midrule
+     
+    \multirow{1}{*}{CelebA}  & 84.8 & 80.5 & 97.8 & 60.8 &  89.4 & \cellcolor{blue!20}{\textbf{81.9}}  & 88.6 & 80.0 \\
+    \midrule
+    
+    \multirow{1}{*}{PACS}  & 97.0 & \cellcolor{blue!20}{\textbf{86.3}} & 95.2 & 58.6  &  94.9 & 63.9 & 97.3 & 78.9\\
+    
+    \midrule
+    \multirow{1}{*}{VLCS} & 76.5 & \cellcolor{blue!20}{\textbf{33.0}}  &72.0 & 11.4 & 73.1 & 13.6 &  77.5 & 30.7\\
+    \bottomrule
+   \end{tabular}
+ \end{table}

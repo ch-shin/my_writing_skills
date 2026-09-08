@@ -1,0 +1,50 @@
+\begin{table*}[t]
+  \centering
+
+  \begin{minipage}[t]{0.32\textwidth}
+    \centering
+    \caption*{\textbf{FeedbackQA}}
+    \begin{tabular}{lrr}
+      \toprule
+       & MAE ($\downarrow$) & $\tau$ ($\uparrow$)\\
+      \midrule
+      MV   & 0.8607 & 0.3815 \\
+      AVG  & 0.8128 & 0.4671 \\
+      UWS  & 0.8178 & \textbf{0.4816} \\
+      CARE & \textbf{0.7582} & 0.4796 \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.32\textwidth}
+    \centering
+    \caption*{\textbf{HelpSteer2}}
+    \begin{tabular}{lrr}
+      \toprule
+      & MAE ($\downarrow$) & $\tau$ ($\uparrow$)\\
+      \midrule
+      MV   & 1.0244 & \textbf{0.1465} \\
+      AVG  & 1.1012 & 0.1268 \\
+      UWS  & 0.9992 & 0.1040 \\
+      CARE & \textbf{0.9800} & 0.1398 \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.32\textwidth}
+    \centering
+    \caption*{\textbf{UltraFeedback}}
+    \begin{tabular}{lrr}
+      \toprule
+      & MAE ($\downarrow$) & $\tau$ ($\uparrow$)\\
+      \midrule
+      MV   & 0.8751 & 0.3179 \\
+      AVG  & 1.0371 & \textbf{0.3733} \\
+      UWS  & 0.9534 & 0.3047 \\
+      CARE & \textbf{0.7351} & 0.3520 \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+  \caption{Performance on different datasets using both LLM and program judges. MAE (lower is better) and Kendall’s $\tau$ (higher is better) are reported. Program judges are beneficial in FeedbackQA but may introduce noise in HelpSteer2 and UltraFeedback. In both cases, $\SYSNAME$ consistently outperforms other baselines.}
+  \label{tab:results_program_judges}
+\end{table*}

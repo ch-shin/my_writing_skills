@@ -1,0 +1,533 @@
+--- mywriting/neurips2023_sbm/sections/4_theoretical_result.tex
++++ astra6.0/neurips2023_sbm/sections/4_theoretical_result.tex
+@@ -5,7 +5,7 @@
+ %
+ Next, we show that in certain settings, we can consistently recover the fair labeling function performance when using Algorithm~\ref{alg:sbm}, and provide a finite-sample error guarantee.
+ %
+-Finally, we comment on extensions. All proofs are located in Appendix~\ref{appendix:theory-details}.
++Finally, we comment on extensions. All proofs appear in Appendix~\ref{appendix:theory-details}.
+ 
+ % {\hv{ $P(x), P(x'), P(z)$ is confusing. Would be helpful to index the distributions by group e.g. $P_0(x), P_1(x)$ etc.}}
+ \paragraph{Setting and Assumptions}
+@@ -27,7 +27,7 @@
+ \end{theorem}
+ It is easy to construct such a sequence of functions $g_1^{(k)}$, for instance, by letting $g_1^{(k)}(z)=z + ku$, where $u$ is a $d$-dimensional vector of ones.  
+ %
+-When the distribution of group 1 points lies far from $x^{\text{center}_{0}}$ while the distribution of group 0 points lies near to $x^{\text{center}_{0}}$, the accuracy parity of $\lambda$ suffers. With adequately large expected $d(x^{\text{center}_{0}}, g_1^{(k)}(z))$, the performance of $\lambda$ on group 1 points approaches random guessing.
++When the distribution of group 1 points lies far from $x^{\text{center}_{0}}$ while the distribution of group 0 points lies near $x^{\text{center}_{0}}$, the accuracy parity of $\lambda$ suffers. With adequately large expected $d(x^{\text{center}_{0}}, g_1^{(k)}(z))$, the performance of $\lambda$ on group 1 points approaches random guessing.
+ 
+ \subsection{Finite-Sample Bound for Mitigating Unfairness}
+ Next, we provide a result bounding the difference in LF accuracy between group 0 points, $\mathbb E_{x \in \mathcal Z}[P(\lambda(x)=y)]$, and group 1 points transformed using our method, $\mathbb E_{x' \in \mathcal{X}} [P(\lambda(\hat h(x'))=y)]$. A tighter bound on this difference corresponds to better accuracy intra-group parity.
+@@ -44,8 +44,8 @@
+ 
+ \label{thm:finite_sample}
+ \end{theorem}
+-Next we interpret Theorem~\ref{thm:finite_sample}. LF accuracy recovery scales with $\max\left(1/\sqrt{n_0}, 1/\sqrt{n_1}\right)$. This does not present any additional difficulties compared to vanilla weak supervision---it is the same rate we need to learn LF accuracies. In other words, there is no sample complexity penalty for using our approach. 
++We now interpret Theorem~\ref{thm:finite_sample}. LF accuracy recovery scales with $\max\left(1/\sqrt{n_0}, 1/\sqrt{n_1}\right)$. This does not present any additional difficulties compared to vanilla weak supervision---it is the same rate we need to learn LF accuracies. In other words, there is no sample complexity penalty for using our approach. 
+ % 
+ Furthermore,  LF accuracy recovery scales inversely to $\max\left(\sqrt{\mathbf r(\Sigma_0) \mathbf r( \Sigma_1)}, \mathbf r(\Sigma_1)\right)$. That is, when the distributions $P_0(x)$ or $P_1(x')$ have greater spread, it is more difficult to restore fair behavior. 
+ 
+-Finally, we briefly comment on extensions. It is not hard to extend these results to a setting with less strict assumptions. For example, we can take $P$ to be a mixture of Gaussians. In this case, it is possible to combine algorithms for learning mixtures \cite{chen2018optimal} with the approach we presented.  +Finally, we briefly comment on extensions. These results can be extended to settings with less restrictive assumptions. For example, we can take $P$ to be a mixture of Gaussians. In this case, it is possible to combine algorithms for learning mixtures \cite{chen2018optimal} with the approach we presented.  --- mywriting/neurips2023_sbm/sections/5_experiment.tex
++++ astra6.0/neurips2023_sbm/sections/5_experiment.tex
+@@ -21,7 +21,7 @@
+     \bottomrule
+    \end{tabular}
+ \end{table}
+-The primary objective of our experiments is to validate that SBM improves fairness while often enhancing model performance as well. In real data experiments, we confirm that our methods work well with real-world fairness datasets (Section \ref{subsec:real_exp}). In the synthetic experiments, we validate our theory claims in a fully controllable setting---showing that our method can achieve perfect fairness and performance recovery (Section \ref{subsec:synthetic_exp}). In addition, we show that our method \textbf{is compatible with other fair ML techniques} developed for fully supervised learning (Section \ref{subsec:compatibility_exp}). Finally, we demonstrate that our method can  improve weak supervision performance beyond fairness by applying techniques to discover underperforming data slices (Section \ref{subsec:wrench_exp}). This enables us to outperform state-of-the-art on a popular weak supervision benchmark \citep{zhang2021wrench}. Our code is available at \href{https://github.com/SprocketLab/fair-ws}{https://github.com/SprocketLab/fair-ws}.
++Our experiments test whether SBM improves fairness while often enhancing model performance as well. In real data experiments, we confirm that our methods work well with real-world fairness datasets (Section \ref{subsec:real_exp}). In the synthetic experiments, we validate our theoretical claims in a fully controllable setting---showing that our method can achieve perfect fairness and performance recovery (Section \ref{subsec:synthetic_exp}). In addition, we show that our method \textbf{is compatible with other fair ML techniques} developed for fully supervised learning (Section \ref{subsec:compatibility_exp}). Finally, we demonstrate that our method can improve weak supervision performance beyond fairness by applying techniques to discover underperforming data slices (Section \ref{subsec:wrench_exp}). This enables us to outperform the state of the art on a popular weak supervision benchmark \citep{zhang2021wrench}. Our code is available at \href{https://github.com/SprocketLab/fair-ws}{https://github.com/SprocketLab/fair-ws}.
+ 
+ \subsection{Real data experiments}\label{subsec:real_exp}
+ \paragraph{Claims Investigated}
+@@ -43,7 +43,7 @@
+ %
+ The only difference between our method and the original weak supervision pipeline is a procedure to fix weak labels from each labeling function.
+ %
+-As a sanity check, a fully supervised learning result (FS), which is the model performance trained on the true labels, is also provided.
++As a sanity check, we also report fully supervised learning (FS) results from a model trained on true labels.
+ %
+ Crucially, however, \emph{in weak supervision, we do not have such labels}, and therefore fully supervised learning is simply an upper bound to performance---and not a baseline.
+ 
+@@ -57,7 +57,7 @@
+ \textit{SBM (OT-S)} is a 1-nearest neighbor mapping with a barycentric mapping learned via the Sinkhorn algorithm.
+ %
+ %
+-To see if our method can improve both fairness and performance, we measured the demographic parity gap ($\Delta_{DP}$) and the equal opportunity gap ($\Delta_{EO}$) as fairness metrics, and computed accuracy and F1 score as performance metrics as well.
++To see if our method can improve both fairness and performance, we measured the demographic parity gap ($\Delta_{DP}$) and the equal opportunity gap ($\Delta_{EO}$) as fairness metrics, and computed accuracy and F1 score as performance metrics.
+ 
+ \begin{table}[t!]
+ \begin{minipage}[c]{.47\textwidth}\small
+@@ -113,17 +113,17 @@
+ 
+ \paragraph{Results}
+ 
+-The tabular dataset result is reported in Table \ref{tab:real_tabular_result}.
++The tabular dataset results are reported in Table \ref{tab:real_tabular_result}.
+ %
+ As expected, our method improves accuracy while reducing demographic parity gap and equal opportunity gap.
+ %
+-However, we observed \textit{SBM (OT-L)} critically fails at Adult dataset, contrary to what we anticipated.
+-%
+-We suspected this originates in one-hot coded features, which might distort computing distances in the nearest neighbor search.
+-%
+-To work around one-hot coded values in nearest neighbor search, we deployed LIFT \citep{dinhlift}, which encodes the input as natural language (e.g. "She/he is <race attribute>. She/he works for <working hour attribute> per week $\ldots$") and embeds them with language models (LMs).
+-%
+-We provide heuristic rules to convert feature columns into languages in Appendix \ref{appendix_subsec:lift}, and we used BERT as the language model.
++However, \textit{SBM (OT-L)} fails substantially on the Adult dataset, contrary to our expectations.
++%
++We suspect this stems from one-hot encoded features, which may distort distances in nearest neighbor search.
++%
++To work around one-hot encoded values in nearest neighbor search, we deployed LIFT \citep{dinhlift}, which encodes the input as natural language (e.g. "She/he is <race attribute>. She/he works for <working hour attribute> per week $\ldots$") and embeds them with language models (LMs).
++%
++We provide heuristic rules to convert feature columns into natural language in Appendix \ref{appendix_subsec:lift}, and we used BERT as the language model.
+ %
+ The result is given in Table \ref{tab:real_tabular_result} under the dashed lines.
+ %
+@@ -131,7 +131,7 @@
+ 
+ The results for NLP datasets are provided in Table \ref{tab:real_nlp_result}.
+ %
+-In the CivilComments and HateXplain datasets, we observed our methods mitigate bias consistently, as we hoped.
++In the CivilComments and HateXplain datasets, our methods consistently mitigate bias.
+ %
+ While our methods improve performance as well in the HateXplain dataset, enhancing other metrics in CivilComments results in drops in the F1 score.
+ %
+@@ -140,7 +140,7 @@
+ %
+ The results for vision datasets are given in Table \ref{tab:real_vision_result}.
+ %
+-Though not as dramatic as other datasets since here the LFs are pretrained models, none of which are heavily biased, our methods can still improve accuracy and fairness.
++Our methods also improve accuracy and fairness on the vision datasets. The improvements are smaller than on other datasets, since the LFs are pretrained models and none are heavily biased.
+ %
+ In particular, our approach shows clear improvement over the baseline, which yields performance closer to the fully supervised learning setting while offering less bias.
+ 
+@@ -156,7 +156,7 @@
+ \subfigure [Recovered LF]{
+ \includegraphics[width=0.245
+ \textwidth]{figures/synthetic_recovered_LF.pdf}}
+-\caption{Synthetic datasets. In (a), seemingly different data distributions from the two groups actually have perfect achievable fairness. However, the labeling function in (b) only works well in group 0, which leads to unfairness. Via OT (c), the input distribution can be matched and the LF applied to similar groups---original and recovered. As a result, LFs on group 1 works as well as on 0 (d).}
++\caption{Synthetic datasets. In (a), seemingly different data distributions from the two groups actually have perfect achievable fairness. However, the labeling function in (b) only works well in group 0, which leads to unfairness. Via OT (c), the input distribution can be matched and the LF applied to similar groups---original and recovered. As a result, LFs on group 1 work as well as on 0 (d).}
+ \label{fig:synthetic_experiment_setup}
+ \end{figure}
+ 
+@@ -170,7 +170,7 @@
+ \hspace{5mm}
+ \subfigure [Number of samples vs. Unfairness]{
+ \includegraphics[width=0.4\textwidth]{rebuttal/synthetic_LF_fairness.pdf}}
+-\caption{Synthetic experiment on number of samples vs. performance and fairness. Confidence intervals are obtained by $\pm 1.96 \times $ standard deviation of 10 repetition with different seeds.
++\caption{Synthetic experiment on number of samples vs. performance and fairness. Confidence intervals are obtained by $\pm 1.96 \times $ standard deviation of 10 repetitions with different seeds.
+ %\textbf{We  observe that SBM obtains the counterfactual mapping efficiently, improving performance and fairness at the same time. Meanwhile, performance and fairness of vanilla WS cannot be improved by increasing the  number of samples due to bias.}
+ }
+ \label{fig:synthetic_experiment_result}
+@@ -215,7 +215,7 @@
+ \paragraph{Results}
+ The result is reported in Figure \ref{fig:synthetic_experiment_result}.
+ %
+-As we expected, we saw the accuracy and F1 score are consistently improved as the linear Monge map is recovered when the number of samples $n$ increases. Most importantly, we observed that perfect fairness is achieved after only a small number of samples ($10^2$) are obtained.
++As we expected, accuracy and F1 score consistently improve as the linear Monge map is recovered when the number of samples $n$ increases. We also observed that perfect fairness is achieved after only a small number of samples ($10^2$) are obtained.
+ 
+ 
+ \subsection{Compatibility with other fair ML methods}\label{subsec:compatibility_exp}
+@@ -259,28 +259,28 @@
+ \end{minipage}
+ \end{table}
+ 
+-\paragraph{Claim Investigated} Our method corrects labeling function bias at the individual LF---and not model---level. We expect our methods can work cooperatively, in a constructive way, with other fair ML methods developed for fully supervised learning settings. 
++\paragraph{Claim Investigated} Our method corrects labeling function bias at the individual LF---and not model---level. We expect our methods to complement other fair ML methods developed for fully supervised learning settings. 
+ 
+ \paragraph{Setup and Procedure} We used the same real datasets, procedures, and metrics as before. We combined the optimal threshold method \citep{hardt2016equality} with WS (baseline) and our approach, SBM (Sinkhorn). We denote the optimal threshold with demographic parity criteria as OTh-DP.
+ 
+ \paragraph{Results} The results are shown in Table \ref{tab:hatexplain_comb_others_main}.
+ %
+-As we expected, we saw the effect of optimal threshold method, which produces an accuracy-fairness (DP) tradeoff. This has the same effect upon our method. Thus, when optimal threshold is applied to both, our method has better performance and fairness aligned with the result without optimal threshold. More experimental results with other real datasets and additional fair ML methods are reported in Appendix \ref{appendix_subsec:comb_others}.
++As expected, the optimal threshold method produces an accuracy-fairness (DP) tradeoff, including when combined with our method. Thus, when optimal threshold is applied to both, our method has better performance and fairness aligned with the result without optimal threshold. More experimental results with other real datasets and additional fair ML methods are reported in Appendix \ref{appendix_subsec:comb_others}.
+ 
+ \subsection{Beyond fairness: maximizing performance with slice discovery}
+ \label{subsec:wrench_exp}
+ 
+ \paragraph{Claim Investigated} We postulated that even outside the context of improving fairness, our techniques can be used to boost the performance of weak supervision approaches. In these scenarios, there are no pre-specified groups. Instead, underperforming latent groups (slices) must first be discovered. Our approach then uses transport to improve labeling function performance on these groups.
+ 
+-\paragraph{Setup and Procedure} We used Basketball, Census, iMDb, Mushroom, and Tennis dataset from the WRENCH benchmark \citep{zhang2021wrench}, which is a well-known weak supervision benchmark but does not include any group information.
++\paragraph{Setup and Procedure} We used Basketball, Census, iMDb, Mushroom, and Tennis datasets from the WRENCH benchmark \citep{zhang2021wrench}, which is a well-known weak supervision benchmark but does not include any group information.
+ %
+ We generated group annotations by slice discovery \cite{kim2019multiaccuracy, singla2021understanding, d2022spotlight, eyuboglu2022domino}, which is an approach to discover data slices that share a common characteristic. 
+ %
+-To find groups with a large accuracy gap, we used Domino \cite{eyuboglu2022domino}. It discovers regions of the embedding space based on the accuracy of model.
++To find groups with a large accuracy gap, we used Domino \cite{eyuboglu2022domino}. It discovers regions of the embedding space based on model accuracy.
+ %
+ Since the WS setting does not allow access to true labels, we replaced true labels with pseudolabels obtained from the label model, and model scores with label model probabilities.
+ %
+-In order to show we can increase performance \emph{ even for state-of-the-art weak supervision}, we used the recently-proposed state-of-the-art Hyper Label Model \cite{wu2022learning} as the label model. 
++To test whether we can improve performance \emph{ even for state-of-the-art weak supervision}, we used the recently-proposed state-of-the-art Hyper Label Model \cite{wu2022learning} as the label model. 
+ %
+ We used the group information generated by the two discovered slices to apply our methods.
+ %
+--- mywriting/neurips2023_sbm/sections/2_setup.tex
++++ astra6.0/neurips2023_sbm/sections/2_setup.tex
+@@ -1,6 +1,6 @@
+ \section{Background and Related Work} \label{sec:setup}
+ %
+-We present some high-level background on weak supervision and fairness in machine learning. Afterward, we provide setup and present the problem statement. 
++We introduce weak supervision and fairness in machine learning, then present the setup and problem statement. 
+ 
+ \paragraph{Weak Supervision} 
+ Weak supervision frameworks build labeled training sets \emph{with no access to ground truth labels}.
+@@ -9,7 +9,7 @@
+ %
+ These sources include heuristic rules, knowledge base lookups, pretrained models, and more \cite{karger2011iterative, mintz2009distant, gupta2014improved, Dehghani2017, Ratner18}.
+ %
+-Because these sources may have different---and unknown---accuracies and dependencies, their outputs must be modeled in order to produce a combination that can be used as a high-quality pseudolabel.
++Because these sources may have different---and unknown---accuracies and dependencies, their outputs must be modeled to produce high-quality pseudolabels.
+ 
+ Concretely, there is a dataset $\{(x_1, y_1), \ldots, (x_n, y_n)\}$ with unobserved true label $y_i \in\{-1, +1\}$.
+ %
+@@ -24,7 +24,7 @@
+ %{\color{red}FS: add PU learning and fairness paper, add Kristys generative models paper }
+ Fairness in machine learning is a large and active field that seeks to understand and mitigate biases.
+ %
+-We briefly introduce high-level notions that will be useful in the weak supervision setting, such as the notion of fairness metrics. 
++We introduce fairness metrics relevant to weak supervision. 
+ %
+ Two popular choices are demographic parity \cite{dwork2012fairness} and equal opportunity \cite{hardt2016equality}.
+ %
+@@ -49,7 +49,7 @@
+ %
+ \cite{kusner2017counterfactual} introduced such a counterfactual fairness notion, which implies that changing the sensitive attribute $A$, while keeping other variables causally not dependent on $A$, should not affect the outcome.
+ %
+-While this notion presumes the causal structure behind the ML task, it is related to our work in the sense that our proposed method tries to remove the causal effect by $A$ with particular transformations. 
++While this notion presumes the causal structure behind the ML task, it relates to our method, which seeks to remove the causal effect of $A$ through specific transformations. 
+ %
+ A more recent line of work has proposed bypassing the need for causal structures and directly tackling counterfactual fairness through optimal transport \cite{gordaliza2019obtaining, black2020fliptest, silvia2020general, si2021testing, buyl2022optimal}.
+ %
+--- mywriting/neurips2023_sbm/sections/abstract.tex
++++ astra6.0/neurips2023_sbm/sections/abstract.tex
+@@ -1,17 +1,17 @@
+ \begin{abstract}
+ Weak supervision enables efficient development of training sets by reducing the need for ground truth labels.
+ %
+-However, the techniques that make weak supervision attractive---such as integrating any source of signal to estimate unknown labels---also entail the danger that the produced pseudolabels are highly biased.
++However, the techniques that make weak supervision attractive---such as integrating any source of signal to estimate unknown labels---also risk producing highly biased pseudolabels.
+ %
+-Surprisingly, given everyday use and the potential for increased bias, weak supervision has not been studied from the point of view of fairness.
++Despite its widespread use and potential to increase bias, weak supervision has not been studied from the perspective of fairness.
+ %
+-We begin such a study, starting with the observation that even when a fair model can be built from a dataset with access to ground-truth labels, the corresponding dataset labeled via weak supervision can be arbitrarily unfair.
++We begin with the observation that even when a fair model can be built from a dataset with access to ground-truth labels, the corresponding dataset labeled via weak supervision can be arbitrarily unfair.
+ %
+ To address this, we propose and empirically validate a model for source unfairness in weak supervision, then introduce a simple counterfactual fairness-based technique that can mitigate these biases.
+ %
+-Theoretically, we show that it is possible for our approach to simultaneously improve both accuracy and fairness---in contrast to standard fairness approaches that suffer from tradeoffs.
++Theoretically, we show that it is possible for our approach to improve accuracy and fairness simultaneously, in contrast to standard fairness approaches that face tradeoffs.
+ %
+-Empirically, we show that our technique improves accuracy on weak supervision baselines by as much as 32\% while reducing demographic parity gap by 82.5\%.
++Empirically, we show that our technique improves accuracy on weak supervision baselines by as much as 32\% while reducing the demographic parity gap by 82.5\%.
+ %
+ A simple extension of our method aimed at maximizing performance produces state-of-the-art performance in five out of ten datasets in the WRENCH benchmark.
+ \end{abstract}--- mywriting/neurips2023_sbm/sections/1_intro.tex
++++ astra6.0/neurips2023_sbm/sections/1_intro.tex
+@@ -3,26 +3,26 @@
+ 
+ 
+ %% Background on WS
+-Weak supervision (WS) is a powerful set of techniques aimed at overcoming the labeled data bottleneck \cite{Ratner16, fu2020fast, shin21universalizing}.
++Weak supervision (WS) offers techniques for overcoming the labeled data bottleneck \cite{Ratner16, fu2020fast, shin21universalizing}.
+ %
+ Instead of manually annotating points, users assemble noisy label estimates obtained from multiple sources, model them by learning source accuracies, and combine them into a high-quality pseudolabel to be used for downstream training.
+ %
+ All of this is done without any ground truth labels.
+ %
+-Simple, flexible, yet powerful, weak supervision is now a standard component in machine learning workflows in industry, academia, and beyond \cite{bach2018snorkel}.
++Weak supervision is now a standard component in machine learning workflows in industry, academia, and beyond \cite{bach2018snorkel}.
+ %
+-Most excitingly, WS has been used to build models deployed to billions of devices.
++WS has been used to build models deployed to billions of devices.
+ 
+ %% The problem: WS and fairness not studied, though it should
+ Real-life deployment of models, however, raises crucial questions of fairness and bias.
+ %
+-Such questions are tackled in the burgeoning field of fair machine learning \cite{dwork2012fairness,hardt2016equality}. 
++Such questions are tackled in the field of fair machine learning \cite{dwork2012fairness,hardt2016equality}. 
+ %
+ However, weak supervision \textbf{has not been studied from this point of view}.
+ %
+-This is not a minor oversight.
++This gap matters in practice.
+ %
+-The properties that make weak supervision effective (i.e., omnivorously ingesting any source of signal for labels) are precisely those that make it likely to suffer from harmful biases.
++The properties that make weak supervision effective (i.e., incorporating any source of label signal) are precisely those that make it likely to suffer from harmful biases.
+ %
+ This motivates the need to understand and mitigate the potentially disparate outcomes that result from using weak supervision.
+ 
+@@ -31,7 +31,7 @@
+ %
+ Even when perfectly fair classifiers are possible when trained on ground-truth labels, weak supervision-based techniques can nevertheless produce arbitrarily unfair outcomes.
+ %
+-Because of this, simply applying existing techniques for producing fair outcomes to the datasets produced via WS is insufficient---delivering highly suboptimal datasets. 
++Thus, simply applying existing fairness techniques to WS-generated datasets is insufficient and yields highly suboptimal datasets. 
+ %
+ Instead, a new approach, specific to weak supervision, must be developed. 
+ % Our approach
+@@ -39,16 +39,16 @@
+ %
+ Intuitively, a major cause of bias in WS is that particular sources are targeted at certain groups, and so produce far more accurate label estimates for these groups---and far more noise for others.
+ %
+-We counterfactually ask what outgroup points would most be like if they were part of the `privileged' group (with respect to each source), enabling us to borrow from the more powerful signal in the sources applied to this group.
++We ask what outgroup points would be like if they belonged to the `privileged' group (with respect to each source), enabling us to borrow from the more powerful signal in the sources applied to this group.
+ %
+ Thus, the problem is reduced to finding a transformation between groups that satisfies this counterfactual.
+ %
+-Most excitingly, while in standard fairness approaches there is a typical tradeoff between fairness and accuracy, with our approach, both the fairness and performance of WS-based techniques can be (sometimes dramatically) improved.
++Standard fairness approaches typically trade off fairness and accuracy. Our approach can improve both fairness and performance in WS, sometimes dramatically.
+ 
+ % Findings
+ Theoretically, in certain settings, we provide finite-sample rates to recover the counterfactual transformation. 
+ %
+-Empirically, we propose several ways to craft an efficiently-computed transformation building on optimal transport and some simple variations. 
++Empirically, we propose several ways to craft an efficiently computed transformation building on optimal transport and some simple variations. 
+ %
+ We validate our claims on a diverse set of experiments.
+ %
+@@ -58,16 +58,16 @@
+ %
+ Finally, our approach has implications for WS beyond bias: we combined it with slice discovery techniques \cite{eyuboglu2022domino} to improve latent underperforming groups. 
+ %
+-This enabled us to \textbf{improve on state-of-the-art on the weak supervision benchmark} WRENCH \cite{zhang2021wrench}.
++This enabled us to \textbf{improve on the state of the art on the weak supervision benchmark} WRENCH \cite{zhang2021wrench}.
+ 
+-The contributions of this work include,
++Our contributions include:
+ \begin{itemize}[leftmargin=*,topsep=2pt,noitemsep]\setlength\itemsep{2pt}
+ % \begin{itemize}
+ \item The first study of fairness in weak supervision, 
+ \item A new empirically-validated model for weak supervision that captures labeling function bias,
+ \item A simple counterfactual fairness-based correction to mitigate such bias, compatible with any existing weak supervision pipeline, as well as with downstream fairness techniques, 
+ \item Theoretical results showing that (1) even with a fair dataset, a weakly-supervised counterpart can be arbitrarily biased and (2) a finite-sample recovery result for the proposed algorithm,
+-\item Experiments validating our claims, including on weakly-supervised forms of popular fairness evaluation datasets, showing gains in fairness metrics---and often simultaneously improvements in accuracy.
++\item Experiments validating our claims, including on weakly-supervised forms of popular fairness evaluation datasets, showing gains in fairness metrics---often alongside improvements in accuracy.
+ \end{itemize}
+ 
+ 
+@@ -81,6 +81,6 @@
+ \includegraphics[height=3.3cm]{figures/sbm_method_b.pdf}}
+ \subfigure [Recovered labels{\color{white}blablbbb}]{
+ \includegraphics[height=3.3cm]{figures/sbm_method_c.pdf}}
+-\caption{\small Intuitive illustration for our setting and approach. (a): circles and diamonds are data points from group 0 and 1, respectively. The accuracy of labeling function is colored-coded, with blue being perfect (1.0) and red random (0.5). Note that accuracy degrades as data points get farther from center $x^{center}$ (star). (b) We can think of group 1 as having been moved far from the center by a transformation $g$, producing lower-quality estimates and violating fairness downstream. (c) Our technique uses counterfactual fairness to undo this transformation, obtaining higher quality estimates. and improved fairness.}
++\caption{\small Intuitive illustration for our setting and approach. (a): circles and diamonds are data points from group 0 and 1, respectively. Labeling function accuracy is color-coded, with blue being perfect (1.0) and red random (0.5). Note that accuracy degrades as data points get farther from center $x^{center}$ (star). (b) We can think of group 1 as having been moved far from the center by a transformation $g$, producing lower-quality estimates and violating fairness downstream. (c) Our technique uses counterfactual fairness to undo this transformation, obtaining higher-quality estimates and improved fairness.}
+ \label{fig:method}
+ \end{figure*}
+--- mywriting/neurips2023_sbm/sections/6_conclusion.tex
++++ astra6.0/neurips2023_sbm/sections/6_conclusion.tex
+@@ -3,10 +3,10 @@
+ % \vspace{-2mm}
+ Weak supervision has been successful in overcoming manual labeling bottlenecks, but its impact on fairness has not been adequately studied.
+ %
+-Our work has found that WS can easily induce additional bias due to unfair LFs.
++We found that WS can easily induce additional bias due to unfair LFs.
+ %
+-In order to address this issue, we have proposed a novel approach towards mitigating bias in LFs and further improving model performance. 
++To address this issue, we proposed an approach to mitigate LF bias and improve model performance. 
+ %
+-We have demonstrated the effectiveness of our approach using both synthetic and real datasets and have shown that it is compatible with traditional fair ML methods.
++Experiments on synthetic and real datasets demonstrate the effectiveness of our approach and its compatibility with traditional fair ML methods.
+ %
+-We believe that our proposed technique can make weak supervision safer to apply in important societal settings and so encourages its wider adoption.+We believe that our proposed technique can make weak supervision safer to apply in important societal settings and thereby encourage its wider adoption.--- mywriting/neurips2023_sbm/sections/3_method.tex
++++ astra6.0/neurips2023_sbm/sections/3_method.tex
+@@ -1,7 +1,7 @@
+ \section{Mitigating Labeling Function-Induced Unfairness}
+ \label{sec:method}
+ %
+-We are ready to explain our approach to mitigating unfairness in weak supervision sources.
++We present our approach to mitigating unfairness in weak supervision sources.
+ %
+ First, we provide a flexible model that captures such behavior, along with empirical evidence supporting it. 
+ %
+@@ -9,7 +9,7 @@
+ \paragraph{Modeling Group Bias in Weak Supervision}
+ Weak supervision models the accuracies and correlations in labeling functions. 
+ %
+-The standard model, used in \cite{Ratner19, fu2020fast} and others is 
++The standard model, used in \cite{Ratner19, fu2020fast} and other work, is 
+ %\begin{align}
+ $P(\lambda^1, \ldots, \lambda^m,y) = \frac{1}{Z}\exp(\theta_y y + \sum_{j=1}^m \theta_j \lambda^j y)$, 
+ %\label{eq:oldmodel}
+@@ -32,14 +32,14 @@
+ \label{eq:model_general}
+ P(\lambda^1(z), \ldots, \lambda^m(z), y) = \frac{1}{Z}\exp\left(\theta_yy + \sum_{j=1}^m \frac{\theta_{j}}{1+d(x^{\text{center}_j}, g_k(z))} \lambda^j(g_k(z)) y\right).
+ \end{align}
+-We explain this model as follows. We can think of it as a particular version of \eqref{eq:ligermodel}. However, instead of arbitrary $\theta_{j,x}$ parameters for each $x$, we explicitly model these parameters as two components:  
++This model is a particular version of \eqref{eq:ligermodel}. However, instead of arbitrary $\theta_{j,x}$ parameters for each $x$, we explicitly model these parameters as two components:  
+ %\begin{itemize}
+     %\item 
+     a feature-independent accuracy parameter $\theta_j$ and 
+     %\item 
+     a term that modulates the accuracy based on the distance between feature vector $x$ and some fixed center $x^{\text{center}_j}$.
+ %\end{itemize}
+-The center represents, for each LF, a \emph{most accurate point}, where accuracy is maximized at a level set by $\theta_j$. As the feature vector $x = g_k(z)$ moves away from this center, the denominator $1+d(x^{\text{center}_j}, g_k(z))$ increases, and the LF votes increasingly poorly. This is an explicit form of smoothness that we validate empirically below.
++The center represents, for each LF, a \emph{most accurate point}, where accuracy is maximized at a level set by $\theta_j$. As the feature vector $x = g_k(z)$ moves away from this center, the denominator $1+d(x^{\text{center}_j}, g_k(z))$ increases, and the LF becomes less accurate. This is an explicit form of smoothness that we validate empirically below.
+ 
+ For simplicity, we assume that there are two groups, indexed by $0,1$, that $\mathcal{X} = \mathcal{Z}$, and that $g_0(z) = z$. In other words, the transformation for group $0$ is the identity, while this may not be the case for group 1. Simple extensions of our approach can handle cases where none of these assumptions are met.
+ \paragraph{Labeling Function Bias}
+@@ -101,9 +101,9 @@
+ %
+ The technical challenge is how to estimate the inverses of the $g_k$'s, without any parametric form for these functions.
+ %
+-To do so, we deploy optimal transport (OT) \cite{peyre2019computational}. OT transports a probability distribution to another probability distribution by finding a minimal cost coupling. We use OT to recover the reverse map $h_{k}: \mathcal{X}\to \mathcal{Z}$ by 
++To do so, we use optimal transport (OT) \cite{peyre2019computational}. OT transports a probability distribution to another probability distribution by finding a minimal cost coupling. We use OT to recover the reverse map $h_{k}: \mathcal{X}\to \mathcal{Z}$ by 
+ $\hat{h}_k = \arg\inf_{T_{\sharp}\nu = \omega}  \left \{ \int_{x \in \mathcal{X}} c(x, T(x))d\nu(x)  \right\}$, 
+-where $c$ is a cost functon, $\nu$ is a probability measure in $\mathcal{X}$ and $\omega$ is a probability measure in $\mathcal{Z}$. %Note that true OT mappings morph one probability distribution to another distribution, which guarantees fairness, and OT mappings can be consistently recovered. %For more details about OT, refer to 
++where $c$ is a cost function, $\nu$ is a probability measure in $\mathcal{X}$ and $\omega$ is a probability measure in $\mathcal{Z}$. %Note that true OT mappings morph one probability distribution to another distribution, which guarantees fairness, and OT mappings can be consistently recovered. %For more details about OT, refer to 
+ 
+ Our proposed approach, building on the use of OT, is called \emph{source bias mitigation}  (SBM). It seeks to reverse the group transformation $g_{k}$ via OT. The core routine is described in Algorithm \ref{alg:sbm}. 
+ % 
+@@ -112,4 +112,4 @@
+ After identifying the high-accuracy group, we transport data points from the low-accuracy group to it. Since not every transported point perfectly matches an existing high-accuracy group point, we find a nearest neighbor and borrow its label. We do this only when there is a sufficient inter-group accuracy gap, since the error in transport might otherwise offset the benefit. 
+ % 
+ %We apply OT to get the best mapping between the privileged group and the low-accuracy group. 
+-In practice, if the transformation is sufficiently weak, it is possible to skip optimal transport and simply use nearest neighbors. Doing this turned out to be effective in some experiments (Section \ref{subsec:real_exp}). Finally, after running SBM, modified weak labels are used in a standard weak supervision pipeline, which is described in Appendix \ref{appendix:algorithm-details}.
++In practice, if the transformation is sufficiently weak, it is possible to skip optimal transport and simply use nearest neighbors. This was effective in some experiments (Section \ref{subsec:real_exp}). Finally, after running SBM, modified weak labels are used in a standard weak supervision pipeline, which is described in Appendix \ref{appendix:algorithm-details}.
+--- mywriting/neurips2023_sbm/appendices/2_more_backgrounds.tex
++++ astra6.0/neurips2023_sbm/appendices/2_more_backgrounds.tex
+@@ -5,7 +5,7 @@
+ %
+ In weak supervision, we assume the true label $Y\in \mathcal{Y}$ cannot be accessed, but labeling functions $\lambda^{1}, \lambda^{2}, \ldots, \lambda^{m} \in \mathcal{Y}$ which are noisy versions of true labels, are provided. These weak label sources include code snippets expressing heuristics about $Y$, crowdworkers, external knowledge bases, pretrained models, and others \citep{karger2011iterative, mintz2009distant, gupta2014improved, Dehghani2017, Ratner18}.
+ %
+-Given $\lambda^{1}, \lambda^{2}, \cdots, \lambda^{m}$, WS often takes a two-step procedure to produce an end model \cite{dawid1979maximum, Ratner16, fu2020fast, ratner2019training, shin21universalizing, vishwakarmalifting}.
++Given $\lambda^{1}, \lambda^{2}, \cdots, \lambda^{m}$, WS often follows a two-step procedure to produce an end model \cite{dawid1979maximum, Ratner16, fu2020fast, ratner2019training, shin21universalizing, vishwakarmalifting}.
+ %
+ The first step, the label model, obtains fine-grained pseudolabels by modeling accuracies and correlations of label sources.
+ %
+@@ -25,7 +25,7 @@
+ While they have been successful in reducing bias, those methods often have a fundamental tradeoff between accuracy and fairness.
+ %
+ 
+-A more recent line of works using Optimal Transport (OT) \cite{gordaliza2019obtaining, black2020fliptest, silvia2020general, si2021testing, buyl2022optimal} has shown that it is possible to improve fairness without such tradeoffs by uniformizing distributions in different groups.
++A more recent line of work using Optimal Transport (OT) \cite{gordaliza2019obtaining, black2020fliptest, silvia2020general, si2021testing, buyl2022optimal} has shown that it is possible to improve fairness without such tradeoffs by uniformizing distributions in different groups.
+ %
+ Our method improves fairness and performance simultaneously by using OT.
+ %
+@@ -41,6 +41,6 @@
+ Another related line of research is fairness under noisy labels \cite{wang2021fair, konstantinov2022fairness, wei2023fairness, zhang2023fair}. \cite{wang2021fair, wu2022fair} suggests a new loss function that considers the noise level in labels to improve fairness. \cite{konstantinov2022fairness} studies PAC learning under a noisy label setting with fairness considerations. \cite{wei2023fairness} introduces a regularizer to boost fairness under label noise, focusing on the performance difference in subpopulations. Finally, \cite{zhang2023fair} also proposes a regularizer based on mutual information to improve fairness of representations under label noise. While our method shares the assumption of label noise, the main difference is that we have access to multiple noisy estimates---whose noise rates we can learn---and where we can apply fairness notions to each separate estimate. In contrast, other methods consider only one noisy label source---which corresponds to pseudolabels generated by label models in weak supervision. Thus, their methods can be used additionally with SBM, like other previous fair ML methods such as optimal threshold. Also, the typical weak supervision pipeline does not include training for individual label sources --- so that techniques involving optimizing loss functions and regularization do not fit this setting.
+ 
+ \paragraph{Data slice discovery}
+-Data slice denotes a group of data examples that share a common attribute or characteristic \cite{eyuboglu2022domino}. Slice discovery aims to discover semantically meaningful subgroups from unstructured input data. Typical usage of slice discovery is to identify data slices where the model underperforms. For example, \cite{de2019does} analyzed off-the-shelf object recognition models' performance with additional context annotations, revealing that model performance can vary depending on the geographical location where the image is taken. \cite{winkler2019association} shows that the melanoma detection models do not work well for dermascopic images with skin markings since they use those markings as a spurious feature. \cite{oakden2020hidden} found pneumothorax classification models in chest X-rays underperform for chest x-ray images with chest drains. To discover such data slices without additional annotations, a variety of strategies have been employed. \cite{oakden2020hidden, sohoni2020no, eyuboglu2022domino} used clustering or mixture modeling with dimensionality reduction such as U-MAP \cite{sohoni2020no}, SVD \cite{eyuboglu2022domino}. \cite{d2022spotlight} solves an optimization problem to find high loss data points given a subgroup size.
++A data slice denotes a group of data examples that share a common attribute or characteristic \cite{eyuboglu2022domino}. Slice discovery aims to discover semantically meaningful subgroups from unstructured input data. Typical usage of slice discovery is to identify data slices where the model underperforms. For example, \cite{de2019does} analyzed off-the-shelf object recognition models' performance with additional context annotations, revealing that model performance can vary depending on the geographical location where the image is taken. \cite{winkler2019association} shows that the melanoma detection models do not work well for dermoscopic images with skin markings since they use those markings as a spurious feature. \cite{oakden2020hidden} found pneumothorax classification models in chest X-rays underperform for chest x-ray images with chest drains. To discover such data slices without additional annotations, a variety of strategies have been employed. \cite{oakden2020hidden, sohoni2020no, eyuboglu2022domino} used clustering or mixture modeling with dimensionality reduction such as U-MAP \cite{sohoni2020no}, SVD \cite{eyuboglu2022domino}. \cite{d2022spotlight} solves an optimization problem to find high loss data points given a subgroup size.
+ 
+-While typical slice discovery methods require access to true labels to find underperforming data slices, weak superivison setting does not allow it. To work this around, we replace true labels with pseudolabels generated by label model. And, slice discovery methods are applied for outputs of each LF. Thus, the discovered data slices represent data points where each LF disagrees with the aggregated pseudolabels.+While typical slice discovery methods require access to true labels to find underperforming data slices, the weak supervision setting does not allow it. To address this, we replace true labels with pseudolabels generated by the label model and apply slice discovery to each LF's outputs. Thus, the discovered data slices represent data points where each LF disagrees with the aggregated pseudolabels.--- mywriting/neurips2023_sbm/appendices/3_algorithm_details.tex
++++ astra6.0/neurips2023_sbm/appendices/3_algorithm_details.tex
+@@ -87,6 +87,6 @@
+ \end{algorithm}
+ 
+ 
+-In this appendix section, we discuss the details of the algorithms we used. The overall WS pipeline including SBM is illustrated in Figure \ref{fig:overall_pipeline}. Our method is placed in the first step as a refinement of noisy labels. In this step, we improve the noisy labels by transporting the low accuracy group to the high accuracy group. To identify low accuracy and high accuracy groups, we estimate accuracy using Algorithm \ref{alg:triplet}. After estimating accuracies, we transport the low accuracy group to the high accuracy group and get refined labels for the low accuracy group by Algorithm \ref{alg:transport}. Linear OT (Optimal Transport) is used to estimate a mapping. Sinkhorn OT approximates optimal coupling using Sinkhorn iteration. After obtaining the optimal coupling, data points from the low accuracy group are mapped to the coupled data points in the high accuracy group. If OT type is not given, data points from the low accuracy group are mapped to the 1-nearest neighbor in the high accuracy group. After obtaining mapped points, weak labels associated with mapped points in the target group are used for the data points from the low accuracy group.
++We describe the algorithms used in our experiments. The overall WS pipeline including SBM is illustrated in Figure \ref{fig:overall_pipeline}. Our method is placed in the first step as a refinement of noisy labels. In this step, we improve the noisy labels by transporting the low accuracy group to the high accuracy group. To identify low accuracy and high accuracy groups, we estimate accuracy using Algorithm \ref{alg:triplet}. After estimating accuracies, we transport the low accuracy group to the high accuracy group and get refined labels for the low accuracy group by Algorithm \ref{alg:transport}. Linear OT (Optimal Transport) is used to estimate a mapping. Sinkhorn OT approximates optimal coupling using Sinkhorn iteration. After obtaining the optimal coupling, data points from the low accuracy group are mapped to the coupled data points in the high accuracy group. If OT type is not given, data points from the low accuracy group are mapped to the 1-nearest neighbor in the high accuracy group. After obtaining mapped points, weak labels associated with mapped points in the target group are used for the data points from the low accuracy group.
+ 
+-The next step is a standard weak supervision pipeline step -- training a label model and running inference to obtain pseudolabels. Finally, we train the end model. We used the off-the-shelf label model Snorkel \citep{bach2018snorkel} for the label model and logistic regression as the end model in all experiments unless otherwise stated. For the optimal transport algorithm implementation, we used the Python POT package \citep{flamary2021pot}.
++We then follow the standard weak supervision pipeline: train a label model and run inference to obtain pseudolabels. Finally, we train the end model. We used the off-the-shelf Snorkel model \citep{bach2018snorkel} for the label model and logistic regression as the end model in all experiments unless otherwise stated. For the optimal transport algorithm implementation, we used the Python POT package \citep{flamary2021pot}.
+--- mywriting/neurips2023_sbm/appendices/4_theory_details.tex
++++ astra6.0/neurips2023_sbm/appendices/4_theory_details.tex
+@@ -55,7 +55,7 @@
+ with probability $1-e^{-t}-\frac{1}{n_1}$. 
+ \end{T2}
+ 
+-We use the result from \cite{flamary2019concentration}, which bounds the difference of the true $h$ and empirical $\hat h$ Monge estimators between two distributions $P_0(x)$ and $P_1(x')$. Let $\mathbf r(\Sigma)$, $\lambda_{\min}(\Sigma)$ and $\lambda_{\max}(\Sigma)$ denote the effective rank, minimum and maximum eigenvalues of matrix $\Sigma$ respectively. Then,
++We use the result from \cite{flamary2019concentration}, which bounds the difference between the true $h$ and empirical $\hat h$ Monge estimators between two distributions $P_0(x)$ and $P_1(x')$. Let $\mathbf r(\Sigma)$, $\lambda_{\min}(\Sigma)$ and $\lambda_{\max}(\Sigma)$ denote the effective rank, minimum and maximum eigenvalues of matrix $\Sigma$ respectively. Then,
+ 
+ \begin{lemma}[\cite{flamary2019concentration}] \label{lem1}
+ Let $P_0(x)$ and $P_1(x')$ be sub-Gaussian distributions on $\mathcal X=\mathbb R^d$ with expectations $\mu_0, \mu_1$ and positive-definite covariance operators $\Sigma_0, \Sigma_1$ respectively. We observe $n_0$ points from the distribution $P_0(x)$ and $n_1$ points from the distribution $P_1(x')$. We assume that
+@@ -88,7 +88,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-    We will demonstrate that, because $\norm{\nabla_{x} P(\lambda(x)=y)}$ is bounded above by $4\theta_0$, $P(\lambda(x)=y)$ must be $4\theta_0$-Lipschitsz with respect to $x$. First,
++    We will demonstrate that, because $\norm{\nabla_{x} P(\lambda(x)=y)}$ is bounded above by $4\theta_0$, $P(\lambda(x)=y)$ must be $4\theta_0$-Lipschitz with respect to $x$. First,
+     \begin{align*}
+         P(\lambda(x)=y) &= \frac{\exp(\theta_0 \phi(x, x^{\text{center}_{0}}))}{\exp(\theta_0 \phi(x, x^{\text{center}_{0}})) + \exp(-\theta_0 \phi(x, x^{\text{center}_{0}}))}\\
+         &= \frac{1}{1+\exp(-2\theta_0 \phi(x, x^{\text{center}_{0}}))}\\
+--- mywriting/neurips2023_sbm/appendices/5_experiment_details.tex
++++ astra6.0/neurips2023_sbm/appendices/5_experiment_details.tex
+@@ -42,7 +42,7 @@
+ %
+ Demographic features include age, work class, education, marital status, occupation, relationship, race, capital gain and loss, work hours per week, and native country.
+ %
+-The group variable is whether age is greater than 25 or not. The training data has 32,561 examples, and the test data has 16,281 examples.
++The group variable indicates whether age exceeds 25. The training data has 32,561 examples, and the test data has 16,281 examples.
+ 
+ \paragraph{BankMarketing} The bank marketing dataset \citep{moro2014data} was collected during the direct marketing campaigns of a Portuguese banking institution from 2008 to 2013.
+ %
+@@ -54,7 +54,7 @@
+ %
+ The total number of instances is 41,188, where the training dataset has 28,831 rows and the test dataset has 12,357 rows.
+ 
+-\paragraph{CivilComments} The CivilComments dataset \citep{borkan2019nuanced} is constructed from data collected in Jigsaw online conversattion platform.
++\paragraph{CivilComments} The CivilComments dataset \citep{borkan2019nuanced} is constructed from data collected in Jigsaw online conversation platform.
+ %
+ We used the dataset downloaded from \citep{koh2021wilds}.
+ %
+@@ -66,7 +66,7 @@
+ %
+ The total number of instances is 402,820, where the training dataset has 269,038 rows and the test dataset has 133,782 rows.
+ 
+-\paragraph{HateXplain} The HateXplain dataset \citep{mathew2021hatexplain} is comments collected from Twitter and Gab and labeled through Amazon Mechanical Turk.
++\paragraph{HateXplain} The HateXplain dataset \citep{mathew2021hatexplain} contains comments collected from Twitter and Gab and labeled through Amazon Mechanical Turk.
+ %
+ Features are extracted using BERT embeddings from comments.
+ %
+@@ -82,7 +82,7 @@
+ %
+ The total number of instances is 17,281, where the training set has 15,360 rows and the test set has 1,921 rows.
+ 
+-\paragraph{CelebA} The CelebA dataset \citep{liu2015faceattributes} is the image datasets that has images of faces with various attributes.
++\paragraph{CelebA} The CelebA dataset \citep{liu2015faceattributes} contains face images annotated with various attributes.
+ %
+ Features are extracted using CLIP\citep{radford2021learning} embeddings from images.
+ %
+@@ -92,7 +92,7 @@
+ %
+ The total number of instances is 202,599, where the training set has 162,770 rows and the test set has 39,829 rows.
+ 
+-\paragraph{UTKFace} UTKFace dataset \citep{zhifei2017cvpr} consists of faces images in the wild with annotations of age, gender, and ethnicity.
++\paragraph{UTKFace} UTKFace dataset \citep{zhifei2017cvpr} consists of face images in the wild with annotations of age, gender, and ethnicity.
+ %
+ Features are extracted using CLIP embeddings from images.
+ %
+@@ -113,7 +113,7 @@
+ An example sentence is "This person is 37 years old. This person works in a management job. This person is married. This person has a university degree. This person doesn't have a housing loan. This person has a personal loan. This person's contact is a cellular. The last contact was on a Thursday in May. The call lasted for 195 seconds. 1 times of contacts performed during this campaign. Before this campaign, 0 times of contacts have been performed for this person. The employment variation rate of this person is -1.8\%. The consumer price index of this person is 92.893\%. The consumer confidence index of this person is -46.2\%. The euribor 3 month rate of this person is 1.327\%. The number of employees is 5099."
+ 
+ \subsection{LF details} \label{appendix_subsec:lf_details}
+-In this subsection, we describe the labeling functions used in the experiments. The performances of labeling functions, including our SBM results, are reported in Table \ref{tab:tabular_LF} $\sim$ \ref{tab:vision_sinkhorn_LF}. In SBM result tables, performance, fairness improvement by SBM are green colored.
++In this subsection, we describe the labeling functions used in the experiments. The performances of labeling functions, including our SBM results, are reported in Table \ref{tab:tabular_LF} $\sim$ \ref{tab:vision_sinkhorn_LF}. In SBM result tables, improvements in performance and fairness from SBM are shown in green.
+ 
+ \paragraph{Adult} We generated heuristic labeling functions based on the features as follows.
+ \begin{itemize}
+@@ -164,7 +164,7 @@
+                  "lack", "brain", "incompetent", "sociopath"]
+ \end{itemize}
+ 
+-\paragraph{HateXplain} We used heuristic the same labeling functions with CivilComments. However, their performance was close to random guess (accuracy close to 0.5), so we added 5 pretrained model LFs from detoxify \cite{Detoxify} repository. We used models listed as original, unbiased, multilingual, original-small, unbiased-small.
++\paragraph{HateXplain} We used the same heuristic labeling functions as for CivilComments. However, their performance was close to random guessing (accuracy close to 0.5), so we added 5 pretrained model LFs from detoxify \cite{Detoxify} repository. We used models listed as original, unbiased, multilingual, original-small, unbiased-small.
+ 
+ \paragraph{CelebA} We used models pretrained from other datasets as LFs.
+ \begin{itemize}
+@@ -680,7 +680,7 @@
+ 
+ \clearpage
+ \subsection{Compatibility with other fair ML methods}\label{appendix_subsec:comb_others}
+-One advantage of our method is that we can use other successful fair ML methods in a supervised learning setting on top of SBM, since our method works in weak label sources while traditional fair ML methods work in the preprocessing/training/postprocessing steps, which are independent of the label model. To make this point, we tried traditional fair ML methods from fairlearn \citep{bird2020fairlearn} with each of WS settings. We used CorrelationRemover, ExponentiatedGradient \citep{agarwal2018reductions}, ThresholdOptimizer \citep{hardt2016equality} with the demographic parity (DP), equal opportunity (EO) as parity criteria, and accuracy as the performance criteria. The results are reported in Table \ref{tab:adult_comb_others} - \ref{tab:utkface_comb_others}. As expected, combining with other methods yields an accuracy-fairness tradeoff given weak label sources. Typically, SBM yields additional gains upon traditional fair ML methods. One another observation is that fair ML methods to modify equal opportunity typically fail to achieve the reduction of $\Delta_{EO}$. This can be interpreted as the result of the noise in the training set labels. 
++One advantage of our method is that we can use other successful fair ML methods in a supervised learning setting on top of SBM, since our method works in weak label sources while traditional fair ML methods work in the preprocessing/training/postprocessing steps, which are independent of the label model. To make this point, we tried traditional fair ML methods from fairlearn \citep{bird2020fairlearn} with each of WS settings. We used CorrelationRemover, ExponentiatedGradient \citep{agarwal2018reductions}, ThresholdOptimizer \citep{hardt2016equality} with the demographic parity (DP), equal opportunity (EO) as parity criteria, and accuracy as the performance criteria. The results are reported in Table \ref{tab:adult_comb_others} - \ref{tab:utkface_comb_others}. As expected, combining with other methods yields an accuracy-fairness tradeoff given weak label sources. Typically, SBM yields additional gains upon traditional fair ML methods. Another observation is that fair ML methods to modify equal opportunity typically fail to achieve the reduction of $\Delta_{EO}$. This can be interpreted as the result of the noise in the training set labels. 
+ 
+ 
+ 
+@@ -977,12 +977,12 @@
+ \end{figure}
+ 
+ \paragraph{Claim Investigated} %
+-One seemingly possible argument is that diversifying LFs can naturally resolve unfairness, weakening the necessity of our method. We hypothesized that simplying increasing the number of LFs does not improve fairness, while our method can further improve fairness as the number of LFs increases.
++One possible argument is that diversifying LFs can resolve unfairness, reducing the need for our method. We hypothesized that simply increasing the number of LFs does not improve fairness, while our method can further improve fairness as the number of LFs increases.
+ %
+ To show this, we generate unfair synthetic data and increase the number of LFs and see if our method can remedy LF fairness and improve LF performance when LFs are diversified.
+ 
+ \paragraph{Setup and Procedure} %
+-We generated a synthetic dataset ($n=10000$) with the similar procedure as the previous synthetic experiment. Input samples in $\real^{2}$ are taken from $\sim \mathcal{N}(0, I)$, and true labels $Y$ are generated by $Y = 1[X[:, 0] \geq 0]$. Group transformation   $g_b(x): x+b$ is applied to a random half of samples, where $b \sim \mathcal{U}([10, 50]^2)$. We varied LFs by randomly sampling parameters based on our label model. Specifically, parameters for each LFs are sampled from $\theta_j \sim \mathcal{U}(0.1, 3)$, $x^{center_j} \sim \mathcal{U}([-5, 5]^2)$. We varied the number of LFs from $3$ to $30$. We repeat experiments 10 times with different seeds and provide means and confidence intervals.
++We generated a synthetic dataset ($n=10000$) using a procedure similar to the previous synthetic experiment. Input samples in $\real^{2}$ are taken from $\sim \mathcal{N}(0, I)$, and true labels $Y$ are generated by $Y = 1[X[:, 0] \geq 0]$. Group transformation   $g_b(x): x+b$ is applied to a random half of samples, where $b \sim \mathcal{U}([10, 50]^2)$. We varied LFs by randomly sampling parameters based on our label model. Specifically, parameters for each LF are sampled from $\theta_j \sim \mathcal{U}(0.1, 3)$, $x^{center_j} \sim \mathcal{U}([-5, 5]^2)$. We varied the number of LFs from $3$ to $30$. We repeat experiments 10 times with different seeds and provide means and confidence intervals.
+ 
+ \paragraph{Results}
+ The result is reported in Figure \ref{fig:synthetic_num_lfs}. The result shows that simply diversifying label sources does not improve fairness---though performance can be improved by adding more LFs. On the other hand, SBM resolves unfairness and yields better performance by mitigating source bias.

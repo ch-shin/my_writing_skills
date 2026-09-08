@@ -1,0 +1,75 @@
+%%%%%%%%%%%% Gray color table %%%%%%%%%%
+% \begin{table*}[t!]
+% \caption{Comparison with aggregation methods using individually intervened LLM judges. While other baselines aggregate scores from debiased LLM judges, \textsc{CARE} operates directly on raw outputs. 
+% %Lower MAE and higher Kendall’s $\tau$ indicate better performance.
+% }\label{tab:results_intervention}
+% \centering
+% \resizebox{0.6\textwidth}{!}{%
+% \begin{tabular}{@{}c|cc|cc|cc@{}}
+% \toprule
+%  & \multicolumn{2}{c|}{\textbf{FeedbackQA}} & \multicolumn{2}{c|}{\textbf{HelpSteer2}} & \multicolumn{2}{c}{\textbf{UltraFeedback}} \\ \cmidrule(l){2-7} 
+%  & \multicolumn{1}{c|}{MAE ($\downarrow$)} & $\tau$ ($\uparrow$) & \multicolumn{1}{c|}{MAE ($\downarrow$)} & $\tau$ ($\uparrow$) & \multicolumn{1}{c|}{MAE ($\downarrow$)} & $\tau$ ($\uparrow$) \\ \midrule
+% \rowcolor[HTML]{EFEFEF} 
+% MV & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}0.8004} & 0.9640 & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}0.9951} & 0.1629 & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}0.8562} & 0.2799 \\
+% AVG & \multicolumn{1}{c|}{0.8029} & 0.4412 & \multicolumn{1}{c|}{0.9822} & 0.1611 & \multicolumn{1}{c|}{0.6801} & 0.3704 \\
+% \rowcolor[HTML]{EFEFEF} 
+% WS & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{0.7674}} & 0.4429 & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}1.3030} & 0.1511 & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}1.1516} & 0.3588 \\
+% UWS & \multicolumn{1}{c|}{0.8117} & 0.4390 & \multicolumn{1}{c|}{0.9849} & 0.1697 & \multicolumn{1}{c|}{0.6683} & 0.3782 \\
+% \rowcolor[HTML]{EFEFEF} 
+% CARE & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}0.7866} & \textbf{0.4542} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{0.9742}} & \textbf{0.1805} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{0.6379}} & \textbf{0.3806} \\ \bottomrule
+% \end{tabular}%
+% }
+% \end{table*}
+
+%%%%%%%%%%% Colorify tables %%%%%%%%%%
+% \begin{table*}[t!]
+% \caption{Comparison with aggregation methods using individually intervened LLM judges. While other baselines aggregate scores from debiased LLM judges, \textsc{CARE} operates directly on raw outputs. 
+%Lower MAE and higher Kendall’s $\tau$ indicate better performance.
+% }\label{tab:results_intervention}
+% \centering
+% \resizebox{0.6\textwidth}{!}{%
+% \begin{tabular}{@{}c|cc|cc|cc@{}}
+% \toprule
+ % & \multicolumn{2}{c|}{\textbf{FeedbackQA}} & \multicolumn{2}{c|}{\textbf{HelpSteer2}} & \multicolumn{2}{c}{\textbf{UltraFeedback}} \\ \cmidrule(l){2-7} 
+ % & \multicolumn{1}{c|}{\cellcolor{red!30}MAE ($\downarrow$)} & \cellcolor{green!30}$\tau$ ($\uparrow$) & \multicolumn{1}{c|}{\cellcolor{red!30}MAE ($\downarrow$)} & \cellcolor{green!30}$\tau$ ($\uparrow$) & \multicolumn{1}{c|}{\cellcolor{red!30}MAE ($\downarrow$)} & \cellcolor{green!30}$\tau$ ($\uparrow$) \\ \midrule
+
+% MV & \multicolumn{1}{c|}{\cellcolor{red!20}0.8004} & \cellcolor{green!20}0.9640 & \multicolumn{1}{c|}{\cellcolor{red!20}0.9951} & \cellcolor{green!20}0.1629 & \multicolumn{1}{c|}{\cellcolor{red!20}0.8562} & \cellcolor{green!20}0.2799 \\
+
+% AVG & \multicolumn{1}{c|}{\cellcolor{red!10}0.8029} & \cellcolor{green!10}0.4412 & \multicolumn{1}{c|}{\cellcolor{red!10}0.9822} & \cellcolor{green!10}0.1611 & \multicolumn{1}{c|}{\cellcolor{red!10}0.6801} & \cellcolor{green!10}0.3704 \\
+
+% WS & \multicolumn{1}{c|}{\textbf{\cellcolor{red!20}0.7674}} & \cellcolor{green!20}0.4429 & \multicolumn{1}{c|}{\cellcolor{red!20}1.3030} & \cellcolor{green!20}0.1511 & \multicolumn{1}{c|}{\cellcolor{red!20}1.1516} & \cellcolor{green!20}0.3588 \\
+
+% UWS & \multicolumn{1}{c|}{\cellcolor{red!10}0.8117} & \cellcolor{green!10}0.4390 & \multicolumn{1}{c|}{\cellcolor{red!10}0.9849} & \cellcolor{green!10}0.1697 & \multicolumn{1}{c|}{\cellcolor{red!10}0.6683} & \cellcolor{green!10}0.3782 \\
+
+% CARE & \multicolumn{1}{c|}{\cellcolor{red!20}0.7866} & \textbf{\cellcolor{green!20}0.4542} & \multicolumn{1}{c|}{\textbf{\cellcolor{red!20}0.9742}} & \textbf{\cellcolor{green!20}0.1805} & \multicolumn{1}{c|}{\textbf{\cellcolor{red!20}0.6379}} & \textbf{\cellcolor{green!20}0.3806} \\ \bottomrule
+% \end{tabular}%
+% }
+% \end{table*}
+
+
+
+\begin{table*}[t!]
+\caption{Comparison of aggregation methods using individually intervened LLM judges. While other baselines aggregate scores from debiased LLM judges, \textsc{CARE} operates directly on raw outputs.}
+\label{tab:results_intervention}
+\centering
+\sisetup{
+  round-mode=places,
+  round-precision=4,
+  table-format=1.4,
+  table-number-alignment=center
+}
+\small
+\begin{tabularx}{0.69\textwidth}{@{}l *{6}{S}@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{FeedbackQA}} & \multicolumn{2}{c}{\textbf{HelpSteer2}} & \multicolumn{2}{c}{\textbf{UltraFeedback}} \\ 
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+ & {\cellcolor{blue!10}MAE ($\downarrow$)} & {\cellcolor{teal!10}$\tau$ ($\uparrow$)} & {\cellcolor{blue!10}MAE ($\downarrow$)} & {\cellcolor{teal!10}$\tau$ ($\uparrow$)} & {\cellcolor{blue!10}MAE ($\downarrow$)} & {\cellcolor{teal!10}$\tau$ ($\uparrow$)} \\ 
+\midrule
+MV   & {\cellcolor{blue!10}0.8004} & {\cellcolor{teal!10}0.3964} & {\cellcolor{blue!10}0.9951} & {\cellcolor{teal!10}0.1629} & {\cellcolor{blue!10}0.8562} & {\cellcolor{teal!10}0.2799} \\
+AVG  & {\cellcolor{blue!10}0.8029} & {\cellcolor{teal!10}0.4412} & {\cellcolor{blue!10}0.9822} & {\cellcolor{teal!10}0.1611} & {\cellcolor{blue!10}0.6801} & {\cellcolor{teal!10}0.3704} \\
+WS   & {\cellcolor{blue!10}\textbf{0.7674}} & {\cellcolor{teal!10}0.4429} & {\cellcolor{blue!10}1.3030} & {\cellcolor{teal!10}0.1511} & {\cellcolor{blue!10}1.1516} & {\cellcolor{teal!10}0.3588} \\
+UWS  & {\cellcolor{blue!10}0.8117} & {\cellcolor{teal!10}0.4390} & {\cellcolor{blue!10}0.9849} & {\cellcolor{teal!10}0.1697} & {\cellcolor{blue!10}0.6683} & {\cellcolor{teal!10}0.3782} \\
+CARE & {\cellcolor{blue!10}0.7866} & {\cellcolor{teal!10}\textbf{0.4542}} & {\cellcolor{blue!10}\textbf{0.9742}} & {\cellcolor{teal!10}\textbf{0.1805}} & {\cellcolor{blue!10}\textbf{0.6379}} & {\cellcolor{teal!10}\textbf{0.3806}} \\ 
+\bottomrule
+\end{tabularx}
+\end{table*}

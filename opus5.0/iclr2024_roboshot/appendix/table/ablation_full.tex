@@ -1,0 +1,42 @@
+\begin{table}[ht]
+\small
+\caption{Ablation. Best WG and Gap performance \textbf{bolded}, second best \underline{underlined}.}
+   \label{tab:projection_ablations}
+   \centering
+   \setlength\tabcolsep{1pt}
+   \begin{tabular}{llccccccccccccc}
+     \toprule
+    \multirow{2}{*}{Dataset} & \multirow{2}{*}{Model} & \multicolumn{3}{c}{ZS} & \multicolumn{3}{c}{Ours ($v^j$ only)} & \multicolumn{3}{c}{Ours ($u^k$ only)} & \multicolumn{3}{c}{Ours (both)} \\ 
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11} \cmidrule(lr){12-14}
+    && AVG & WG($\uparrow$) & Gap($\downarrow$) & AVG & WG($\uparrow$) &Gap($\downarrow$) & AVG & WG($\uparrow$) &Gap($\downarrow$) & AVG & WG($\uparrow$) &Gap($\downarrow$)   \\
+    \toprule
+     \multirow{3}{*}{Waterbirds}
+     & CLIP (ViT-B-32) & 80.7 & 27.9 & 52.8 & 82.0 & \underline{50.4} & \underline{31.6} & 82.6 & 30.2 & 52.4 & 83.0 & \cellcolor{blue!20}{\textbf{54.4}} & \cellcolor{green!20}{\textbf{28.6}} \\
+      & CLIP (ViT-L-14)& 88.7 & 27.3 & 61.4 & 82.7 & \underline{35.8} & \underline{46.9} & 88.3 & 29.8 & 58.5 & 79.9 & \cellcolor{blue!20}{\textbf{45.2}} & \cellcolor{green!20}{\textbf{34}}.7 \\
+     & ALIGN & 72.0 & \underline{50.3} & 21.7 & 56.4 & 41.6 & 14.8 & 62.8 & \cellcolor{blue!20}{\textbf{56.4}} & \cellcolor{green!20}{\textbf{6.4}} & 50.9 & 41.0 & \underline{9.9}  \\
+     & AltCLIP & 90.1 & 35.8 & 54.3 & 81.4 & \cellcolor{blue!20}{\textbf{59.0}} & \cellcolor{green!20}{\textbf{22.4}} & 89.1 & 35.2 & 53.9 & 78.5 & \underline{54.8} & \underline{23.7}  \\
+     \midrule
+     \multirow{3}{*}{CelebA}
+     & CLIP (ViT-B-32) & 80.1 & 72.7 & 7.4 & 85.2 & \cellcolor{blue!20}{\textbf{81.5}} & \cellcolor{green!20}{\textbf{3.7}} & 79.6 & 71.3 & 8.3 & 84.8 & \underline{80.5} &  \underline{4.3} \\
+     & CLIP (ViT-L-14) & 80.6 & 74.3 & 6.3 & 85.9 & \cellcolor{blue!20}{\textbf{82.8}} & \underline{3.1} & 80.0 & 73.1 & 6.9 & 85.5 & \underline{82.6} & \cellcolor{green!20}{\textbf{2.9}} \\
+     & ALIGN & 81.8 & 77.2 & 4.6 & 83.9 & 78.0 & 5.7 & 83.9 & \underline{81.4} & \cellcolor{green!20}{\textbf{2.5}} & 86.3 & \cellcolor{blue!20}{\textbf{83.4}} & \underline{2.9} \\
+     & AltCLIP & 82.3 & \cellcolor{blue!20}{\textbf{79.7}} & \cellcolor{green!20}{\textbf{2.6}} &  86.1 & 75.6 & 10.5 & 81.9 & \underline{79.0} & \underline{2.9} & 86.0 & 77.2 & 8.8 \\
+      \midrule
+     \multirow{3}{*}{PACS}
+     & CLIP (ViT-B-32) & 96.7 & 82.1 & 14.6 & 97.0 & 83.7 & 13.3 & 96.6 & \underline{84.2} & \underline{12.4} & 97.0 & \cellcolor{blue!20}{\textbf{86.3}} & \cellcolor{green!20}{\textbf{10.7}} \\
+     & CLIP (ViT-L-14) & 98.1 & 79.8 & 18.3 & 98.0 & 79.8 & 18.2 & 98.1 & \underline{83.8} & \underline{14.3} & 98.1 & \cellcolor{blue!20}{\textbf{83.9}} & \cellcolor{green!20}{\textbf{14.2}} \\
+     & ALIGN & 95.8 & \underline{77.1} & \underline{18.7} & 95.8 & \cellcolor{blue!20}{\textbf{78.0}} & \cellcolor{green!20}{\textbf{17.8}} & 95.1 & 71.1 & 24.0 & 95.0 & 73.8 & 21.2 \\
+     & AltCLIP & 98.5 & 82.6 & 15.9 & 98.4 & 83.0 & 15.4 & 98.6 & \underline{88.8} & \underline{9.8} & 98.7 & \cellcolor{blue!20}{\textbf{89.5}} & \cellcolor{green!20}{\textbf{9.2}} \\
+     \midrule
+     \multirow{3}{*}{VLCS}
+     & CLIP (ViT-B-32)&  75.6 & 20.5 & 55.1 & 75.6 & 22.7 & 52.9 & 76.4 & \underline{29.5} & \underline{46.9} & 76.5 & \cellcolor{blue!20}{\textbf{33.0}} & \cellcolor{green!20}{\textbf{43.5}} \\
+     & CLIP (ViT-L-14) & 72.6 & 4.2 & 68.4 & 70.9 & 6.8 & \underline{64.1} & 73.4 & \underline{8.9} & 64.5 & 71.1 & \cellcolor{blue!20}{\textbf{12.6}} & \cellcolor{green!20}{\textbf{58.5}} \\
+     & ALIGN & 78.8 & 33.0 & 45.8 & 78.2 & 30.7 & 47.5 & 78.0 & \cellcolor{blue!20}{\textbf{43.2}} & \cellcolor{green!20}{\textbf{34.8}}  & 77.6 & \underline{39.8} & \underline{37.8}\\
+     & AltCLIP & 78.3 & \underline{24.7} & \cellcolor{green!20}{\textbf{53.6}} & 77.5 & 24.4  & \underline{53.1} & 79.0 & 20.5 & 58.5 & 78.9 & \cellcolor{blue!20}{\textbf{25.0}} & 53.9  \\
+     \midrule
+     CXR14
+     & BiomedCLIP & 55.3 & 28.9 & 26.4 & 55.7 & \cellcolor{blue!20}{\textbf{41.8}} & \cellcolor{green!20}{\textbf{13.9}} & 54.8 & 21.8 & 33.0  & 56.2 & \underline{41.6} & \underline{14.6}
+     \\
+    \bottomrule
+   \end{tabular}
+ \end{table}

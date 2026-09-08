@@ -1,0 +1,188 @@
+\documentclass[letterpaper]{article}
+\input{math_commands}
+
+
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2024
+
+
+% ready for submission
+% \usepackage{neurips_2024}
+
+
+% to compile a preprint version, e.g., for submission to arXiv, add add the
+% [preprint] option:
+    % \usepackage[preprint]{neurips_2024}
+
+
+% to compile a camera-ready version, add the [final] option, e.g.:
+    \usepackage[final]{neurips_2024}
+
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2024}
+
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+
+% From the arxiv paper
+\usepackage{graphicx}
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{tikz}
+\usetikzlibrary{shapes.misc, positioning}
+\usepackage{thmtools,thm-restate}
+% \usepackage{cite}
+\usepackage{parskip}
+\usepackage{authblk}
+\usepackage{amsmath}  % Define \boldsymbol (in amsbsy too) and align
+\usepackage{amsthm}
+\usepackage{wrapfig}
+\usepackage{xcolor}
+\usepackage{arydshln}
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{caption}
+% \usepackage[numbers,sort]{natbib}
+\newcommand{\yrcite}[1]{\citeyearpar{#1}}
+
+%Allowing tables to go next to figures
+% \usepackage{floatrow}
+% Table float box with bottom caption, box width adjusted to content
+% \newfloatcommand{capbtabbox}{table}[][\FBwidth]
+
+% Macros used in the paper
+\usepackage{macros}
+\usepackage{basic}
+
+% Additional packages
+\usepackage{bbm}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{arydshln}
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{arydshln}
+% \usepackage{minipage}
+\usepackage{wrapfig}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+
+\title{OTTER: Effortless Label Distribution Adaptation of Zero-shot Models}
+
+\newcommand{\SYSNAME}{\textsc{OTTER}}
+\newcommand{\OTTER}{\SYSNAME}
+\newcommand{\ROTTER}{R-\SYSNAME}
+\newcommand{\BASELINE}{\textsc{CLIPPR}}
+
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to LaTeX to determine where to break the
+% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+% authors names on the first line, and the last on the second line, try using
+% \AND instead of \And before the third author name.
+
+
+\author{%
+  \textbf{Changho Shin, Jitian Zhao, Sonia Cromp, Harit Vishwakarma, Frederic Sala}\\
+  Department of Computer Sciences \\
+  University of Wisconsin-Madison \\
+  \texttt{\{cshin23, jzhao326, cromp, hvishwakarma, fsala\}@wisc.edu}
+  % examples of more authors
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \AND
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+}
+
+
+\begin{document}
+
+
+\maketitle
+
+
+\input{sections/0_abstract}
+\input{sections/1_intro}
+\input{sections/2_method}
+\input{sections/3_theory}
+\input{sections/4_experiments}
+\input{sections/5_related_works}
+\input{sections/6_conclusion}
+
+\newpage
+\subsubsection*{Acknowledgments}
+We are grateful for the support of the NSF under CCF2106707 (Program Synthesis for Weak Supervision) and the Wisconsin Alumni Research Foundation (WARF). Jitian Zhao gratefully acknowledge support from the IFDS at UW-Madison and NSF through TRIPODS grant 2023239 for their support. We thank Nick Roberts for his valuable discussions and insights.
+
+\bibliography{main}
+\bibliographystyle{plainnat}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\appendix
+\section*{Appendix}
+The appendix contains glossary, algorithm details, proofs, and detailed experimental results. The glossary contains a convenient reminder of our terminology (Appendix \ref{appsec:glossary}). Appendix \ref{sec:related_works} provides more related works and discussion about the relationship between our work and related papers.
+Appendix \ref{appsec:algorithm_details} describes the relevant algorithms used in our experiments, including Prior Matching \cite{liusie2023mitigating} and BBSE \cite{lipton2018detectingbbse}.
+%
+Appendix \ref{appsec:theory_details} provides the proofs of theorems that appeared in Section \ref{sec:theoretical_results}.
+%
+Finally, we give more details and analysis of the experiments and provide additional experiment results in Appendix \ref{appsec:experiment_details}.
+% In Appendix \ref{appendix:exp_details}, we give more details and analysis of the experiments and provide additional experiment results.
+% --> Do we actually need a separated appendix section for this?
+% Finally, Appendix \ref{appendix:addition_exps} entails additional experiments combining $\comnivore$ with other methods to highlight its versatility.
+
+\input{appendices/0_glossary}
+\input{appendices/1_more_background}
+\input{appendices/2_algorithm_details}
+\input{appendices/3_theory_details}
+\input{appendices/4_experiment_details}
+\input{checklist}
+
+
+\end{document}

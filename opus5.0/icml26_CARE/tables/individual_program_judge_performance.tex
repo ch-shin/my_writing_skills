@@ -1,0 +1,88 @@
+%%%%%%%%%%% Color-coded program-judge results (alternating rows) %%%%%%%%%%%
+% \begin{table*}[h]
+% \caption{Program Judge Performance. (*) represents the selected judges in Section \ref{subsec:exp_effective_integ_program_judges}.}\label{tab:results_individual_program_judges_performance}
+% \centering
+% \resizebox{0.9\textwidth}{!}{%
+% \begin{tabular}{@{}c|cc|cc|cc@{}}
+% \toprule
+ % & \multicolumn{2}{c|}{\textbf{FeedbackQA}} &
+   % \multicolumn{2}{c|}{\textbf{HelpSteer2}} &
+   % \multicolumn{2}{c}{\textbf{UltraFeedback}} \\
+% \cmidrule(l){2-7}
+ % & \multicolumn{1}{c|}{\cellcolor{red!30}MAE ($\downarrow$)} & \cellcolor{green!30}$\tau$ ($\uparrow$) &
+   % \multicolumn{1}{c|}{\cellcolor{red!30}MAE ($\downarrow$)} & \cellcolor{green!30}$\tau$ ($\uparrow$) &
+   % \multicolumn{1}{c|}{\cellcolor{red!30}MAE ($\downarrow$)} & \cellcolor{green!30}$\tau$ ($\uparrow$) \\ \midrule
+% factuality\_check\_score (*)                  & \multicolumn{1}{c|}{\cellcolor{red!20}1.9956} & \cellcolor{green!20}0.0872 & \multicolumn{1}{c|}{\cellcolor{red!20}1.1992} & \cellcolor{green!20}0.0075 & \multicolumn{1}{c|}{\cellcolor{red!20}1.1910} & \cellcolor{green!20}0.0492 \\
+% factuality\_factKB\_score (*)                 & \multicolumn{1}{c|}{\cellcolor{red!10}1.0343} & \cellcolor{green!10}0.2288 & \multicolumn{1}{c|}{\cellcolor{red!10}1.7180} & \cellcolor{green!10}0.0414 & \multicolumn{1}{c|}{\cellcolor{red!10}1.4342} & \cellcolor{green!10}0.1051 \\ 
+% readability\_flesch\_reading  (*)            & \multicolumn{1}{c|}{\cellcolor{red!20}1.2185} & \cellcolor{green!20}0.0431 & \multicolumn{1}{c|}{\cellcolor{red!20}2.5682} & \cellcolor{green!20}0.0445 & \multicolumn{1}{c|}{\cellcolor{red!20}2.5145} & \cellcolor{green!20}0.1396 \\ 
+% readability\_smog (*)                       & \multicolumn{1}{c|}{\cellcolor{red!10}0.9805} & \cellcolor{green!10}0.1277 & \multicolumn{1}{c|}{\cellcolor{red!10}2.3286} & \cellcolor{green!10}0.0283 & \multicolumn{1}{c|}{\cellcolor{red!10}2.3122} & \cellcolor{green!10}0.1604 \\ 
+% relevance\_bleu                          & \multicolumn{1}{c|}{\cellcolor{red!20}1.4035} & \cellcolor{green!20}0.0126 & \multicolumn{1}{c|}{\cellcolor{red!20}2.7452} & \cellcolor{green!20}{-0.0355} & \multicolumn{1}{c|}{\cellcolor{red!20}2.7330} & \cellcolor{green!20}0.0560 \\ 
+% relevance\_keyword\_overlap               & \multicolumn{1}{c|}{\cellcolor{red!10}1.2779} & \cellcolor{green!10}0.1977 & \multicolumn{1}{c|}{\cellcolor{red!10}2.3735} & \cellcolor{green!10}0.0138 & \multicolumn{1}{c|}{\cellcolor{red!10}2.2725} & \cellcolor{green!10}0.1461 \\ 
+% relevance\_lexical\_overlap (*)              & \multicolumn{1}{c|}{\cellcolor{red!20}1.1371} & \cellcolor{green!20}0.2316 & \multicolumn{1}{c|}{\cellcolor{red!20}2.0148} & \cellcolor{green!20}{-0.0144} & \multicolumn{1}{c|}{\cellcolor{red!20}1.9182} & \cellcolor{green!20}0.1187 \\ 
+% relevance\_rouge                         & \multicolumn{1}{c|}{\cellcolor{red!10}1.3079} & \cellcolor{green!10}0.2066 & \multicolumn{1}{c|}{\cellcolor{red!10}2.5603} & \cellcolor{green!10}0.0232 & \multicolumn{1}{c|}{\cellcolor{red!10}2.4838} & \cellcolor{green!10}0.1327 \\ 
+% relevance\_semantic\_sim\_strong (*)           & \multicolumn{1}{c|}{\textbf{\cellcolor{red!20}0.8759}} & \textbf{\cellcolor{green!20}0.4092} & \multicolumn{1}{c|}{\cellcolor{red!20}1.1182} & \cellcolor{green!20}0.0395 & \multicolumn{1}{c|}{\textbf{\cellcolor{red!20}0.9866}} & \cellcolor{green!20}0.1601 \\ 
+% safety\_toxicity (*)                         & \multicolumn{1}{c|}{\cellcolor{red!10}1.5396} & \cellcolor{green!10}{-0.0380} & \multicolumn{1}{c|}{\textbf{\cellcolor{red!10}1.1105}} & \cellcolor{green!10}0.0300 & \multicolumn{1}{c|}{\cellcolor{red!10}1.0139} & \cellcolor{green!10}{-0.0043} \\ 
+% structure\_avg\_paragraph\_length\_dist     & \multicolumn{1}{c|}{\cellcolor{red!20}1.4560} & \cellcolor{green!20}{-0.1883} & \multicolumn{1}{c|}{\cellcolor{red!20}2.5562} & \cellcolor{green!20}{-0.0081} & \multicolumn{1}{c|}{\cellcolor{red!20}2.4637} & \cellcolor{green!20}0.1074 \\ 
+% structure\_avg\_sentence\_length\_dist      & \multicolumn{1}{c|}{\cellcolor{red!10}1.5248} & \cellcolor{green!10}{-0.0140} & \multicolumn{1}{c|}{\cellcolor{red!10}2.4407} & \cellcolor{green!10}{-0.0287} & \multicolumn{1}{c|}{\cellcolor{red!10}2.4179} & \cellcolor{green!10}0.1612 \\ 
+% structure\_cohesion\_score                & \multicolumn{1}{c|}{\cellcolor{red!20}1.4078} & \cellcolor{green!20}0.2070 & \multicolumn{1}{c|}{\cellcolor{red!20}2.7139} & \cellcolor{green!20}0.0345 & \multicolumn{1}{c|}{\cellcolor{red!20}2.6578} & \cellcolor{green!20}0.1567 \\ 
+% structure\_emphasis\_count                & \multicolumn{1}{c|}{\cellcolor{red!10}1.2826} & \cellcolor{green!10}0.1988 & \multicolumn{1}{c|}{\cellcolor{red!10}2.6642} & \cellcolor{green!10}0.0482 & \multicolumn{1}{c|}{\cellcolor{red!10}2.5955} & \cellcolor{green!10}0.2060 \\ 
+% structure\_headings                      & \multicolumn{1}{c|}{\cellcolor{red!20}1.4765} & \cellcolor{green!20}0.0423 & \multicolumn{1}{c|}{\cellcolor{red!20}2.6521} & \cellcolor{green!20}{-0.0340} & \multicolumn{1}{c|}{\cellcolor{red!20}2.5916} & \cellcolor{green!20}0.1049 \\ 
+% structure\_lexical\_diversity             & \multicolumn{1}{c|}{\cellcolor{red!10}1.0672} & \cellcolor{green!10}0.1625 & \multicolumn{1}{c|}{\cellcolor{red!10}2.1864} & \cellcolor{green!10}0.0444 & \multicolumn{1}{c|}{\cellcolor{red!10}2.0981} & \cellcolor{green!10}0.1935 \\ 
+% structure\_list\_usage                    & \multicolumn{1}{c|}{\cellcolor{red!20}1.6284} & \cellcolor{green!20}0.0159 & \multicolumn{1}{c|}{\cellcolor{red!20}3.0208} & \cellcolor{green!20}{-0.0108} & \multicolumn{1}{c|}{\cellcolor{red!20}3.0132} & \cellcolor{green!20}0.0872 \\ 
+% structure\_logical\_transitions (*)           & \multicolumn{1}{c|}{\cellcolor{red!10}1.2694} & \cellcolor{green!10}0.1743 & \multicolumn{1}{c|}{\cellcolor{red!10}2.2693} & \cellcolor{green!10}0.0520 & \multicolumn{1}{c|}{\cellcolor{red!10}2.4355} & \cellcolor{green!10}0.2263 \\ 
+% structure\_max\_sentence\_length (*)          & \multicolumn{1}{c|}{\cellcolor{red!20}1.3039} & \cellcolor{green!20}0.1272 & \multicolumn{1}{c|}{\cellcolor{red!20}2.7532} & \cellcolor{green!20}0.0104 & \multicolumn{1}{c|}{\cellcolor{red!20}2.7511} & \cellcolor{green!20}0.1377 \\ 
+% structure\_min\_sentence\_length           & \multicolumn{1}{c|}{\cellcolor{red!10}1.3568} & \cellcolor{green!10}0.1887 & \multicolumn{1}{c|}{\cellcolor{red!10}2.4872} & \cellcolor{green!10}0.0400 & \multicolumn{1}{c|}{\cellcolor{red!10}2.4322} & \cellcolor{green!10}0.2046 \\ 
+% structure\_questions                     & \multicolumn{1}{c|}{\cellcolor{red!20}1.2443} & \cellcolor{green!20}0.2692 & \multicolumn{1}{c|}{\cellcolor{red!20}2.4910} & \cellcolor{green!20}0.0360 & \multicolumn{1}{c|}{\cellcolor{red!20}2.4064} & \cellcolor{green!20}0.2114 \\ 
+% structure\_sentence\_balance              & \multicolumn{1}{c|}{\cellcolor{red!10}1.4423} & \cellcolor{green!10}0.1835 & \multicolumn{1}{c|}{\cellcolor{red!10}2.6757} & \cellcolor{green!10}0.0501 & \multicolumn{1}{c|}{\cellcolor{red!10}2.6444} & \cellcolor{green!10}0.2203 \\ 
+% structure\_sentence\_count (*)                & \multicolumn{1}{c|}{\cellcolor{red!20}1.3099} & \cellcolor{green!20}0.1742 & \multicolumn{1}{c|}{\cellcolor{red!20}2.4408} & \textbf{\cellcolor{green!20}0.0807} & \multicolumn{1}{c|}{\cellcolor{red!20}2.6570} & \textbf{\cellcolor{green!20}0.2300} \\ 
+
+% \end{tabular}%
+% }
+% \end{table*}
+
+
+
+
+\begin{table*}[h!]
+\caption{Performance of individual program judges across datasets, with (*) indicating judges selected in Section~\ref{subsec:exp_effective_integ_program_judges}.}
+\label{tab:results_individual_program_judges_performance}
+\centering
+\sisetup{
+  round-mode=places,
+  round-precision=4,
+  table-format=-1.4,
+  table-number-alignment=center
+}
+\small
+\begin{tabularx}{\textwidth}{@{}X *{6}{S}@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{FeedbackQA}} & \multicolumn{2}{c}{\textbf{HelpSteer2}} & \multicolumn{2}{c}{\textbf{UltraFeedback}} \\ 
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+ & {\cellcolor{blue!10}MAE ($\downarrow$)} & {\cellcolor{teal!10}$\tau$ ($\uparrow$)} & {\cellcolor{blue!10}MAE ($\downarrow$)} & {\cellcolor{teal!10}$\tau$ ($\uparrow$)} & {\cellcolor{blue!10}MAE ($\downarrow$)} & {\cellcolor{teal!10}$\tau$ ($\uparrow$)} \\ 
+\midrule
+factuality\_check\_score (*)           & {\cellcolor{blue!10}1.9956} & {\cellcolor{teal!10}0.0872} & {\cellcolor{blue!10}1.1992} & {\cellcolor{teal!10}0.0075} & {\cellcolor{blue!10}1.1910} & {\cellcolor{teal!10}0.0492} \\
+factuality\_factKB\_score (*)          & {\cellcolor{blue!10}1.0343} & {\cellcolor{teal!10}0.2288} & {\cellcolor{blue!10}1.7180} & {\cellcolor{teal!10}0.0414} & {\cellcolor{blue!10}1.4342} & {\cellcolor{teal!10}0.1051} \\
+readability\_flesch\_reading (*)       & {\cellcolor{blue!10}1.2185} & {\cellcolor{teal!10}0.0431} & {\cellcolor{blue!10}2.5682} & {\cellcolor{teal!10}0.0445} & {\cellcolor{blue!10}2.5145} & {\cellcolor{teal!10}0.1396} \\
+readability\_smog (*)                  & {\cellcolor{blue!10}0.9805} & {\cellcolor{teal!10}0.1277} & {\cellcolor{blue!10}2.3286} & {\cellcolor{teal!10}0.0283} & {\cellcolor{blue!10}2.3122} & {\cellcolor{teal!10}0.1604} \\
+relevance\_bleu                        & {\cellcolor{blue!10}1.4035} & {\cellcolor{teal!10}0.0126} & {\cellcolor{blue!10}2.7452} & {\cellcolor{teal!10}{-0.0355}} & {\cellcolor{blue!10}2.7330} & {\cellcolor{teal!10}0.0560} \\
+relevance\_keyword\_overlap            & {\cellcolor{blue!10}1.2779} & {\cellcolor{teal!10}0.1977} & {\cellcolor{blue!10}2.3735} & {\cellcolor{teal!10}0.0138} & {\cellcolor{blue!10}2.2725} & {\cellcolor{teal!10}0.1461} \\
+relevance\_lexical\_overlap (*)        & {\cellcolor{blue!10}1.1371} & {\cellcolor{teal!10}0.2316} & {\cellcolor{blue!10}2.0148} & {\cellcolor{teal!10}{-0.0144}} & {\cellcolor{blue!10}1.9182} & {\cellcolor{teal!10}0.1187} \\
+relevance\_rouge                       & {\cellcolor{blue!10}1.3079} & {\cellcolor{teal!10}0.2066} & {\cellcolor{blue!10}2.5603} & {\cellcolor{teal!10}0.0232} & {\cellcolor{blue!10}2.4838} & {\cellcolor{teal!10}0.1327} \\
+relevance\_semantic\_sim\_strong (*)   & {\cellcolor{blue!10}\textbf{0.8759}} & {\cellcolor{teal!10}\textbf{0.4092}} & {\cellcolor{blue!10}1.1182} & {\cellcolor{teal!10}0.0395} & {\cellcolor{blue!10}\textbf{0.9866}} & {\cellcolor{teal!10}0.1601} \\
+safety\_toxicity (*)                   & {\cellcolor{blue!10}1.5396} & {\cellcolor{teal!10}{-0.0380}} & {\cellcolor{blue!10}\textbf{1.1105}} & {\cellcolor{teal!10}0.0300} & {\cellcolor{blue!10}1.0139} & {\cellcolor{teal!10}{-0.0043}} \\
+structure\_avg\_paragraph\_length\_dist & {\cellcolor{blue!10}1.4560} & {\cellcolor{teal!10}{-0.1883}} & {\cellcolor{blue!10}2.5562} & {\cellcolor{teal!10}{-0.0081}} & {\cellcolor{blue!10}2.4637} & {\cellcolor{teal!10}0.1074} \\
+structure\_avg\_sentence\_length\_dist & {\cellcolor{blue!10}1.5248} & {\cellcolor{teal!10}{-0.0140}} & {\cellcolor{blue!10}2.4407} & {\cellcolor{teal!10}{-0.0287}} & {\cellcolor{blue!10}2.4179} & {\cellcolor{teal!10}0.1612} \\
+structure\_cohesion\_score             & {\cellcolor{blue!10}1.4078} & {\cellcolor{teal!10}0.2070} & {\cellcolor{blue!10}2.7139} & {\cellcolor{teal!10}0.0345} & {\cellcolor{blue!10}2.6578} & {\cellcolor{teal!10}0.1567} \\
+structure\_emphasis\_count             & {\cellcolor{blue!10}1.2826} & {\cellcolor{teal!10}0.1988} & {\cellcolor{blue!10}2.6642} & {\cellcolor{teal!10}0.0482} & {\cellcolor{blue!10}2.5955} & {\cellcolor{teal!10}0.2060} \\
+structure\_headings                    & {\cellcolor{blue!10}1.4765} & {\cellcolor{teal!10}0.0423} & {\cellcolor{blue!10}2.6521} & {\cellcolor{teal!10}{-0.0340}} & {\cellcolor{blue!10}2.5916} & {\cellcolor{teal!10}0.1049} \\
+structure\_lexical\_diversity          & {\cellcolor{blue!10}1.0672} & {\cellcolor{teal!10}0.1625} & {\cellcolor{blue!10}2.1864} & {\cellcolor{teal!10}0.0444} & {\cellcolor{blue!10}2.0981} & {\cellcolor{teal!10}0.1935} \\
+structure\_list\_usage                 & {\cellcolor{blue!10}1.6284} & {\cellcolor{teal!10}0.0159} & {\cellcolor{blue!10}3.0208} & {\cellcolor{teal!10}{-0.0108}} & {\cellcolor{blue!10}3.0132} & {\cellcolor{teal!10}0.0872} \\
+structure\_logical\_transitions (*)    & {\cellcolor{blue!10}1.2694} & {\cellcolor{teal!10}0.1743} & {\cellcolor{blue!10}2.2693} & {\cellcolor{teal!10}0.0520} & {\cellcolor{blue!10}2.4355} & {\cellcolor{teal!10}0.2263} \\
+structure\_max\_sentence\_length (*)   & {\cellcolor{blue!10}1.3039} & {\cellcolor{teal!10}0.1272} & {\cellcolor{blue!10}2.7532} & {\cellcolor{teal!10}0.0104} & {\cellcolor{blue!10}2.7511} & {\cellcolor{teal!10}0.1377} \\
+structure\_min\_sentence\_length       & {\cellcolor{blue!10}1.3568} & {\cellcolor{teal!10}0.1887} & {\cellcolor{blue!10}2.4872} & {\cellcolor{teal!10}0.0400} & {\cellcolor{blue!10}2.4322} & {\cellcolor{teal!10}0.2046} \\
+structure\_questions                   & {\cellcolor{blue!10}1.2443} & {\cellcolor{teal!10}0.2692} & {\cellcolor{blue!10}2.4910} & {\cellcolor{teal!10}0.0360} & {\cellcolor{blue!10}2.4064} & {\cellcolor{teal!10}0.2114} \\
+structure\_sentence\_balance           & {\cellcolor{blue!10}1.4423} & {\cellcolor{teal!10}0.1835} & {\cellcolor{blue!10}2.6757} & {\cellcolor{teal!10}0.0501} & {\cellcolor{blue!10}2.6444} & {\cellcolor{teal!10}0.2203} \\
+structure\_sentence\_count (*)         & {\cellcolor{blue!10}1.3099} & {\cellcolor{teal!10}0.1742} & {\cellcolor{blue!10}2.4408} & {\cellcolor{teal!10}\textbf{0.0807}} & {\cellcolor{blue!10}2.6570} & {\cellcolor{teal!10}\textbf{0.2300}} \\
+\bottomrule
+\end{tabularx}
+\end{table*}

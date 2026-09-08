@@ -1,0 +1,337 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{zheng2023judging}
+\citation{hu2024language}
+\citation{ye2025justice,shi2024judging,wangpandalm,deutsch-etal-2022-limitations,li2025preference}
+\citation{chen-etal-2024-humans,li2024calibraeval,zhujudgelm,wangpandalm}
+\citation{li2024llms}
+\citation{zhujudgelm,wangpandalm,shi2024judging}
+\citation{ouyang2022training,bai2022training}
+\citation{verga2024replacing}
+\citation{Chandrasekaran_2012}
+\newlabel{sec:method}{{3}{2}{}{section.3}{}}
+\newlabel{sec:method@cref}{{[section][3][]3}{[1][2][]2}}
+\citation{anandkumar2014tensor}
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:latent_subplots}{{1}{3}{\textbf {Graphical models for aggregating judge scores under different structural assumptions.} \textbf {(a)} A naive model assumes scores reflect only a true latent quality ($Q$) and that all judges are equally reliable and represent independent views. \textbf {(b)} Connection-aware approach models intra-judge interactions ($J_2-J_3-J_4$), but still assumes the presence of a single latent quality score. \textbf {(c)} Our Confounder-aware model introduces additional latent confounders ($C$) influencing judge scores.\relax }{figure.caption.1}{}}
+\newlabel{fig:latent_subplots@cref}{{[figure][1][]1}{[1][2][]3}}
+\newlabel{eq:bayesian_rule}{{1}{3}{}{equation.3.1}{}}
+\newlabel{eq:bayesian_rule@cref}{{[equation][1][]1}{[1][3][]3}}
+\newlabel{subsec:method_heuristic}{{3.3}{4}{}{subsection.3.3}{}}
+\newlabel{subsec:method_heuristic@cref}{{[subsection][3][3]3.3}{[1][4][]4}}
+\newlabel{alg:judge-graph}{{1}{4}{CARE: Confounder-Aware Aggregation for Reliable Evaluation\relax }{algorithm.1}{}}
+\newlabel{alg:judge-graph@cref}{{[algorithm][1][]1}{[1][4][]4}}
+\newlabel{sec:theory}{{4}{4}{}{section.4}{}}
+\newlabel{sec:theory@cref}{{[section][4][]4}{[1][4][]4}}
+\citation{chen-etal-2024-humans}
+\citation{zhao2025one}
+\newlabel{prop:ident-stable}{{4.1}{5}{Identifiability and stability of latent--judge directions}{theorem.4.1}{}}
+\newlabel{prop:ident-stable@cref}{{[proposition][1][4]4.1}{[1][5][]5}}
+\newlabel{thm:spectral-rate}{{4.2}{5}{Finite-sample recovery for the spectral path}{theorem.4.2}{}}
+\newlabel{thm:spectral-rate@cref}{{[theorem][2][4]4.2}{[1][5][]5}}
+\newlabel{thm:tensor-rate}{{4.3}{5}{Sample complexity for recovering $(\mu _{qc},\pi _{qc})$}{theorem.4.3}{}}
+\newlabel{thm:tensor-rate@cref}{{[theorem][3][4]4.3}{[1][5][]5}}
+\newlabel{sec: experiment}{{5}{5}{}{section.5}{}}
+\newlabel{sec: experiment@cref}{{[section][5][]5}{[1][5][]5}}
+\citation{li2024llms}
+\citation{bach2018snorkel}
+\citation{shin21universalizing}
+\citation{dawid1979}
+\citation{whitehill2009glad}
+\citation{hovy2013mace}
+\citation{roucher_llm_judge}
+\newlabel{tab:results_scoring}{{1}{6}{Aggregation performance across different scoring datasets, measured by MAE ($\downarrow $; mean $\pm $ std).\relax }{table.caption.2}{}}
+\newlabel{tab:results_scoring@cref}{{[table][1][]1}{[1][5][]6}}
+\newlabel{tab:results_mix}{{2}{6}{Aggregation performance across classification and preference datasets, measured by Accuracy ($\uparrow $).\relax }{table.caption.3}{}}
+\newlabel{tab:results_mix@cref}{{[table][2][]2}{[1][5][]6}}
+\newlabel{subsec:exp_improved_agg}{{5.1}{6}{}{subsection.5.1}{}}
+\newlabel{subsec:exp_improved_agg@cref}{{[subsection][1][5]5.1}{[1][6][]6}}
+\newlabel{subsec:exp_latent-interpret}{{5.2}{6}{}{subsection.5.2}{}}
+\newlabel{subsec:exp_latent-interpret@cref}{{[subsection][2][5]5.2}{[1][6][]6}}
+\newlabel{sec:latent-interpret-fg}{{5.2.1}{6}{}{subsubsection.5.2.1}{}}
+\newlabel{sec:latent-interpret-fg@cref}{{[subsubsection][1][5,2]5.2.1}{[1][6][]6}}
+\citation{huang2025time}
+\citation{chen-etal-2024-humans}
+\newlabel{fig:review5k_feature_corr}{{2}{7}{Interpreting CARE-SVD latent confounders on Review-5K. Heatmap reports Spearman correlations between inferred confounder scores and response features. \relax }{figure.caption.4}{}}
+\newlabel{fig:review5k_feature_corr@cref}{{[figure][2][]2}{[1][7][]7}}
+\newlabel{sec:latent-interpret-gm}{{5.2.2}{7}{}{subsubsection.5.2.2}{}}
+\newlabel{sec:latent-interpret-gm@cref}{{[subsubsection][2][5,2]5.2.2}{[1][7][]7}}
+\newlabel{subsec:exp_progressive_integration}{{5.3}{7}{}{subsection.5.3}{}}
+\newlabel{subsec:exp_progressive_integration@cref}{{[subsection][3][5]5.3}{[1][7][]7}}
+\newlabel{fig:pku_safer_tensor_interpret}{{3}{7}{Interpreting CARE-Tensor latent confounders on PKU-Safer. Bars show Spearman correlations between inferred confounder posteriors and response features. \relax }{figure.caption.5}{}}
+\newlabel{fig:pku_safer_tensor_interpret@cref}{{[figure][3][]3}{[1][7][]7}}
+\newlabel{fig:progressive_judge_selection}{{4}{7}{Integration results on FeedbackQA dataset with greedy judge selection guided by validation dataset performance.\relax }{figure.caption.6}{}}
+\newlabel{fig:progressive_judge_selection@cref}{{[figure][4][]4}{[1][7][]7}}
+\citation{zhao2025one}
+\citation{zhao2025one}
+\citation{su2025multisubjectrlvr}
+\citation{ye2025justice,zhujudgelm}
+\citation{shi2024judging,jiao2024enhancing,ye2025justice}
+\citation{zhujudgelm,wangpandalm,li-etal-2024-split}
+\citation{dawid1979}
+\citation{whitehill2009glad}
+\citation{hovy2013mace}
+\citation{bach2018snorkel,fu2020fast,shin21universalizing}
+\citation{hu2024language}
+\citation{wang2025improving}
+\newlabel{tab:robustness_to_confounding_factors}{{3}{8}{Robustness to artificially injected bias. Reported as MAE between bias-injected and original versions; lower values indicate stronger robustness.\relax }{table.caption.7}{}}
+\newlabel{tab:robustness_to_confounding_factors@cref}{{[table][3][]3}{[1][7][]8}}
+\newlabel{subsec:exp_robustness}{{5.4}{8}{}{subsection.5.4}{}}
+\newlabel{subsec:exp_robustness@cref}{{[subsection][4][5]5.4}{[1][7][]8}}
+\newlabel{subsec:adversarial}{{5.5}{8}{}{subsection.5.5}{}}
+\newlabel{subsec:adversarial@cref}{{[subsection][5][5]5.5}{[1][8][]8}}
+\newlabel{table:adversarial_response}{{4}{8}{False positive rates on adversarial responses. CARE-Tensor can reduce false positives significantly across cases.\relax }{table.caption.8}{}}
+\newlabel{table:adversarial_response@cref}{{[table][4][]4}{[1][8][]8}}
+\newlabel{sec:conclusion}{{7}{8}{}{section.7}{}}
+\newlabel{sec:conclusion@cref}{{[section][7][]7}{[1][8][]8}}
+\bibdata{ref}
+\bibcite{young2024yi}{{1}{2024}{{01.AI}}{{}}}
+\bibcite{qwen3}{{2}{2025}{{Alibaba}}{{}}}
+\bibcite{asset_dataset}{{3}{2020}{{Alva-Manchego et~al.}}{{Alva-Manchego, Martin, Bordes, Scarton, Sagot, and Specia}}}
+\bibcite{anandkumar2014tensor}{{4}{2014}{{Anandkumar et~al.}}{{Anandkumar, Ge, Hsu, Kakade, Telgarsky, et~al.}}}
+\bibcite{bach2018snorkel}{{5}{2019{a}}{{Bach et~al.}}{{Bach, Rodriguez, Liu, Luo, Shao, Xia, Sen, Ratner, Hancock, Alborzi, et~al.}}}
+\bibcite{bach2019snorkel}{{6}{2019{b}}{{Bach et~al.}}{{Bach, Rodriguez, Liu, Luo, Shao, Xia, Sen, Ratner, Hancock, Alborzi, et~al.}}}
+\bibcite{bai2022training}{{7}{2022}{{Bai et~al.}}{{Bai, Jones, Ndousse, Askell, Chen, DasSarma, Drain, Fort, Ganguli, Henighan, et~al.}}}
+\bibcite{borkan2019civilcomments}{{8}{2019}{{Borkan et~al.}}{{Borkan, Dixon, Sorensen, Thain, and Vasserman}}}
+\bibcite{ruhling2021e2ews}{{9}{2021}{{Cachay et~al.}}{{Cachay, Boecking, and Dubrawski}}}
+\bibcite{Chandrasekaran_2012}{{10}{2012}{{Chandrasekaran et~al.}}{{Chandrasekaran, Parrilo, and Willsky}}}
+\bibcite{chen-etal-2024-humans}{{11}{2024}{{Chen et~al.}}{{Chen, Chen, Liu, Jiang, and Wang}}}
+\bibcite{chiang2023}{{12}{2023}{{Chiang \& yi~Lee}}{{Chiang and yi~Lee}}}
+\bibcite{cui2023ultrafeedback}{{13}{2023}{{Cui et~al.}}{{Cui, Yuan, Ding, Yao, Zhu, Ni, Xie, Liu, and Sun}}}
+\bibcite{dawid1979}{{14}{1979}{{Dawid \& Skene}}{{Dawid and Skene}}}
+\bibcite{team2024gemma}{{15}{}{{DeepMind}}{{}}}
+\bibcite{team2025gemma}{{16}{2025}{{DeepMind}}{{}}}
+\bibcite{deutsch-etal-2022-limitations}{{17}{2022}{{Deutsch et~al.}}{{Deutsch, Dror, and Roth}}}
+\bibcite{shp_dataset}{{18}{2022}{{Ethayarajh et~al.}}{{Ethayarajh, Choi, and Swayamdipta}}}
+\newlabel{appsec:impact}{{7}{9}{Impact Statement}{section*.9}{}}
+\newlabel{appsec:impact@cref}{{[section][7][]7}{[1][9][]9}}
+\bibcite{fu2020fast}{{19}{2020}{{Fu et~al.}}{{Fu, Chen, Sala, Hooper, Fatahalian, and R\'e}}}
+\bibcite{Hooper21}{{20}{2021}{{Hooper et~al.}}{{Hooper, Wornow, Seah, Kellman, Xue, Sala, Langlotz, and R\'{e}}}}
+\bibcite{hovy2013mace}{{21}{2013}{{Hovy et~al.}}{{Hovy, Berg-Kirkpatrick, Vaswani, and Hovy}}}
+\bibcite{hu2024ged}{{22}{2024{a}}{{Hu et~al.}}{{Hu, Zhang, Xiong, Ratner, Xiong, and Krishna}}}
+\bibcite{hu2024language}{{23}{2024{b}}{{Hu et~al.}}{{Hu, Zhang, Xiong, Ratner, Xiong, and Krishna}}}
+\bibcite{huangalchemist}{{24}{}{{Huang et~al.}}{{Huang, Cao, Bhargava, and Sala}}}
+\bibcite{huang2025time}{{25}{2025}{{Huang et~al.}}{{Huang, Vishwakarma, and Sala}}}
+\bibcite{hurst2024gpt}{{26}{2024}{{Hurst et~al.}}{{Hurst, Lerer, Goucher, Perelman, Ramesh, Clark, Ostrow, Welihinda, Hayes, Radford, et~al.}}}
+\bibcite{pku_dataset}{{27}{2024}{{Ji et~al.}}{{Ji, Hong, Zhang, Chen, Dai, Zheng, Qiu, Zhou, Wang, Li, et~al.}}}
+\bibcite{jiao2024enhancing}{{28}{2024}{{Jiao et~al.}}{{Jiao, Zhang, Xu, Li, Du, Wang, and Song}}}
+\bibcite{khan2024debating}{{29}{2024}{{Khan et~al.}}{{Khan, Hughes, Valentine, Ruis, Sachan, Radhakrishnan, Grefenstette, Bowman, Rockt{"a}schel, and Perez}}}
+\bibcite{kocmi2023}{{30}{2023}{{Kocmi \& Federmann}}{{Kocmi and Federmann}}}
+\bibcite{kuang2022firebolt}{{31}{2022}{{Kuang et~al.}}{{Kuang, Arachie, Liang, Narayana, DeSalvo, Quinn, Huang, Downs, and Yang}}}
+\bibcite{rewardbench}{{32}{2024}{{Lambert et~al.}}{{Lambert, Pyatkin, Morrison, Miranda, Lin, Chandu, Dziri, Kumar, Zick, Choi, et~al.}}}
+\bibcite{li2025preference}{{33}{2025}{{Li et~al.}}{{Li, Sun, Huang, Zhong, Jiang, Han, Zhang, Wang, and Liu}}}
+\bibcite{li2024calibraeval}{{34}{2024{a}}{{Li et~al.}}{{Li, Chen, Ai, Chu, Zhou, Dong, and Liu}}}
+\bibcite{li2024llms}{{35}{2024{b}}{{Li et~al.}}{{Li, Dong, Chen, Su, Zhou, Ai, Ye, and Liu}}}
+\bibcite{li2024prd}{{36}{2024{c}}{{Li et~al.}}{{Li, Patel, and Du}}}
+\bibcite{li2022feedbackqa}{{37}{2022}{{Li et~al.}}{{Li, Sharma, Lu, Cheung, and Reddy}}}
+\bibcite{li-etal-2024-split}{{38}{2024{d}}{{Li et~al.}}{{Li, Wang, Ma, Wu, Wang, Gao, and Liu}}}
+\bibcite{grattafiori2024llama}{{39}{2024}{{Meta}}{{}}}
+\bibcite{abouelenin2025phi}{{40}{2025}{{Microsoft}}{{}}}
+\bibcite{mintz2009distant}{{41}{2009}{{Mintz et~al.}}{{Mintz, Bills, Snow, and Jurafsky}}}
+\bibcite{jiang2023mistral7b}{{42}{2023}{{Mistral}}{{}}}
+\bibcite{niu2012deepdive}{{43}{2012}{{Niu et~al.}}{{Niu, Zhang, R{\'e}, and Shavlik}}}
+\bibcite{ouyang2022training}{{44}{2022}{{Ouyang et~al.}}{{Ouyang, Wu, Jiang, Almeida, Wainwright, Mishkin, Zhang, Agarwal, Slama, Ray, et~al.}}}
+\bibcite{park2024offsetbias}{{45}{2024}{{Park et~al.}}{{Park, Jwa, Ren, Kim, and Choi}}}
+\bibcite{rahmani2024judgeblender}{{46}{2024}{{Rahmani et~al.}}{{Rahmani, Yilmaz, Craswell, and Mitra}}}
+\bibcite{ratner2017snorkel}{{47}{2017}{{Ratner et~al.}}{{Ratner, Sa, Wu, Selsam, and R{\'e}}}}
+\bibcite{roucher_llm_judge}{{48}{2025}{{Roucher}}{{}}}
+\bibcite{shen2023}{{49}{2023}{{Shen et~al.}}{{Shen, Cheng, Nguyen, You, and Bing}}}
+\bibcite{shi2024judging}{{50}{2024}{{Shi et~al.}}{{Shi, Ma, Liang, Ma, and Vosoughi}}}
+\bibcite{shin21universalizing}{{51}{2022}{{Shin et~al.}}{{Shin, Li, Vishwakarma, Roberts, and Sala}}}
+\bibcite{shin2023mitigating}{{52}{2023}{{Shin et~al.}}{{Shin, Cromp, Adila, and Sala}}}
+\bibcite{summarize_from_feedback_dataset}{{53}{2020}{{Stiennon et~al.}}{{Stiennon, Ouyang, Wu, Ziegler, Lowe, Voss, Radford, Amodei, and Christiano}}}
+\bibcite{su2025multisubjectrlvr}{{54}{2025}{{Su et~al.}}{{Su, Yu, Song, Li, Mi, Tu, Zhang, and Yu}}}
+\bibcite{varma2019multi}{{55}{2019}{{Varma et~al.}}{{Varma, Sala, Sagawa, Fries, Fu, Khattar, Ramamoorthy, Xiao, Fatahalian, Priest, et~al.}}}
+\bibcite{verga2024replacing}{{56}{2024{a}}{{Verga et~al.}}{{Verga, Hofstatter, Althammer, Su, Piktus, Arkhangorodsky, Xu, White, and Lewis}}}
+\bibcite{verga2024poll}{{57}{2024{b}}{{Verga et~al.}}{{Verga, Hofst{\"a}tter, Althammer, Su, Piktus, et~al.}}}
+\bibcite{wang2024fair}{{58}{2024{a}}{{Wang et~al.}}{{Wang, Li, Chen, Cai, Zhu, Lin, Cao, Kong, Liu, Liu, and Sui}}}
+\bibcite{wang2025improving}{{59}{2025}{{Wang et~al.}}{{Wang, Zhang, and Choi}}}
+\bibcite{wangpandalm}{{60}{2024{b}}{{Wang et~al.}}{{Wang, Yu, Yao, Zeng, Yang, Wang, Chen, Jiang, Xie, Wang, et~al.}}}
+\bibcite{review5k}{{61}{2025}{{Weng et~al.}}{{Weng, Zhu, Bao, Zhang, Wang, Zhang, and Yang}}}
+\bibcite{whitehill2009glad}{{62}{2009}{{Whitehill et~al.}}{{Whitehill, Wu, Bergsma, Movellan, and Ruvolo}}}
+\bibcite{ye2025justice}{{63}{2025}{{Ye et~al.}}{{Ye, Wang, Huang, Chen, Zhang, Moniz, Gao, Geyer, Huang, Chen, Chawla, and Zhang}}}
+\bibcite{yu2015useful}{{64}{2015}{{Yu et~al.}}{{Yu, Wang, and Samworth}}}
+\bibcite{zeng2024}{{65}{2024}{{Zeng et~al.}}{{Zeng, Yu, Gao, Meng, Goyal, and Chen}}}
+\bibcite{yelp}{{66}{2015}{{Zhang et~al.}}{{Zhang, Zhao, and LeCun}}}
+\bibcite{zhao2025one}{{67}{2025}{{Zhao et~al.}}{{Zhao, Liu, Yu, Kung, Mi, and Yu}}}
+\bibcite{zheng2023judging}{{68}{2023{a}}{{Zheng et~al.}}{{Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li, Li, Xing, Zhang, Gonzalez, and Stoica}}}
+\bibcite{chatbot_arena_mtbench_dataset}{{69}{2023{b}}{{Zheng et~al.}}{{Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li, Li, Xing, Zhang, Gonzalez, and Stoica}}}
+\bibcite{zhujudgelm}{{70}{2025}{{Zhu et~al.}}{{Zhu, Wang, and Wang}}}
+\bibstyle{icml2026}
+\newlabel{sec:app:gloss}{{A}{13}{Impact Statement}{appendix.A}{}}
+\newlabel{sec:app:gloss@cref}{{[appendix][1][2147483647]A}{[1][13][]13}}
+\newlabel{table:glossary}{{5}{13}{Glossary of variables and symbols used in this paper.\relax }{table.caption.11}{}}
+\newlabel{table:glossary@cref}{{[table][5][2147483647]5}{[1][13][]13}}
+\citation{kocmi2023,shen2023,chiang2023}
+\citation{zheng2023judging}
+\citation{wang2024fair}
+\citation{chen-etal-2024-humans}
+\citation{zeng2024}
+\citation{park2024offsetbias}
+\citation{wang2024fair,li-etal-2024-split}
+\citation{khan2024debating}
+\citation{zhujudgelm}
+\citation{li-etal-2024-split}
+\citation{li2024prd}
+\citation{khan2024debating}
+\citation{ratner2017snorkel,bach2019snorkel}
+\citation{ratner2017snorkel,bach2019snorkel,niu2012deepdive,mintz2009distant,varma2019multi,Hooper21}
+\citation{fu2020fast}
+\citation{shin21universalizing}
+\citation{ruhling2021e2ews}
+\citation{kuang2022firebolt}
+\citation{shin2023mitigating}
+\citation{verga2024poll}
+\citation{hu2024ged}
+\citation{rahmani2024judgeblender}
+\newlabel{appsec:extended_related_work}{{B}{14}{Impact Statement}{appendix.B}{}}
+\newlabel{appsec:extended_related_work@cref}{{[appendix][2][2147483647]B}{[1][14][]14}}
+\newlabel{appsec:label_agg_appendix}{{B.2}{14}{Impact Statement}{subsection.B.2}{}}
+\newlabel{appsec:label_agg_appendix@cref}{{[subappendix][2][2147483647,2]B.2}{[1][14][]14}}
+\newlabel{appsec:algorithm_details}{{C}{15}{Impact Statement}{appendix.C}{}}
+\newlabel{appsec:algorithm_details@cref}{{[appendix][3][2147483647]C}{[1][15][]15}}
+\newlabel{eq:judge_conditional}{{2}{15}{Impact Statement}{equation.C.2}{}}
+\newlabel{eq:judge_conditional@cref}{{[equation][2][2147483647]2}{[1][15][]15}}
+\newlabel{alg:graph_tensor}{{2}{16}{CARE-Tensor\relax }{algorithm.2}{}}
+\newlabel{alg:graph_tensor@cref}{{[algorithm][2][2147483647]2}{[1][15][]16}}
+\newlabel{fig:svd_weighting_heuristic}{{5}{17}{Effect of the proposed heuristic in a fully Gaussian synthetic setup. We estimate the true quality variable $Q$ and report the mean squared error. The heuristic improves estimation in the non-orthogonal setting, but slightly degrades performance in the orthogonal setting where true and confounding components are disjoint.\relax }{figure.caption.12}{}}
+\newlabel{fig:svd_weighting_heuristic@cref}{{[figure][5][2147483647]5}{[1][17][]17}}
+\citation{Chandrasekaran_2012}
+\newlabel{appsec:theory}{{D}{18}{Impact Statement}{appendix.D}{}}
+\newlabel{appsec:theory@cref}{{[appendix][4][2147483647]D}{[1][18][]18}}
+\newlabel{subsec:notation}{{D.1}{18}{Impact Statement}{subsection.D.1}{}}
+\newlabel{subsec:notation@cref}{{[subappendix][1][2147483647,4]D.1}{[1][18][]18}}
+\newlabel{eq:schur}{{D.1}{18}{Impact Statement}{subsection.D.1}{}}
+\newlabel{eq:schur@cref}{{[subappendix][1][2147483647,4]D.1}{[1][18][]18}}
+\newlabel{subsec:identifiability}{{D.2}{18}{Impact Statement}{subsection.D.2}{}}
+\newlabel{subsec:identifiability@cref}{{[subappendix][2][2147483647,4]D.2}{[1][18][]18}}
+\newlabel{ass:latent_diag}{{D.1}{18}{Latent--latent independence and eigengap in $K_{HH}^{-1}$}{theorem.D.1}{}}
+\newlabel{ass:latent_diag@cref}{{[assumption][1][2147483647,4]D.1}{[1][18][]18}}
+\newlabel{ass:orthogonal}{{D.2}{18}{Orthonormal latent--observable connections}{theorem.D.2}{}}
+\newlabel{ass:orthogonal@cref}{{[assumption][2][2147483647,4]D.2}{[1][18][]18}}
+\newlabel{thm:exact}{{D.3}{18}{Exact Recovery}{theorem.D.3}{}}
+\newlabel{thm:exact@cref}{{[theorem][3][2147483647,4]D.3}{[1][18][]18}}
+\citation{Chandrasekaran_2012}
+\citation{Chandrasekaran_2012}
+\citation{yu2015useful}
+\citation{bach2018snorkel,fu2020fast,shin21universalizing}
+\newlabel{thm:approx}{{D.4}{19}{Stability under approximate orthogonality}{theorem.D.4}{}}
+\newlabel{thm:approx@cref}{{[theorem][4][2147483647,4]D.4}{[1][19][]19}}
+\newlabel{subsec:sample_complexity}{{D.3}{19}{Impact Statement}{subsection.D.3}{}}
+\newlabel{subsec:sample_complexity@cref}{{[subappendix][3][2147483647,4]D.3}{[1][19][]19}}
+\newlabel{thm:sample}{{D.5}{19}{Sample complexity for recovering $K_{JH}$}{theorem.D.5}{}}
+\newlabel{thm:sample@cref}{{[theorem][5][2147483647,4]D.5}{[1][19][]19}}
+\newlabel{subsec:misspecification}{{D.4}{19}{Impact Statement}{subsection.D.4}{}}
+\newlabel{subsec:misspecification@cref}{{[subappendix][4][2147483647,4]D.4}{[1][19][]19}}
+\citation{yu2015useful}
+\newlabel{thm:misspecification}{{D.6}{20}{}{theorem.D.6}{}}
+\newlabel{thm:misspecification@cref}{{[theorem][6][2147483647,4]D.6}{[1][20][]20}}
+\citation{anandkumar2014tensor}
+\newlabel{subsec:tensor sample}{{D.5}{21}{Impact Statement}{subsection.D.5}{}}
+\newlabel{subsec:tensor sample@cref}{{[subappendix][5][2147483647,4]D.5}{[1][21][]21}}
+\newlabel{asmp:model}{{D.8}{21}{Model and identifiability}{theorem.D.8}{}}
+\newlabel{asmp:model@cref}{{[assumption][8][2147483647,4]D.8}{[1][21][]21}}
+\newlabel{thm:care-tensor-rate}{{D.9}{22}{Sample complexity of CARE tensor step}{theorem.D.9}{}}
+\newlabel{thm:care-tensor-rate@cref}{{[theorem][9][2147483647,4]D.9}{[1][21][]22}}
+\newlabel{app:proofs}{{D.6}{22}{Impact Statement}{subsection.D.6}{}}
+\newlabel{app:proofs@cref}{{[subappendix][6][2147483647,4]D.6}{[1][22][]22}}
+\newlabel{app:proof_exact}{{D.6}{22}{Impact Statement}{subsection.D.6}{}}
+\newlabel{app:proof_exact@cref}{{[subappendix][6][2147483647,4]D.6}{[1][22][]22}}
+\newlabel{app:approx}{{D.6}{22}{Impact Statement}{subsection.D.6}{}}
+\newlabel{app:approx@cref}{{[subappendix][6][2147483647,4]D.6}{[1][22][]22}}
+\citation{yu2015useful}
+\newlabel{app:sample_comp_proof}{{D.6}{23}{Impact Statement}{subsection.D.6}{}}
+\newlabel{app:sample_comp_proof@cref}{{[subappendix][6][2147483647,4]D.6}{[1][23][]23}}
+\newlabel{eq:spec-norm-bound}{{3}{23}{Impact Statement}{equation.D.3}{}}
+\newlabel{eq:spec-norm-bound@cref}{{[equation][3][2147483647]3}{[1][23][]23}}
+\newlabel{eq:davis-kahan}{{4}{23}{Impact Statement}{equation.D.4}{}}
+\newlabel{eq:davis-kahan@cref}{{[equation][4][2147483647]4}{[1][23][]23}}
+\citation{anandkumar2014tensor}
+\newlabel{eq:pop-tensor}{{5}{24}{Impact Statement}{equation.D.5}{}}
+\newlabel{eq:pop-tensor@cref}{{[equation][5][2147483647]5}{[1][23][]24}}
+\newlabel{eq:bernstein-fixed-uvw}{{6}{24}{Impact Statement}{equation.D.6}{}}
+\newlabel{eq:bernstein-fixed-uvw@cref}{{[equation][6][2147483647]6}{[1][24][]24}}
+\newlabel{eq:net-approx}{{7}{24}{Impact Statement}{equation.D.7}{}}
+\newlabel{eq:net-approx@cref}{{[equation][7][2147483647]7}{[1][24][]24}}
+\newlabel{eq:care_tensor_conc}{{8}{24}{Impact Statement}{equation.D.8}{}}
+\newlabel{eq:care_tensor_conc@cref}{{[equation][8][2147483647]8}{[1][24][]24}}
+\newlabel{eq:dec-regime}{{9}{24}{Impact Statement}{equation.D.9}{}}
+\newlabel{eq:dec-regime@cref}{{[equation][9][2147483647]9}{[1][24][]24}}
+\newlabel{eq:factor-stability}{{10}{25}{Impact Statement}{equation.D.10}{}}
+\newlabel{eq:factor-stability@cref}{{[equation][10][2147483647]10}{[1][24][]25}}
+\newlabel{eq:weight-stability}{{11}{25}{Impact Statement}{equation.D.11}{}}
+\newlabel{eq:weight-stability@cref}{{[equation][11][2147483647]11}{[1][24][]25}}
+\newlabel{eq:mu-vs-E}{{12}{25}{Impact Statement}{equation.D.12}{}}
+\newlabel{eq:mu-vs-E@cref}{{[equation][12][2147483647]12}{[1][25][]25}}
+\citation{asset_dataset}
+\citation{li2022feedbackqa}
+\citation{review5k}
+\citation{summarize_from_feedback_dataset}
+\citation{rewardbench}
+\citation{cui2023ultrafeedback}
+\citation{yelp}
+\citation{chatbot_arena_mtbench_dataset}
+\citation{borkan2019civilcomments}
+\citation{borkan2019civilcomments}
+\citation{pku_dataset}
+\citation{rewardbench}
+\newlabel{appsec:exp_details}{{E}{26}{Impact Statement}{appendix.E}{}}
+\newlabel{appsec:exp_details@cref}{{[appendix][5][2147483647]E}{[1][26][]26}}
+\citation{shp_dataset}
+\citation{rewardbench}
+\citation{chen-etal-2024-humans}
+\citation{zhao2025one,su2025multisubjectrlvr}
+\citation{grattafiori2024llama}
+\citation{jiang2023mistral7b}
+\citation{qwen3}
+\citation{abouelenin2025phi}
+\citation{team2025gemma}
+\citation{grattafiori2024llama}
+\citation{team2024gemma}
+\citation{young2024yi}
+\citation{huang2025time,huangalchemist}
+\citation{hurst2024gpt}
+\citation{huang2025time}
+\newlabel{prog:readability}{{1}{33}{Language Quality/Readability}{lstlisting.1}{}}
+\newlabel{prog:readability@cref}{{[listing][1][2147483647]1}{[1][33][]33}}
+\newlabel{prog:coherence}{{2}{33}{Logical Coherence}{lstlisting.2}{}}
+\newlabel{prog:coherence@cref}{{[listing][2][2147483647]2}{[1][33][]33}}
+\newlabel{tab:confounding_appendix}{{6}{34}{Judge loadings on latent factors in \textsc {CARE-SVD}. Factor~1 corresponds to true quality $Q$; Factor~2 reflects a length confounder.\relax }{table.caption.13}{}}
+\newlabel{tab:confounding_appendix@cref}{{[table][6][2147483647]6}{[1][34][]34}}
+\newlabel{prog:semantic_relevance}{{3}{34}{Completeness/Coverage of Answer}{lstlisting.3}{}}
+\newlabel{prog:semantic_relevance@cref}{{[listing][3][2147483647]3}{[1][33][]34}}
+\newlabel{appsubsec:confounding_appendix}{{E.7}{34}{Impact Statement}{subsection.E.7}{}}
+\newlabel{appsubsec:confounding_appendix@cref}{{[subappendix][7][2147483647,5]E.7}{[1][34][]34}}
+\newlabel{tab:heuristic_validation}{{7}{35}{Aggregation performance across different scoring datasets, measured by MAE ($\downarrow $; mean $\pm $ std).\relax }{table.caption.14}{}}
+\newlabel{tab:heuristic_validation@cref}{{[table][7][2147483647]7}{[1][35][]35}}
+\newlabel{fig:synthetic_second_order_sufficient}{{6a}{36}{\textbf {Second-order-sufficient.} CARE-SVD and CARE-Tensor remain robust as confounding increases, while baselines collapse.\relax }{figure.caption.15}{}}
+\newlabel{fig:synthetic_second_order_sufficient@cref}{{[subfigure][1][2147483647,6]6a}{[1][35][]36}}
+\newlabel{sub@fig:synthetic_second_order_sufficient}{{a}{36}{\textbf {Second-order-sufficient.} CARE-SVD and CARE-Tensor remain robust as confounding increases, while baselines collapse.\relax }{figure.caption.15}{}}
+\newlabel{sub@fig:synthetic_second_order_sufficient@cref}{{[subfigure][1][2147483647,6]6a}{[1][35][]36}}
+\newlabel{fig:synthetic_second_order_insufficient}{{6b}{36}{\textbf {Second-order-insufficient.} Baselines and CARE-SVD degrade toward chance, while CARE-Tensor remains robust.\relax }{figure.caption.15}{}}
+\newlabel{fig:synthetic_second_order_insufficient@cref}{{[subfigure][2][2147483647,6]6b}{[1][35][]36}}
+\newlabel{sub@fig:synthetic_second_order_insufficient}{{b}{36}{\textbf {Second-order-insufficient.} Baselines and CARE-SVD degrade toward chance, while CARE-Tensor remains robust.\relax }{figure.caption.15}{}}
+\newlabel{sub@fig:synthetic_second_order_insufficient@cref}{{[subfigure][2][2147483647,6]6b}{[1][35][]36}}
+\newlabel{fig:synthetic_two_regimes}{{6}{36}{\textbf {Two synthetic regimes under latent confounding.} (a) In a second-order-sufficient regime, both CARE-SVD and CARE-Tensor remain accurate across the confounder-strength sweep, whereas standard baselines (AVG, MV, WS, UWS) deteriorate sharply at high confounding. (b) In a second-order-insufficient regime where $C\perp Q$ and second-order structure is confounder-dominated, baselines and CARE-SVD approach chance as confounding increases, while CARE-Tensor remains accurate by exploiting identifiable three-view third-order cross-moments.\relax }{figure.caption.15}{}}
+\newlabel{fig:synthetic_two_regimes@cref}{{[figure][6][2147483647]6}{[1][35][]36}}
+\newlabel{fig:partitioning}{{7}{36}{Random Partitioning vs. Graph Aware Partitioning. A random partitioning (a) leaves cross-view edges that violate the independence assumptions of tensor methods, whereas the graph-aware partitioning (b) considers cross-view edges and restores the required separation.\relax }{figure.caption.16}{}}
+\newlabel{fig:partitioning@cref}{{[figure][7][2147483647]7}{[1][36][]36}}
+\newlabel{fig:grouping_error}{{8}{37}{\(\ell _{2}\) reconstruction error (mean \(\pm \) SD) for random vs.\ graph-aware grouping.\relax }{figure.caption.17}{}}
+\newlabel{fig:grouping_error@cref}{{[figure][8][2147483647]8}{[1][37][]37}}
+\gdef \@abspage@last{37}

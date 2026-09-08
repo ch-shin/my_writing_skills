@@ -1,0 +1,100 @@
+\section{Introduction}
+%
+Large language models (LLMs) have become the workhorse solution for automated evaluation of model-generated outputs.
+%
+\emph{LLM-as-a-judge} systems offer a scalable alternative to expert annotation by substantially reducing cost and latency~\citep{zheng2023judging}.
+%
+Consequently, a common evaluation paradigm ensembles multiple LLM judges to produce consensus scores \citep{hu2024language}.
+%
+While effective, LLM-based evaluation outputs can be biased or only weakly aligned with human judgments.
+%
+Moreover, these judges often exhibit correlated errors due to shared training data or modeling choices~\citep{ye2025justice,shi2024judging,wangpandalm,deutsch-etal-2022-limitations,li2025preference}.
+%
+As a result, heuristic aggregation strategies---such as majority vote, averaging, or ad-hoc reweighting---can yield diminishing returns and may even amplify shared mistakes.
+
+
+Several techniques have been proposed to mitigate these issue, including \emph{prompt-level interventions} and \emph{specialized evaluators}~\citep{chen-etal-2024-humans,li2024calibraeval,zhujudgelm,wangpandalm}.
+%
+However, at the ensemble level, aggregation still typically defaults to majority voting or simple averaging~\citep{li2024llms}, implicitly assuming that judges are \emph{independent and similarly reliable}---assumptions that often fail in the presence of shared confounders and correlated errors.
+%
+Additionally, existing approaches remain largely heuristic: they target specific failure modes or rely on assumptions that may be violated when judges share latent confounders.
+%
+These limitations motivate the need for an aggregation framework that can \textbf{\emph{explicitly model and account for shared confounders among judges}}.
+
+
+We propose \SYSNAME{}, a \emph{confounder-aware aggregation} framework that models evaluations from multiple LLM judges through latent factors corresponding to both true quality and shared confounders.
+%
+Rather than treating judges as independent sources of noisy labels, \SYSNAME{} explicitly separates the latent quality signal from spurious influences that simultaneously affect multiple judges.
+%
+Specially, we instantiate \SYSNAME{} via two complementary estimators with different scopes:
+%
+\begin{itemize}[nosep,topsep=0pt,leftmargin=*]
+    \item \textbf{CARE-SVD} leverages sparse-plus-low-rank structure in the judge score matrix to recover a dominant latent quality direction while accounting for shared confounders.
+    %
+    \item \textbf{CARE-Tensor} builds on the learned dependency structure among judges to form an approximate multi-view representation, enabling identifiable recovery of quality and confounders through tensor decomposition.
+\end{itemize}
+
+
+We provide theoretical analysis establishing identifiability and finite-sample recovery guarantees for latent quality and confounders under shared confounding.
+%
+These results characterize regimes in which heuristic aggregation methods are fundamentally misspecified and demonstrate when confounder-aware aggregation can reliably recover latent quality \emph{without access to ground-truth labels}.
+
+
+\noindent\textbf{Summary of Contributions.}
+%
+\begin{enumerate}[leftmargin=*,noitemsep,topsep=0pt]
+    %
+    \item We introduce \SYSNAME{}, a confounder-aware framework for aggregating LLM-as-a-judge evaluations that explicitly models shared latent confounders among judges.
+    %
+    \item We develop two complementary estimators, CARE-SVD and CARE-Tensor, which operate under different information regimes and together support continuous, discrete, and preference-based evaluation settings.
+    %
+    \item We provide theoretical guarantees on identifiability and sample complexity in the presence of shared confounders, clarifying when reliable aggregation is possible.
+    %
+    \item We empirically demonstrate consistent improvements across diverse public benchmarks, \textbf{\emph{achieving up to 26.8\% error reduction}} over existing aggregation methods.
+    %
+\end{enumerate}
+
+By explicitly modeling shared confounders during aggregation, \SYSNAME{} offers a principled alternative to heuristic ensembling and substantially improves the reliability of LLM-as-a-judge evaluation.
+
+
+%%% AISTATS Legacy
+
+% Concretely, we recast multi‑judge evaluation as probabilistic inference in a \textbf{\emph{higher-rank latent variable Markov Random Field (MRF)}}. This enables us to model and deal with key challenges in LLM-as-a-judge ensembles:
+% \begin{itemize}[noitemsep,topsep=0pt,leftmargin=*]
+% \item \textbf{No access to ground-truth scores}: One latent variable in the MRF represents a ground-truth quality for the generation being evaluated; we have \emph{no access to it} and never observe it.  
+% \item \textbf{Unknown spurious factors}: Other latent MRF components model unknown and general distractors or spurious correlations that are associated with---but not causal---to generation quality. These might include generation length, verbosity, and other factors. 
+% \item \textbf{Complex correlations}: Judges may have correlations beyond their voting behavior, due to the use of shared data for training or shared base models. These correlations are flexibly modeled by MRF interactions between variables corresponding to judges.
+% \end{itemize}
+
+% Higher-rank latent variable MRFs provide a \textbf{\emph{principled and general recipe to automated model-based evaluation}}.
+% %
+% The recipe is to learn the MRF (i.e., learn its parameters, including those for the latent variables, from observed data---LLM votes) then compute a posterior estimate of the latent ground-truth quality. 
+% %
+% However, learning such higher‑rank latent MRFs is challenging. We must address  
+% %
+% \textbf{1)} how can we learn the model parameters despite never observing any latent variable, and \textbf{2)}: how can we identify which latent corresponds to a ground-truth quality score (rather than spurious factors)?  
+
+% We tackle this technical challenge with a two-pronged approach.
+% %
+% First, to address \textbf{1)}, we introduce a novel two-stage technique to learn higher-rank latent MRFs. 
+% %
+% It \textbf{\emph{combines a sparse plus low-rank decomposition that partially recovers the model with a second tensor decomposition step to fix the remaining parameters}}. % 
+% %
+% While each approach has been individually used to learn latent factor models in more limited settings, our new combined approach is substantially more general.
+% %
+% Second, to handle \textbf{2)}, we introduce a variety of approaches that boost identifiability, enabling us to distinguish between latent variables corresponding to ground-truth scores versus spurious factors or confounders. 
+
+% In addition to our basic estimator, we develop an adaptive approach that \emph{augments an existing set of judges with new, synthesized judges}. The augmented evaluators we focus on in particular are \emph{programmatic judges}---programs that can perform evaluation that are themselves the output of LLMs. We find that such programmatic judges enable (1) boosting the signal for evaluation and (2) facilitate the expansion of the judge set, leading to improved accuracy and robustness.
+
+% \noindent \textbf{Summary of Contributions.}
+% \begin{enumerate}[leftmargin=*,noitemsep, topsep=0pt]
+%     \item We propose \SYSNAME, the first \emph{confounder‑aware aggregation} framework that explicitly models shared latent confounders among LLM judges, unifying single‑judge debiasing with principled statistical fusion. 
+%     \item We prove identifiability and derive finite‑sample error bounds, showing that our estimator can reliably aggregate judge scores even when confounders are non-trivial. 
+%     \item We characterize the inherent model misspecification error incurred by methods ignoring confounders, demonstrating \SYSNAME's advantage over independence-based competitors.
+%     \item We demonstrate consistent improvements across diverse public benchmarks, yielding lower error rates and stronger reliability.
+%     \item We show that $\SYSNAME$ \emph{robustly integrates} programmatic judges and supports \emph{progressive expansion} of the evaluator pool, \emph{consistently outperforming baseline aggregation methods}.
+% \end{enumerate}
+
+% By explicitly modeling confounders during aggregation, our framework
+% offers a principled alternative to current heuristic pipelines and
+% substantially enhances the reliability of LLM‑as‑a‑judge.

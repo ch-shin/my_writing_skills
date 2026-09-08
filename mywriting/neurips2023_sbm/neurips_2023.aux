@@ -1,0 +1,375 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{Ratner16,fu2020fast,shin21universalizing}
+\citation{bach2018snorkel}
+\citation{dwork2012fairness,hardt2016equality}
+\providecommand \oddpage@label [2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{eyuboglu2022domino}
+\citation{zhang2021wrench}
+\citation{karger2011iterative,mintz2009distant,gupta2014improved,Dehghani2017,Ratner18}
+\citation{zhang2022survey}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \relax \fontsize  {9}{10}\selectfont  \abovedisplayskip 6\p@ plus1.5\p@ minus4\p@ \abovedisplayshortskip \z@ plus2\p@ \belowdisplayskip \abovedisplayskip \belowdisplayshortskip 3\p@ plus2\p@ minus2\p@ Intuitive illustration for our setting and approach. (a): circles and diamonds are data points from group 0 and 1, respectively. The accuracy of labeling function is colored-coded, with blue being perfect (1.0) and red random (0.5). Note that accuracy degrades as data points get farther from center $x^{center}$ (star). (b) We can think of group 1 as having been moved far from the center by a transformation $g$, producing lower-quality estimates and violating fairness downstream. (c) Our technique uses counterfactual fairness to undo this transformation, obtaining higher quality estimates. and improved fairness.\relax }}{2}{figure.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:method}{{1}{2}{\small Intuitive illustration for our setting and approach. (a): circles and diamonds are data points from group 0 and 1, respectively. The accuracy of labeling function is colored-coded, with blue being perfect (1.0) and red random (0.5). Note that accuracy degrades as data points get farther from center $x^{center}$ (star). (b) We can think of group 1 as having been moved far from the center by a transformation $g$, producing lower-quality estimates and violating fairness downstream. (c) Our technique uses counterfactual fairness to undo this transformation, obtaining higher quality estimates. and improved fairness.\relax }{figure.caption.2}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Data}}}{2}{figure.caption.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Transformations}}}{2}{figure.caption.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(c)}{\ignorespaces {Recovered labels{\color {white}blablbbb}}}}{2}{figure.caption.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:setup}{{2}{2}{Background and Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Weak Supervision}{2}{section*.3}\protected@file@percent }
+\citation{dwork2012fairness}
+\citation{hardt2016equality}
+\citation{Wu22PU}
+\citation{wang2021fair,konstantinov2022fairness,wei2023fairness,zhang2023fair}
+\citation{kusner2017counterfactual}
+\citation{gordaliza2019obtaining,black2020fliptest,silvia2020general,si2021testing,buyl2022optimal}
+\citation{Ratner19,fu2020fast}
+\citation{chen2022shoring}
+\citation{chen2022shoring}
+\@writefile{toc}{\contentsline {paragraph}{Machine Learning and Fairness}{3}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Counterfactual Fairness}{3}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Mitigating Labeling Function-Induced Unfairness}{3}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{3}{Mitigating Labeling Function-Induced Unfairness}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Modeling Group Bias in Weak Supervision}{3}{section*.6}\protected@file@percent }
+\newlabel{eq:ligermodel}{{1}{3}{Modeling Group Bias in Weak Supervision}{equation.3.1}{}}
+\citation{kohavi1996scaling}
+\citation{peyre2019computational}
+\newlabel{eq:model_general}{{2}{4}{Modeling Group Bias in Weak Supervision}{equation.3.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Average accuracy (y-axis) depending on the distance to the center point (x-axis). The center is obtained by evaluating the accuracy of their neighborhood data points.\relax }}{4}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:adultdistance}{{2}{4}{Average accuracy (y-axis) depending on the distance to the center point (x-axis). The center is obtained by evaluating the accuracy of their neighborhood data points.\relax }{figure.caption.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Labeling Function Bias}{4}{figure.caption.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Correcting Unfair LFs}{4}{subsection.3.1}\protected@file@percent }
+\citation{fu2020fast}
+\citation{vershynin2018high}
+\@writefile{loa}{\contentsline {algocf}{\numberline {1}{\ignorespaces \textsc  {Source Bias Mitigation (SBM)}\relax }}{5}{algocf.1}\protected@file@percent }
+\newlabel{alg:sbm}{{1}{5}{Correcting Unfair LFs}{algocf.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Theoretical Results}{5}{section.4}\protected@file@percent }
+\newlabel{sec:theoretical_results}{{4}{5}{Theoretical Results}{section.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Setting and Assumptions}{5}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Labeling Functions can be Arbitrarily Unfair}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem\nobreakspace  {}4.1\else \numberline {4.1}Theorem\fi }{5}{theorem.4.1}\protected@file@percent }
+\newlabel{thrmUnfair}{{4.1}{5}{}{theorem.4.1}{}}
+\citation{chen2018optimal}
+\citation{zhang2021wrench}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Tabular dataset results\relax }}{6}{table.caption.11}\protected@file@percent }
+\newlabel{tab:real_tabular_result}{{1}{6}{Tabular dataset results\relax }{table.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Finite-Sample Bound for Mitigating Unfairness}{6}{subsection.4.2}\protected@file@percent }
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem\nobreakspace  {}4.2\else \numberline {4.2}Theorem\fi }{6}{theorem.4.2}\protected@file@percent }
+\newlabel{thrmHhat}{{4.2}{6}{}{theorem.4.2}{}}
+\newlabel{thm:finite_sample}{{4.2}{6}{}{theorem.4.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experiments}{6}{section.5}\protected@file@percent }
+\newlabel{sec:experiment}{{5}{6}{Experiments}{section.5}{}}
+\citation{bach2018snorkel}
+\citation{dinhlift}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces NLP dataset results\relax }}{7}{table.caption.14}\protected@file@percent }
+\newlabel{tab:real_nlp_result}{{2}{7}{NLP dataset results\relax }{table.caption.14}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Vision dataset results\relax }}{7}{table.caption.14}\protected@file@percent }
+\newlabel{tab:real_vision_result}{{3}{7}{Vision dataset results\relax }{table.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Real data experiments}{7}{subsection.5.1}\protected@file@percent }
+\newlabel{subsec:real_exp}{{5.1}{7}{Real data experiments}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Claims Investigated}{7}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Setup and Procedure}{7}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Results}{7}{section*.15}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Synthetic datasets. In (a), seemingly different data distributions from the two groups actually have perfect achievable fairness. However, the labeling function in (b) only works well in group 0, which leads to unfairness. Via OT (c), the input distribution can be matched and the LF applied to similar groups---original and recovered. As a result, LFs on group 1 works as well as on 0 (d).\relax }}{8}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:synthetic_experiment_setup}{{3}{8}{Synthetic datasets. In (a), seemingly different data distributions from the two groups actually have perfect achievable fairness. However, the labeling function in (b) only works well in group 0, which leads to unfairness. Via OT (c), the input distribution can be matched and the LF applied to similar groups---original and recovered. As a result, LFs on group 1 works as well as on 0 (d).\relax }{figure.caption.16}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {True distribution}}}{8}{figure.caption.16}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {LF}}}{8}{figure.caption.16}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(c)}{\ignorespaces {Transported LF}}}{8}{figure.caption.16}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(d)}{\ignorespaces {Recovered LF}}}{8}{figure.caption.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Synthetic experiments}{8}{subsection.5.2}\protected@file@percent }
+\newlabel{subsec:synthetic_exp}{{5.2}{8}{Synthetic experiments}{subsection.5.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Synthetic experiment on number of samples vs. performance and fairness. Confidence intervals are obtained by $\pm 1.96 \times $ standard deviation of 10 repetition with different seeds. \relax }}{8}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:synthetic_experiment_result}{{4}{8}{Synthetic experiment on number of samples vs. performance and fairness. Confidence intervals are obtained by $\pm 1.96 \times $ standard deviation of 10 repetition with different seeds. \relax }{figure.caption.17}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Number of samples vs. Performance}}}{8}{figure.caption.17}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Number of samples vs. Unfairness}}}{8}{figure.caption.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Claim Investigated}{8}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Setup and Procedure}{8}{section*.19}\protected@file@percent }
+\citation{hardt2016equality}
+\citation{zhang2021wrench}
+\citation{kim2019multiaccuracy,singla2021understanding,d2022spotlight,eyuboglu2022domino}
+\citation{eyuboglu2022domino}
+\citation{wu2022learning}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Compatibility with other fair ML methods (HateXplain dataset)\relax }}{9}{table.caption.21}\protected@file@percent }
+\newlabel{tab:hatexplain_comb_others_main}{{4}{9}{Compatibility with other fair ML methods (HateXplain dataset)\relax }{table.caption.21}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Slice discovery with SBM results in WRENCH. Evaluation metric is accuracy for iMDb, F1 for the rest.\relax }}{9}{table.caption.21}\protected@file@percent }
+\newlabel{tab:real_wrench_result}{{5}{9}{Slice discovery with SBM results in WRENCH. Evaluation metric is accuracy for iMDb, F1 for the rest.\relax }{table.caption.21}{}}
+\@writefile{toc}{\contentsline {paragraph}{Results}{9}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Compatibility with other fair ML methods}{9}{subsection.5.3}\protected@file@percent }
+\newlabel{subsec:compatibility_exp}{{5.3}{9}{Compatibility with other fair ML methods}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Claim Investigated}{9}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Setup and Procedure}{9}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Results}{9}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Beyond fairness: maximizing performance with slice discovery}{9}{subsection.5.4}\protected@file@percent }
+\newlabel{subsec:wrench_exp}{{5.4}{9}{Beyond fairness: maximizing performance with slice discovery}{subsection.5.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Claim Investigated}{9}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Setup and Procedure}{9}{section*.26}\protected@file@percent }
+\bibstyle{alpha}
+\bibdata{ref}
+\bibcite{agarwal2018reductions}{{ABD{$^{+}$}18}{}{{}}{{}}}
+\bibcite{arora2022ask}{{ANC{$^{+}$}22}{}{{}}{{}}}
+\bibcite{buyl2022optimal}{{BDB22}{}{{}}{{}}}
+\bibcite{bird2020fairlearn}{{BDE{$^{+}$}20}{}{{}}{{}}}
+\bibcite{borkan2019nuanced}{{BDS{$^{+}$}19}{}{{}}{{}}}
+\bibcite{bach2018snorkel}{{BRL{$^{+}$}19}{}{{}}{{}}}
+\bibcite{black2020fliptest}{{BYF20}{}{{}}{{}}}
+\bibcite{chen2022shoring}{{CFA{$^{+}$}22}{}{{}}{{}}}
+\bibcite{chen2018optimal}{{CGT18}{}{{}}{{}}}
+\@writefile{toc}{\contentsline {paragraph}{Results}{10}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{10}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{10}{Conclusion}{section.6}{}}
+\bibcite{cuturi2013sinkhorn}{{Cut13}{}{{}}{{}}}
+\bibcite{devlin2018bert}{{DCLT18}{}{{}}{{}}}
+\bibcite{d2022spotlight}{{ddWLB22}{}{{}}{{}}}
+\bibcite{dwork2012fairness}{{DHP{$^{+}$}12}{}{{}}{{}}}
+\bibcite{dawid1979maximum}{{DS79}{}{{}}{{}}}
+\bibcite{de2019does}{{DVMWVdM19}{}{{}}{{}}}
+\bibcite{Dehghani2017}{{DZS{$^{+}$}17}{}{{}}{{}}}
+\bibcite{dinhlift}{{DZZ{$^{+}$}22}{}{{}}{{}}}
+\bibcite{eyuboglu2022domino}{{EVS{$^{+}$}22}{}{{}}{{}}}
+\bibcite{flamary2021pot}{{FCG{$^{+}$}21}{}{{}}{{}}}
+\bibcite{fu2020fast}{{FCS{$^{+}$}20}{}{{}}{{}}}
+\bibcite{flamary2019concentration}{{FLF19}{}{{}}{{}}}
+\bibcite{gordaliza2019obtaining}{{GDBFL19}{}{{}}{{}}}
+\bibcite{gupta2014improved}{{GM14}{}{{}}{{}}}
+\bibcite{gupta2019equalizing}{{GNRV19}{}{{}}{{}}}
+\bibcite{guldogan2022equal}{{GZS{$^{+}$}22}{}{{}}{{}}}
+\bibcite{heidari2019long}{{HNG19}{}{{}}{{}}}
+\bibcite{hardt2016equality}{{HPS16}{}{{}}{{}}}
+\bibcite{Detoxify}{{HU20}{}{{}}{{}}}
+\bibcite{huan2020fairness}{{HWZW20}{}{{}}{{}}}
+\bibcite{kohavi1996scaling}{{K{$^{+}$}96}{}{{}}{{}}}
+\bibcite{kim2019multiaccuracy}{{KGZ19}{}{{}}{{}}}
+\bibcite{konstantinov2022fairness}{{KL22}{}{{}}{{}}}
+\bibcite{kusner2017counterfactual}{{KLRS17}{}{{}}{{}}}
+\bibcite{karger2011iterative}{{KOS11}{}{{}}{{}}}
+\bibcite{knott1984optimal}{{KS84}{}{{}}{{}}}
+\bibcite{koh2021wilds}{{KSM{$^{+}$}21}{}{{}}{{}}}
+\bibcite{liu2015faceattributes}{{LLWT15}{}{{}}{{}}}
+\bibcite{langtraining}{{LVS}{}{{}}{{}}}
+\bibcite{mintz2009distant}{{MBSJ09}{}{{}}{{}}}
+\bibcite{moro2014data}{{MCR14}{}{{}}{{}}}
+\bibcite{mathew2021hatexplain}{{MSY{$^{+}$}21}{}{{}}{{}}}
+\bibcite{menon2018cost}{{MW18}{}{{}}{{}}}
+\bibcite{oakden2020hidden}{{ORDCR20}{}{{}}{{}}}
+\bibcite{peyre2019computational}{{PC{$^{+}$}19}{}{{}}{{}}}
+\bibcite{Ratner18}{{RBE{$^{+}$}18}{}{{}}{{}}}
+\bibcite{Ratner19}{{RHD{$^{+}$}19a}{}{{}}{{}}}
+\bibcite{ratner2019training}{{RHD{$^{+}$}19b}{}{{}}{{}}}
+\bibcite{radford2021learning}{{RKH{$^{+}$}21}{}{{}}{{}}}
+\bibcite{Ratner16}{{RSW{$^{+}$}16}{}{{}}{{}}}
+\bibcite{sohoni2020no}{{SDA{$^{+}$}20}{}{{}}{{}}}
+\bibcite{shin21universalizing}{{SLV{$^{+}$}22}{}{{}}{{}}}
+\bibcite{si2021testing}{{SMBN21}{}{{}}{{}}}
+\bibcite{singla2021understanding}{{SNS{$^{+}$}21}{}{{}}{{}}}
+\bibcite{silvia2020general}{{SRT{$^{+}$}20}{}{{}}{{}}}
+\bibcite{vershynin2018high}{{Ver18}{}{{}}{{}}}
+\bibcite{vishwakarmalifting}{{VS22}{}{{}}{{}}}
+\bibcite{wu2022learning}{{WCZC22}{}{{}}{{}}}
+\bibcite{winkler2019association}{{WFT{$^{+}$}19}{}{{}}{{}}}
+\bibcite{wu2022fair}{{WGH{$^{+}$}22}{}{{}}{{}}}
+\bibcite{Wu22PU}{{WH22}{}{{}}{{}}}
+\bibcite{wang2021fair}{{WLL21}{}{{}}{{}}}
+\bibcite{wei2023fairness}{{WZN{$^{+}$}23}{}{{}}{{}}}
+\bibcite{zeng2022bayes}{{ZDC22}{}{{}}{{}}}
+\bibcite{zhang2022survey}{{ZHY{$^{+}$}22}{}{{}}{{}}}
+\bibcite{zhifei2017cvpr}{{ZSQ17}{}{{}}{{}}}
+\bibcite{zhang2023leveraging}{{ZSR23}{}{{}}{{}}}
+\bibcite{zhang2021wrench}{{ZYL{$^{+}$}21}{}{{}}{{}}}
+\bibcite{zhang2023fair}{{ZZL{$^{+}$}23}{}{{}}{{}}}
+\citation{chen2022shoring}
+\citation{karger2011iterative,mintz2009distant,gupta2014improved,Dehghani2017,Ratner18}
+\citation{dawid1979maximum,Ratner16,fu2020fast,ratner2019training,shin21universalizing,vishwakarmalifting}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Glossary}{15}{appendix.A}\protected@file@percent }
+\newlabel{appendix:glossary}{{A}{15}{Glossary}{appendix.A}{}}
+\newlabel{sec:gloss}{{A}{15}{Glossary}{appendix.A}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces  Glossary of variables and symbols used in this paper. \relax }}{15}{table.caption.31}\protected@file@percent }
+\newlabel{table:glossary}{{6}{15}{Glossary of variables and symbols used in this paper. \relax }{table.caption.31}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Extended related work}{15}{appendix.B}\protected@file@percent }
+\newlabel{appendix:more_backgrounds}{{B}{15}{Extended related work}{appendix.B}{}}
+\@writefile{toc}{\contentsline {paragraph}{Weak supervision}{15}{section*.32}\protected@file@percent }
+\citation{langtraining,chen2022shoring,zhang2023leveraging}
+\citation{langtraining}
+\citation{chen2022shoring}
+\citation{zhang2023leveraging}
+\citation{dwork2012fairness,hardt2016equality,kusner2017counterfactual,heidari2019long,gupta2019equalizing,huan2020fairness,guldogan2022equal}
+\citation{dwork2012fairness,hardt2016equality,agarwal2018reductions,heidari2019long,gupta2019equalizing,huan2020fairness}
+\citation{menon2018cost,zeng2022bayes}
+\citation{gordaliza2019obtaining,black2020fliptest,silvia2020general,si2021testing,buyl2022optimal}
+\citation{wang2021fair,konstantinov2022fairness,wei2023fairness,zhang2023fair}
+\citation{wang2021fair,wu2022fair}
+\citation{konstantinov2022fairness}
+\citation{wei2023fairness}
+\citation{zhang2023fair}
+\citation{eyuboglu2022domino}
+\citation{de2019does}
+\citation{winkler2019association}
+\citation{oakden2020hidden}
+\citation{oakden2020hidden,sohoni2020no,eyuboglu2022domino}
+\citation{sohoni2020no}
+\citation{eyuboglu2022domino}
+\citation{d2022spotlight}
+\@writefile{toc}{\contentsline {paragraph}{Fairness in machine learning}{16}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Data slice discovery}{16}{section*.34}\protected@file@percent }
+\citation{fu2020fast}
+\citation{knott1984optimal}
+\citation{cuturi2013sinkhorn}
+\citation{knott1984optimal}
+\citation{cuturi2013sinkhorn}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Algorithm details}{17}{appendix.C}\protected@file@percent }
+\newlabel{appendix:algorithm-details}{{C}{17}{Algorithm details}{appendix.C}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Overall WS pipeline involving SBM\relax }}{17}{figure.caption.35}\protected@file@percent }
+\newlabel{fig:overall_pipeline}{{5}{17}{Overall WS pipeline involving SBM\relax }{figure.caption.35}{}}
+\@writefile{loa}{\contentsline {algocf}{\numberline {2}{\ignorespaces \textsc  {Estimate Accuracy (Triplet) \citep  {fu2020fast}}\relax }}{17}{algocf.2}\protected@file@percent }
+\newlabel{alg:triplet}{{2}{17}{Algorithm details}{algocf.2}{}}
+\@writefile{loa}{\contentsline {algocf}{\numberline {3}{\ignorespaces \textsc  {Transport}\relax }}{17}{algocf.3}\protected@file@percent }
+\newlabel{alg:transport}{{3}{17}{Algorithm details}{algocf.3}{}}
+\citation{bach2018snorkel}
+\citation{flamary2021pot}
+\@writefile{loa}{\contentsline {algocf}{\numberline {4}{\ignorespaces \textsc  {LinearOT (OT-L)}\cite  {knott1984optimal}\relax }}{18}{algocf.4}\protected@file@percent }
+\newlabel{alg:linearOT}{{4}{18}{Algorithm details}{algocf.4}{}}
+\@writefile{loa}{\contentsline {algocf}{\numberline {5}{\ignorespaces \textsc  {SinkhornOT (OT-S)}\cite  {cuturi2013sinkhorn}\relax }}{18}{algocf.5}\protected@file@percent }
+\newlabel{alg:sinkhornOT}{{5}{18}{Algorithm details}{algocf.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Theory details}{18}{appendix.D}\protected@file@percent }
+\newlabel{appendix:theory-details}{{D}{18}{Theory details}{appendix.D}{}}
+\citation{flamary2019concentration}
+\citation{flamary2019concentration}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}Proof of Theorem\nobreakspace  {}\ref  {thrmUnfair}}{19}{subsection.D.1}\protected@file@percent }
+\@writefile{loe}{\contentsline {T1}{\ifthmt@listswap \else \numberline {\let \autodot \@empty }\fi Theorem\nobreakspace  {}\ref  {thrmUnfair}}{19}{thmt@dummyctr.dummy.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Proof of Theorem\nobreakspace  {}\ref  {thrmHhat}}{19}{subsection.D.2}\protected@file@percent }
+\@writefile{loe}{\contentsline {T2}{\ifthmt@listswap \else \numberline {\let \autodot \@empty }\fi Theorem\nobreakspace  {}\ref  {thrmHhat}}{19}{thmt@dummyctr.dummy.4}\protected@file@percent }
+\@writefile{loe}{\contentsline {lemma}{\ifthmt@listswap Lemma\nobreakspace  {}D.1\else \numberline {D.1}Lemma\fi \thmtformatoptarg {\cite  {flamary2019concentration}}}{19}{lemma.D.1}\protected@file@percent }
+\newlabel{lem1}{{D.1}{19}{\cite {flamary2019concentration}}{lemma.D.1}{}}
+\@writefile{loe}{\contentsline {lemma}{\ifthmt@listswap Lemma\nobreakspace  {}D.2\else \numberline {D.2}Lemma\fi }{20}{lemma.D.2}\protected@file@percent }
+\newlabel{lemLipschitz}{{D.2}{20}{}{lemma.D.2}{}}
+\citation{kohavi1996scaling}
+\citation{moro2014data}
+\citation{borkan2019nuanced}
+\citation{koh2021wilds}
+\citation{devlin2018bert}
+\citation{mathew2021hatexplain}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Experiment details}{21}{appendix.E}\protected@file@percent }
+\newlabel{appendix:experiment-details}{{E}{21}{Experiment details}{appendix.E}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.1}Dataset details}{21}{subsection.E.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Summary of real datasets\relax }}{21}{table.caption.40}\protected@file@percent }
+\newlabel{tab:exp1_seen}{{7}{21}{Summary of real datasets\relax }{table.caption.40}{}}
+\newlabel{tab:dataset_summary}{{7}{21}{Summary of real datasets\relax }{table.caption.40}{}}
+\@writefile{toc}{\contentsline {paragraph}{Adult}{21}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{BankMarketing}{21}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{CivilComments}{21}{section*.43}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{HateXplain}{21}{section*.44}\protected@file@percent }
+\citation{liu2015faceattributes}
+\citation{radford2021learning}
+\citation{zhifei2017cvpr}
+\@writefile{toc}{\contentsline {paragraph}{CelebA}{22}{section*.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{UTKFace}{22}{section*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.2}Application of LIFT}{22}{subsection.E.2}\protected@file@percent }
+\newlabel{appendix_subsec:lift}{{E.2}{22}{Application of LIFT}{subsection.E.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Adult}{22}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Bank marketing}{22}{section*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.3}LF details}{22}{subsection.E.3}\protected@file@percent }
+\newlabel{appendix_subsec:lf_details}{{E.3}{22}{LF details}{subsection.E.3}{}}
+\citation{Detoxify}
+\@writefile{toc}{\contentsline {paragraph}{Adult}{23}{section*.49}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Bank marketing}{23}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{CivilComments}{23}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{HateXplain}{23}{section*.52}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{CelebA}{23}{section*.53}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Tabular dataset raw LF performance\relax }}{24}{table.caption.55}\protected@file@percent }
+\newlabel{tab:tabular_LF}{{8}{24}{Tabular dataset raw LF performance\relax }{table.caption.55}{}}
+\@writefile{toc}{\contentsline {paragraph}{UTKFace}{24}{section*.54}\protected@file@percent }
+\newlabel{tab:tabular_naive_LF}{{\caption@xref {tab:tabular_naive_LF}{ on input line 223}}{25}{UTKFace}{table.caption.56}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Tabular dataset SBM (w/o OT) LF performance. $\Delta $s are obtained by comparison with raw LF performance.\relax }}{25}{table.caption.56}\protected@file@percent }
+\newlabel{tab:tabular_linear_LF}{{\caption@xref {tab:tabular_linear_LF}{ on input line 272}}{26}{UTKFace}{table.caption.57}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Tabular dataset SBM (OT-L) LF performance. $\Delta $s are obtained by comparison with raw LF performance.\relax }}{26}{table.caption.57}\protected@file@percent }
+\newlabel{tab:tabular_sinkhorn_LF}{{\caption@xref {tab:tabular_sinkhorn_LF}{ on input line 317}}{27}{UTKFace}{table.caption.58}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Tabular dataset SBM (OT-S) LF performance. $\Delta $s are obtained by comparison with raw LF performance.\relax }}{27}{table.caption.58}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces NLP dataset raw LF performance\relax }}{28}{table.caption.59}\protected@file@percent }
+\newlabel{tab:NLP_LF}{{12}{28}{NLP dataset raw LF performance\relax }{table.caption.59}{}}
+\newlabel{tab:nlp_naive_LF}{{\caption@xref {tab:nlp_naive_LF}{ on input line 396}}{28}{UTKFace}{table.caption.60}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces NLP dataset SBM (w/o OT) LF performance. $\Delta $s are obtained by comparison with raw LF performance.\relax }}{28}{table.caption.60}\protected@file@percent }
+\newlabel{tab:nlp_linear_LF}{{\caption@xref {tab:nlp_linear_LF}{ on input line 429}}{29}{UTKFace}{table.caption.61}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces NLP dataset SBM (OT-L) LF performance. $\Delta $s are obtained by comparison with raw LF performance.\relax }}{29}{table.caption.61}\protected@file@percent }
+\newlabel{tab:nlp_sinkhorn_LF}{{\caption@xref {tab:nlp_sinkhorn_LF}{ on input line 462}}{29}{UTKFace}{table.caption.62}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces NLP dataset SBM (OT-S) LF performance. $\Delta $s are obtained by comparison with raw LF performance.\relax }}{29}{table.caption.62}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Vision dataset raw LF performance\relax }}{30}{table.caption.63}\protected@file@percent }
+\newlabel{tab:vision_LF}{{16}{30}{Vision dataset raw LF performance\relax }{table.caption.63}{}}
+\newlabel{tab:vision_naive_LF}{{\caption@xref {tab:vision_naive_LF}{ on input line 525}}{30}{UTKFace}{table.caption.64}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Vision dataset SBM LF (w/o OT) performance. $\Delta $s are obtained by comparison with raw LF performance.\relax }}{30}{table.caption.64}\protected@file@percent }
+\newlabel{tab:vision_linear_LF}{{\caption@xref {tab:vision_linear_LF}{ on input line 554}}{31}{UTKFace}{table.caption.65}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Vision dataset SBM (OT-L) LF performance. $\Delta $s are obtained by comparison with raw LF performance.\relax }}{31}{table.caption.65}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces Vision dataset SBM (OT-S) LF performance. $\Delta $s are obtained by comparison with raw LF performance.\relax }}{31}{table.caption.66}\protected@file@percent }
+\newlabel{tab:vision_sinkhorn_LF}{{19}{31}{Vision dataset SBM (OT-S) LF performance. $\Delta $s are obtained by comparison with raw LF performance.\relax }{table.caption.66}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Identification of high accuracy regimes for tabular datasets.\relax }}{32}{figure.caption.67}\protected@file@percent }
+\newlabel{fig:lf_degradation_tabular}{{6}{32}{Identification of high accuracy regimes for tabular datasets.\relax }{figure.caption.67}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Adult (raw)}}}{32}{figure.caption.67}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Bank Marketing (raw)}}}{32}{figure.caption.67}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.4}Identification of centers}{32}{subsection.E.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Identification of high accuracy regimes for tabular datasets (LIFT).\relax }}{33}{figure.caption.68}\protected@file@percent }
+\newlabel{fig:lf_degradation_tabular_lift}{{7}{33}{Identification of high accuracy regimes for tabular datasets (LIFT).\relax }{figure.caption.68}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Adult (LIFT)}}}{33}{figure.caption.68}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Bank Marketing (LIFT)}}}{33}{figure.caption.68}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Identification of high accuracy regimes for NLP datasets.\relax }}{34}{figure.caption.69}\protected@file@percent }
+\newlabel{fig:lf_degradation_NLP datasets}{{8}{34}{Identification of high accuracy regimes for NLP datasets.\relax }{figure.caption.69}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {CivilComments}}}{34}{figure.caption.69}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {HateXplain}}}{34}{figure.caption.69}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Identification of high accuracy regimes for vision datasets.\relax }}{35}{figure.caption.70}\protected@file@percent }
+\newlabel{fig:lf_degradation_vision datasets}{{9}{35}{Identification of high accuracy regimes for vision datasets.\relax }{figure.caption.70}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {CelebA}}}{35}{figure.caption.70}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {UTKFace}}}{35}{figure.caption.70}\protected@file@percent }
+\citation{bird2020fairlearn}
+\citation{agarwal2018reductions}
+\citation{hardt2016equality}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.5}Compatibility with other fair ML methods}{36}{subsection.E.5}\protected@file@percent }
+\newlabel{appendix_subsec:comb_others}{{E.5}{36}{Compatibility with other fair ML methods}{subsection.E.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {20}{\ignorespaces SBM combined with other fair ML methods in Adult dataset\relax }}{36}{table.caption.71}\protected@file@percent }
+\newlabel{tab:adult_comb_others}{{20}{36}{SBM combined with other fair ML methods in Adult dataset\relax }{table.caption.71}{}}
+\newlabel{tab:adult(lift)_comb_others}{{\caption@xref {tab:adult(lift)_comb_others}{ on input line 725}}{37}{Compatibility with other fair ML methods}{table.caption.72}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {21}{\ignorespaces SBM combined with other fair ML methods in Adult dataset (LIFT)\relax }}{37}{table.caption.72}\protected@file@percent }
+\newlabel{tab:bank_comb_others}{{\caption@xref {tab:bank_comb_others}{ on input line 762}}{37}{Compatibility with other fair ML methods}{table.caption.73}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {22}{\ignorespaces SBM combined with other fair ML methods in Bank Marketing dataset\relax }}{37}{table.caption.73}\protected@file@percent }
+\newlabel{tab:bank(lift)_comb_others}{{\caption@xref {tab:bank(lift)_comb_others}{ on input line 796}}{38}{Compatibility with other fair ML methods}{table.caption.74}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {23}{\ignorespaces SBM combined with other fair ML methods in Bank Marketing dataset (LIFT)\relax }}{38}{table.caption.74}\protected@file@percent }
+\newlabel{tab:civilcomments_comb_others}{{\caption@xref {tab:civilcomments_comb_others}{ on input line 833}}{38}{Compatibility with other fair ML methods}{table.caption.75}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {24}{\ignorespaces SBM combined with other fair ML methods in CivilComments dataset\relax }}{38}{table.caption.75}\protected@file@percent }
+\newlabel{tab:hatexplain_comb_others}{{\caption@xref {tab:hatexplain_comb_others}{ on input line 867}}{39}{Compatibility with other fair ML methods}{table.caption.76}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {25}{\ignorespaces SBM combined with other fair ML methods in HateXplain dataset\relax }}{39}{table.caption.76}\protected@file@percent }
+\newlabel{tab:celeba_comb_others}{{\caption@xref {tab:celeba_comb_others}{ on input line 899}}{39}{Compatibility with other fair ML methods}{table.caption.77}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {26}{\ignorespaces SBM combined with other fair ML methods in CelebA dataset\relax }}{39}{table.caption.77}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {27}{\ignorespaces SBM combined with other fair ML methods in UTKFace dataset\relax }}{40}{table.caption.78}\protected@file@percent }
+\newlabel{tab:utkface_comb_others}{{27}{40}{SBM combined with other fair ML methods in UTKFace dataset\relax }{table.caption.78}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.6}Additional synthetic experiment result on the number of LFs}{41}{subsection.E.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Synthetic experiment on number of LFs vs. performance and fairness\relax }}{41}{figure.caption.79}\protected@file@percent }
+\newlabel{fig:synthetic_num_lfs}{{10}{41}{Synthetic experiment on number of LFs vs. performance and fairness\relax }{figure.caption.79}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Number of LFs vs. Performance}}}{41}{figure.caption.79}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Number of LFs vs. Unfairness}}}{41}{figure.caption.79}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Claim Investigated}{41}{section*.80}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Setup and Procedure}{41}{section*.81}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Results}{41}{section*.82}\protected@file@percent }
+\citation{arora2022ask}
+\citation{singla2021understanding}
+\citation{arora2022ask}
+\citation{arora2022ask}
+\citation{arora2022ask}
+\providecommand\NAT@force@numbers{}\NAT@force@numbers
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.7}Large language model experiment}{42}{subsection.E.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {28}{\ignorespaces SBM combined with AMA \cite  {arora2022ask}. Performance metric is accuracy (\%).\relax }}{42}{table.caption.83}\protected@file@percent }
+\newlabel{tab:ama_sbm}{{28}{42}{SBM combined with AMA \cite {arora2022ask}. Performance metric is accuracy (\%).\relax }{table.caption.83}{}}
+\gdef \@abspage@last{42}

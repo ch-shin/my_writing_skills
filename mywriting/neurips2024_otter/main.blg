@@ -1,0 +1,55 @@
+This is BibTeX, Version 0.99d (TeX Live 2022)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: plainnat.bst
+Database file #1: main.bib
+Warning--empty year in dalvidiscovering
+Warning--empty year in dalvidiscovering
+Warning--empty booktitle in bias_1
+Warning--empty journal in dataset_caltech256
+Warning--empty journal in dataset_cifar
+Warning--can't use both volume and number fields in mathew2021hatexplain
+Warning--empty journal in dataset_cub
+Warning--empty journal in xian2023fair
+You've used 71 entries,
+            2773 wiz_defined-function locations,
+            944 strings with 19252 characters,
+and the built_in function-call counts, 41186 in all, are:
+= -- 3554
+> -- 2998
+< -- 34
++ -- 1005
+- -- 933
+* -- 3475
+:= -- 6247
+add.period$ -- 230
+call.type$ -- 71
+change.case$ -- 517
+chr.to.int$ -- 70
+cite$ -- 150
+duplicate$ -- 1765
+empty$ -- 2972
+format.name$ -- 1016
+if$ -- 8683
+int.to.chr$ -- 2
+int.to.str$ -- 1
+missing$ -- 71
+newline$ -- 366
+num.names$ -- 284
+pop$ -- 1113
+preamble$ -- 1
+purify$ -- 447
+quote$ -- 0
+skip$ -- 1470
+stack$ -- 0
+substring$ -- 1353
+swap$ -- 326
+text.length$ -- 24
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 776
+warning$ -- 8
+while$ -- 307
+width$ -- 0
+write$ -- 917
+(There were 8 warnings)

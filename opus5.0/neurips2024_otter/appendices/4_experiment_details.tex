@@ -1,0 +1,253 @@
+\section{Experiment details}\label{appsec:experiment_details}
+
+\subsection{Datasets}
+\paragraph{Zeroshot image classification datasets} We use
+CIFAR10, CIFAR100 \citep{dataset_cifar}, Caltech101 \citep{dataset_caltech101}, Caltech256 \citep{dataset_caltech256}, Food101 \citep{dataset_food101}, STL10 \citep{dataset_stl10}, SUN397 \citep{dataset_sun397}, Flower102 \citep{dataset_flower102}, EuroSAT \citep{dataset_eurosat}, Oxford-IIIT Pet \citep{dataset_pet}, Stanford Cars \citep{dataset_stanfordcar}, DTD \cite{dataset_dtd}, CUB \cite{dataset_cub}, ImageNet \citep{dataset_imagenet}, ImageNet-r \citep{dataset_imagenet-r}, and ImageNet-Sketch \citep{dataset_imagenet-sketch}.
+
+\paragraph{Zeroshot text classification datasets} We use Amazon \cite{amazon_data}, Gender \cite{dataset_gender_bias1}, CivilComments \cite{dataset_civilcomments}, and HateXplain \cite{mathew2021hatexplain}.
+
+
+\begin{table*}[!t]\small
+\setlength\tabcolsep{1.5pt} 
+    \centering
+    \begin{tabular}{ccccccc}
+        \toprule
+        ~ & CIFAR10 & CIFAR100 & Caltech101 & Caltech256 & Food101 & STL10 \\
+        n & 10,000 & 10,000 & 7,162 & 22,897 & 25,250 & 8,000 \\
+        K & 10 & 100 & 101 & 256 & 101 & 10 \\ 
+        Imbalance & 1.00 & 1.00 & 49.06 & 15.94 & 1.00 & 1.00 \\ 
+        \midrule 
+        ~ & SUN397 & Flowers102 & EuroSAT & Oxford-IIIT-Pet & STANFORD-Cars & Country211 \\
+        n & 87,004 & 6,149 & 22,000 & 3,669 & 8,041 & 211,00 \\
+        K & 397 & 102 & 10 & 37 & 196 & 211 \\
+        Imbalance & 25.43 & 11.90 & 1.67 & 1.14 & 2.83 & 1.00 \\ \midrule
+        ~ & DTD & CUB & ImageNet & ImageNet-r & ImageNet-Sketch & ~ \\
+        n & 1,880 & 5,794 & 40,000 & 26,000 & 40,889 & ~ \\
+        K & 47 & 200 & 1,000 & 200 & 1,000 \\
+        Imbalance & 1.00 & 2.73 & 1.00 & 13.23 & 1.03 & ~ \\ \midrule
+        ~ & Amazon & Gender & CivilComments & HateXplain &  \cr
+        n & 89,078 & 21,750 & 131,782 & 1,621 & \cr
+        K & 2 & 2 & 2 & 3 & \cr 
+        Imbalance & 19.45 & 6.03 & 8.26 & 1.52 & \cr \bottomrule
+    \end{tabular}
+    \caption{Statistics of the test dataset in each task. Class imbalance is measured by $\cfrac{\max_{j\in[K]}P_t(Y=j)}{\min_{j\in[K]}P_t(Y=j)}$.}\label{tab:data_imbalance}
+\end{table*}
+\newpage
+
+\subsection{Zero-shot classification setup}
+
+\paragraph{Image zero-shot classification}
+For zero-shot image classification, we employ CLIP \citep{CLIP_base} models with the prompt ``a photo of a [CLASS]". Scores are computed by $s_{\theta}(x_i, j) = P_\theta(Y=j|X=x_i)= \cfrac{\exp\left(\cos(f(x_i), g(y_j))/\tau \right)}{\sum_{j'=1}^K\exp\left(\cos(f(x_i), g(y_{j'}))/\tau \right)}$ for image $x_i$ regarding the label $j$, given the image encoder $f$, the text encoder $g$. Cost matrix is constructed by $C = [C_{ij}]_{i \in [n], j \in [K]}$, where $c_{ij}=-\log s_\theta(x_i, j)$. We run Algorithm \ref{alg:main} with the true class balance of the test dataset.
+
+\paragraph{Text zero-shot classification}
+We use BERT and text-embedding-ada-002 sentence embeddings for text classification \citep{bert_embedder}. The procedure parallels the image case: we compute prediction scores from cosine similarity, then build the cost matrix from the negative log probabilities.
+
+\subsection{Detailed experiment results of Section \ref{subsec:exp_real}}\label{appsec:exp1_exact_prior}
+\paragraph{Ablation on zero-shot models}
+We report results across architectures given the exact prior. Tables \ref{tab:exp_true_cb_img} and \ref{tab:exp_true_cb_img2} show image zero-shot classification results, and Table \ref{tab:exp1_true_balance_txt_full} shows text results. We also include CLIPPR \cite{kahana2022improvingclippr} as a baseline, which uses the label distribution to train an adapter. Like Prior Matching, CLIPPR requires adapter training, but it uses more adapter layers and an additional loss that keeps predictions close to the original scores. The size of the gain varies, but $\SYSNAME$ is effective in most cases.
+\input{tables/exp_true_cb_img}
+\input{tables/exp_true_cb_txt}
+
+\newpage
+\paragraph{Ablation on the class balance specification} We ran a semi-synthetic experiment to measure sensitivity to label distribution specification error on real datasets, generating noisy specifications and tracking accuracy. We control the noise as follows. Given the true class balance $\nu^*$, first we make adversarial class balance $\nu^{adv}$ such that $\nu^{adv}_{j^*}=1$ for $j^*=\arg\min_{j \in [K]} \nu^*_j$ and $\nu^{adv}_{j}=0$ for $j\neq j^*$. To measure distance between class balance specification and true class balance, we use the total variance $TV(\nu, \hat{\nu})= \frac{1}{2}\norm{\nu-\hat{\nu}}_1$. Next, we interpolate $\nu^*$ and $\nu^{adv}$ such that $TV(\nu^*, \nu^\alpha)=\alpha$, by $\nu^\alpha = (1-\frac{\alpha}{TV(\nu^*, \nu^{adv})})\nu^*+\frac{\alpha}{TV(\nu^*, \nu^{adv})}\nu^{adv}$. We set the interval of alpha as 0.01 and vary it up to 0.2.
+
+Figure \ref{fig:exp01_semisynthetic_cb} shows the result. Sensitivity to specification error varies across datasets, but accuracy generally degrades linearly with the class balance error. The exact behavior depends on the interaction between class balance error and calibration error in the cost matrix, but performance improves whenever the class balance specification is good enough.
+\begin{figure}[t!]\small
+\centering
+\includegraphics[width=.8\textwidth]{figures/exp01_cb_ablation.pdf}
+\caption{Ablation experiment on the class balance specification. X-axis represents the total variation distance between the class specification true class balance $P_t(Y)$ and $\hat{P}_t(Y)$. Y-axis represents accuracy. ViT-B/16 is used as the image zero-shot classifier, and BERT is used as the text zero-shot classifier.}
+\label{fig:exp01_semisynthetic_cb}
+\end{figure}
+
+\paragraph{Inference time comparison} To show that OTTER adds little computational cost, we measured inference time (in seconds) for the experiments of Section \ref{subsec:exp_real} using precomputed embeddings. Table \ref{tab:time_comparison} presents the result; the time reduction column gives OTTER's reduction rate relative to PM. Measurements used a machine with an Intel® Core™ i7-11700K @ 3.60GHz processor, 64GB RAM, and an NVIDIA RTX-4090 GPU. In most cases ($n<30000$) our method takes less than 1 second, while prior matching takes more than 3. Computing embeddings dominates either way: even 10 seconds is negligible next to the 5 to 30 minutes needed to embed each evaluation set, a cost shared by all inference conditions.
+
+\begin{table}[t!]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+    \toprule
+        Dataset & n & ZS & PM & OTTER & Time reudction (\%) \\ 
+        \midrule
+        CIFAR10 & 10000 & 0.0381 & 3.7127 & 0.0733 & 98.03 \\
+        CIFAR100 & 10000 & 0.0462 & 3.6296 & 0.1947 & 94.64 \\ 
+        Caltech101 & 7162 & 0.0298 & 3.6445 & 0.1188 & 96.74 \\
+        Caltech256 & 22897 & 0.2111 & 3.9597 & 0.8568 & 78.36 \\ 
+        Food101 & 25250 & 0.1186 & 3.6968 & 0.4969 & 86.56 \\ 
+        STL10 & 8000 & 0.0304 & 3.4877 & 0.0546 & 98.43 \\
+        SUN397 & 87004 & 1.1233 & 33.0386 & 10.5316 & 68.12 \\ 
+        Flowers102 & 6149 & 0.0280 & 3.7216 & 0.0959 & 97.42 \\ 
+        EuroSAT & 22000 & 0.0826 & 3.6655 & 0.3491 & 90.48 \\ 
+        OXFORD-IIIT-Pet & 3669 & 0.0137 & 3.3901 & 0.0233 & 99.31 \\
+        STANFORD-Cars & 8041 & 0.0413 & 3.4910 & 0.1964 & 94.37 \\
+        Country211 & 21100 & 0.1285 & 3.7665 & 1.0537 & 72.02 \\
+        DTD & 1880 & 0.0070 & 3.4603 & 0.0156 & 99.55 \\
+        CUB & 5794 & 0.0306 & 3.5583 & 0.1410 & 96.04 \\
+        ImageNet & 40000 & 0.9954 & 37.6932 & 8.1003 & 78.51 \\
+        ImageNet-r & 26000 & 0.1921 & 3.8331 & 0.9834 & 74.35 \\
+        ImageNet-Sketch & 40889 & 1.0189 & 38.4853 & 9.0579 & 76.46 \\
+    \bottomrule
+    \end{tabular}
+    \caption{Inference time comparison with pre-computed embeddings (in seconds).}\label{tab:time_comparison}
+\end{table}
+
+\paragraph{Ablation on prompts} Improving prompts is a known way to improve zero-shot models \cite{zhou2022learnprompt, menon2022visual}. To show that $\SYSNAME$ adds gains beyond better prompts, we reproduced Classification by Description (CD) \citep{menon2022visual}, which uses multiple language-model-generated prompts and takes the max score per class, and applied $\SYSNAME$ on top of it. Table \ref{tab:otter_cbd} summarizes the results: OTTER improves zero-shot classification even when the prompt set is refined by a language model.
+
+
+\begin{table}[t!]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+    \toprule
+                ~ & ZS & PM & OT & ZS + CD & PM + CD & OT + CD \\
+        \midrule
+        EuroSAT & 32.90 & 11.36 & 42.03 & 53.62 & 11.37 & \hl{57.15} \\ 
+        Oxford-IIIT-Pet  & 83.84 & 23.11 & 88.83 & 87.95 & 16.33 & \hl{91.01} \\
+        DTD & 39.04 & 8.83 & \hl{44.41} & 42.87 & 14.73 & 43.24 \\ 
+        CUB & 45.98 & 10.34 & 50.40 & 55.51 & 11.49 & \hl{58.47} \\
+        ImageNet & 60.18 & 12.42 & 62.86 & 66.46 & 14.08 & \hl{68.05} \\
+    \bottomrule
+    \end{tabular}
+    \caption{Accuracy in the prompt-enhanced zero-shot classification by Classification by Description (CD) \cite{menon2022visual}. We can observe $\SYSNAME$'s capability to provide further enhancements upon refined the improvements achieved through refined prompts.}\label{tab:otter_cbd}
+\end{table}
+
+\newpage
+
+\subsection{Detailed experiment results of Section \ref{subsubsec:exp2_fewshot}} \label{appsec:exp2_fewshot}
+\paragraph{Label distribution estimation errors} We report the label distribution estimation errors in Section \ref{subsubsec:exp2_fewshot}. As a metric, we use the total variance $TV(\nu, \hat{\nu})= \frac{1}{2}\norm{\nu-\hat{\nu}}_1$. We use zeroshot prediction scores
+and linear probing prediction scores for BBSE. $\hat{\nu}^{zs}$ denotes the estimated class balance based on zero-shot prediction scores, and $\hat{\nu}^{lp}$ represents the estimated class balance based on linear probing prediction scores.
+
+Table \ref{tab:exp2_bbse_cb_errors} shows the result. Total variation decreases with linear probing on image classification tasks, since linear probing reduces the violation of the label shift assumptions. It increases on text classification tasks because the small label space ($K=2$ or $3$) yields few labeled samples. $\SYSNAME$ is therefore most useful with linear probing on images, while rebalancing zero-shot predictions alone may suffice for text.
+
+\begin{table}[t!]
+    \centering
+    \begin{tabular}{ccc||ccc}
+        Dataset & TV($\nu^*, \hat{\nu}^{zs}$) & TV($\nu^*, \hat{\nu}^{lp}$) & Dataset & TV($\nu^*, \hat{\nu}^{zs}$) & TV($\nu^*, \hat{\nu}^{lp}$) \\
+        \toprule
+        CIFAR10 & 0.071 & \hl{0.038} & STL10 & 0.021 & \hl{0.011} \\ 
+        CIFAR100 & 0.219 & \hl{0.153} & SUN397 & 0.503 & \hl{0.458} \\
+        Caltech101 & 0.130 & \hl{0.041} & CUB & 0.245 & \hl{0.102} \\
+        Caltech256 & 0.126 & \hl{0.081} & ImageNet & \hl{0.175} & \hl{0.175} \\
+        Country211 & 0.439 & \hl{0.336} & ImageNet-r & 0.210 & \hl{0.189} \\
+        DTD & 0.441 & \hl{0.160} & ImageNet-sketch & 0.236 & \hl{0.211} \\
+        EUROSAT & 0.404 & \hl{0.084} & Amazon & \hl{0.090} & 0.253 \\
+        Flowers102 & 0.202 & \hl{0.067} & CivilComments & \hl{0.369} & 0.383 \\
+        Food101 & 0.112 & \hl{0.090} & Gender & \hl{0.083} & 0.155 \\
+        Oxford-IIIT-Pet & 0.219 & \hl{0.114} & HateXplain & 0.253 & \hl{0.203} \\ 
+        Stanford-Cars & 0.255 & \hl{0.143} & ~ & ~ & ~ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Class balance estimation error with BBSE in Section \ref{subsubsec:exp2_fewshot}. We report the mean of 10 different random samplings of the validation set. Lower is better.}\label{tab:exp2_bbse_cb_errors}
+\end{table}
+
+
+\paragraph{Ablation experiments on linear probing} We give the full results of Section \ref{subsubsec:exp2_fewshot}, adding the combination with linear probing on text classification tasks and the zero-shot results on image classification tasks.
+
+Results are in Table \ref{tab:exp2_fewshot_full}. $\OTTER$ often improves over LP, though zero-shot classification is itself a strong baseline on image tasks. On text tasks, class balance adaptation helps in every case, improving substantially over zero-shot predictions.
+
+% \begin{table}[t!]
+%     \centering
+%     \begin{tabular}{c|ccc|ccc}
+%         Dataset & ZS & ZS BBSE+PM & ZS BBSE+OT & LP & LP BBSE+PM & LP BBSE+OT \\
+%         \toprule
+%         CIFAR10 & 88.3 & 72.7 & 87.5 & \ohl{90.2} & 89.8 & 90.0 \\ 
+%         CIFAR100 & \ohl{63.8} & 3.2 & 59.1 & 58.3 & 24.4 & 60.5 \\
+%         Caltech101 & 79.8 & 32.5 & 80.7 & \ohl{91.5} & 87.5 & 91.4 \\
+%         Caltech256 & 79.8 & 6.0 & 80.3 & 84.5 & 58.4 & \hl{85.4} \\
+%         Country211 & \ohl{19.8} & 1.5 & 15.9 & 12.4 & 9.2 & 13.2 \\
+%         DTD & 39.0 & 3.2 & 31.2 & 58.6 & 49.0 & \hl{59.3} \\ 
+%         EUROSAT & 32.9 & 19.2 & 34.0 & 74.6 & 71.6 & \hl{75.9} \\
+%         Flowers102 & 64.0 & 40.3 & 60.8 & 89.0 & 87.8 & \hl{90.2} \\ 
+%         Food101 & \ohl{85.6} & 15.3 & 82.3 & 79.1 & 60.6 & 79.8 \\
+%         Oxford-IIIT-Pet & \ohl{83.8} & 43.3 & 71.4 & 75.7 & 72.0 & 75.6 \\
+%         Stanford-Cars & 55.7 & 2.3 & 51.7 & 64.5 & 65.4 & \hl{66.3} \\ 
+%         STL10 & \ohl{98.0} & 97.4 & 96.9 & 97.7 & 97.5 & 97.6 \\ 
+%         SUN397 & \ohl{47.1} & 6.9 & 25.6 & 0.2 & 0.2 & 0.2 \\ 
+%         cub & 46.0 & 3.3 & 45.5 & 72.2 & 63.3 & \hl{75.6} \\ ImageNet & \ohl{60.2} & 0.8 & 57.7 & 56.8 & 53.6 & 59.8 \\
+%         ImageNet-r & \ohl{68.9} & 1.7 & 63.3 & 54.9 & 47.6 & 57.1 \\
+%         ImageNet-Sketch & 39.8 & 0.8 & 40.4 & 43.4 & 37.9 & \hl{48.3} \\
+%         Amazon & 74.0 & 47.9 & \hl{89.1} & 71.3 & 66.9 & 71.3 \\
+%         CivilComments & 48.3 & \ghl{69.1} & 55.8 & 53.8 & 45.5 & 53.8 \\
+%         Gender & 84.0 & 57.0 & \hl{87.8} & 78.0 & 71.2 & 78.5 \\
+%         HateXplain & 30.4 & 34.4 & \hl{35.2} & 32.8 & 32.7 & 32.3 \\ \bottomrule
+%     \end{tabular}
+%     \caption{Accuracy (\%) with $\SYSNAME$ combined with class balance estimation. ZS BBSE denotes BBSE class balance estimation based on zero-shot prediction scores, and LP BBSE denotes BBSE class balance estimation based on linear probing prediction scores. We report the mean of 10 different random samplings of the validation set.} \label{tab:exp2_fewshot_full}
+% \end{table}
+\newpage
+
+
+\paragraph{Ablation experiments on the number of examples per class}
+The few-shot adaptation scenario assumes access to labeled data for estimating the target distribution. We hypothesize that more labeled samples improve class balance estimation and thus $\SYSNAME$'s performance. We test this with few-shot adaptation on image and text classification tasks, without linear probing, varying the number of samples per class from 10 to 100.
+
+Figure \ref{fig:ablation_num_samples} supports the hypothesis: class balance estimation error falls as the number of samples grows, and $\SYSNAME$'s accuracy rises accordingly.
+
+\begin{figure}[t!]\small
+\small
+	\centering
+	\subfloat[CIFAR100]{
+\includegraphics[width=0.25\textwidth]{figures/num_samples/num_samples_CIFAR100.pdf}}
+        \subfloat[Country211]{
+\includegraphics[width=0.25\textwidth]{figures/num_samples/num_samples_Country211.pdf}}
+        \subfloat[Amazon]{
+\includegraphics[width=0.25\textwidth]{figures/num_samples/num_samples_amazon.pdf}}
+        \subfloat[CivilComments]{
+\includegraphics[width=0.25\textwidth]{figures/num_samples/num_samples_civilcomments.pdf}}
+\caption{Ablation experiment on the number of samples. We report the mean of 10 different samplings in each setting. We use ViT-B/16 for image classification, and BERT for text classification.}
+\label{fig:ablation_num_samples}
+\end{figure}
+
+\paragraph{Comparison between $\SYSNAME$ and Linear Probing with varying number of classes} In the few-shot adaptation scenario we compare three approaches: $\SYSNAME$, linear probing (LP), and LP + $\SYSNAME$. We hypothesized first that $\OTTER$ may outperform LP when samples are scarce, and second that $\OTTER$ can improve LP even when LP already beats plain $\OTTER$. The setup is the same as the previous experiment.
+
+Figure \ref{fig:ablation_num_samples_lp_vs_otter} shows the results. $\SYSNAME$ performs on par with LP, especially with few samples, and beats it on datasets such as Amazon and CivilComments, which have few classes ($K=2$) and therefore a low total sample count. Adding $\SYSNAME$ to LP raises accuracy on average.
+
+\begin{figure}[t!]\small
+\small
+	\centering
+	\subfloat[CIFAR100]{
+\includegraphics[width=0.25\textwidth]{figures/num_samples/num_samples_LPvsOtter_CIFAR100.pdf}}
+\subfloat[Country211]{
+\includegraphics[width=0.25\textwidth]{figures/num_samples/num_samples_LPvsOTTER_Country211.pdf}}
+        \subfloat[Amazon]{
+\includegraphics[width=0.25\textwidth]{figures/num_samples/num_samples_LPvsOtter_amazon.pdf}}
+        \subfloat[CivilComments]{
+\includegraphics[width=0.25\textwidth]{figures/num_samples/num_samples_LPvsOtter_civilcomments.pdf}}
+\caption{Comparison between $\SYSNAME$, LP, and LP+$\SYSNAME$ with varying the number of samples. We report the mean of 10 different samplings in each setting. We use ViT-B/16 for image classification, and BERT for text classification.}
+\label{fig:ablation_num_samples_lp_vs_otter}
+\end{figure}
+
+\subsection{Detailed experiment setup and results of Section \ref{subsubsec:exp_hierarchy}}\label{appsec:exp_hierarch}
+\paragraph{Class hierarchy} We used the following superclasses and subclasses for the proof of concept.
+\begin{itemize}
+    \item fish: aquarium fish, flatfish, ray, shark , trout
+    \item tree: maple tree, oak tree, palm tree, pine tree, willow tree
+\end{itemize}
+
+\paragraph{Class balance estimation error} We report the class balance estimation error for Section \ref{subsubsec:exp_hierarchy}. Table \ref{tab:exp3_hotter_bbse_ce} gives the total variation between the true and estimated class balance, which predicts the large accuracy improvements for RN50, RN101, and ViT-B/16.
+
+
+\begin{table}[t!]
+    \centering
+    \small
+    \begin{tabular}{lccc}
+        ~ & BBSE & H-BBSE \\ 
+        \toprule
+        RN50 & 0.335 & \rhl{0.246} \\
+        RN101 &  0.378 & \rhl{0.294} \\
+        ViT-B/32 & \hl{0.156} & 0.167 \\
+        ViT-B/16 &  0.287 & \rhl{0.246} \\
+        ViT-L/14 &  \hl{0.131} & 0.152 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Class balance estimation error in the Section \ref{subsubsec:exp_hierarchy} experiment. Class balance estimation error is measured by total variation distance. We report the mean of 10 different samplings of the validation set. H-BBSE denotes the class balance estimation using hierarchy upon BBSE.}\label{tab:exp3_hotter_bbse_ce}
+\end{table}
+
+\subsection{Synthetic experiments with \ROTTER}\label{appsubsec:rotter_synthetic}
+We validate our theoretical result (Theorem \ref{thm:rotter}) by testing \ROTTER \ in a fully controllable setting.
+
+\paragraph{Setup and Procedure.} We use the synthetic setup of Section \ref{subsec:synthetic_exp} with perturbation noise $\delta=0$ and label distribution $\alpha=0$, and generate a validation set from the same distribution as the test set. We learn the reweighting parameter $r$ on the validation set using $y_{otter}$ as pseudolabels, then evaluate R-OTTER on the test set against zero-shot and OTTER. If successful, R-OTTER should gain over zero-shot as the source and target distributions diverge.
+
+\paragraph{Results} Figure \ref{fig:exp_synthetic_r-otter} presents the results. As expected, \ROTTER \ performs close to the Bayes optimal solution, with slight suboptimality due to generalization error.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=.8\textwidth]{figures/r-otter_synthetic.pdf}
+\caption{Synthetic experiment result with \ROTTER. As expected, \ROTTER \ can successfully resolve the effects of label shift.}
+\label{fig:exp_synthetic_r-otter}
+\end{figure}

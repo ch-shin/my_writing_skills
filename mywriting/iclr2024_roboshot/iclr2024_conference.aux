@@ -1,0 +1,276 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{bias_1,bias_2}
+\citation{koh2021wilds}
+\citation{spurious_finetune_1,finetune_2,zhang2022contrastive}
+\citation{debias_1,debias_2,debias_3,debias_4}
+\providecommand \oddpage@label [2]{}
+\newlabel{sec:intro}{{}{1}{}{Doc-Start}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{gdro,irm,rex,kirichenko2022last,pmlr-v139-liu21f,lee2022surgical}
+\citation{spurious_finetune_1}
+\citation{finetune_2}
+\citation{zhang2022contrastive}
+\citation{chuang2023debiasing}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces  Left: vanilla zero-shot classification. Right: $\textsc  {RoboShot}$ projects original embeddings to a space with \textit  {reduced spurious components} and \textit  {increased useful components}\relax }}{2}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:main}{{1}{2}{Left: vanilla zero-shot classification. Right: $\SYSNAME $ projects original embeddings to a space with \textit {reduced spurious components} and \textit {increased useful components}\relax }{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\citation{debias_1}
+\citation{debias_2}
+\citation{debias_3}
+\citation{debias_4}
+\citation{wang2022fairclip,clip_debias2,clip_debias3}
+\citation{dalvidiscovering}
+\citation{koh2021wilds}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Visualization on CelebA (200 random samples). L-R: (i) original embedding (ii) harmful concept removal (iii) helpful concept addition (iv) full $\textsc  {RoboShot}$. $Y0$ and $Y1$ are class labels\relax }}{3}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:proj_ablation_plot}{{2}{3}{Visualization on CelebA (200 random samples). L-R: (i) original embedding (ii) harmful concept removal (iii) helpful concept addition (iv) full $\SYSNAME $. $Y0$ and $Y1$ are class labels\relax }{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}RoboShot: Robustifying Zero-Shot Models}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Modeling and setup}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:modeling_and_setup}{{3.1}{3}{Modeling and setup}{subsection.3.1}{}}
+\newlabel{eq:x_modeling}{{1}{3}{Modeling and setup}{equation.3.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Example.}{4}{section*.3}\protected@file@percent }
+\@writefile{loa}{\contentsline {algocf}{\numberline {1}{\ignorespaces \textsc  {$\textsc  {RoboShot}$}\relax }}{4}{algocf.1}\protected@file@percent }
+\newlabel{alg:roboshot}{{1}{4}{Example}{algocf.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}$\textsc  {RoboShot}$: Robustifying zero-shot inference}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Obtaining insight representations from LMs.}{4}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Removing and boosting components.}{4}{section*.6}\protected@file@percent }
+\citation{chen2023project}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Label-free Adaptation (LFA)}{5}{subsection.3.3}\protected@file@percent }
+\@writefile{loa}{\contentsline {algocf}{\numberline {2}{\ignorespaces Label-free adaptation\relax }}{5}{algocf.2}\protected@file@percent }
+\newlabel{alg:lff}{{2}{5}{Removing and boosting components}{algocf.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Theoretical Analysis}{5}{section.4}\protected@file@percent }
+\newlabel{sec:theory}{{4}{5}{Theoretical Analysis}{section.4}{}}
+\citation{CLIP_base}
+\citation{jia2021scaling}
+\citation{chen2022altclip}
+\newlabel{thm:coefficient_harmful_bound}{{4.1}{6}{}{theorem.4.1}{}}
+\newlabel{thm:coefficient_helpful_bound}{{4.2}{6}{}{theorem.4.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Results}{6}{section.5}\protected@file@percent }
+\citation{bert_embedder}
+\citation{openai_text_embedder}
+\citation{lewis2019bart,williams-etal-2018-broad}
+\citation{ziegler2019fine}
+\citation{holtzman2021surface}
+\citation{gdro}
+\citation{celebA}
+\citation{wang2017chestx}
+\citation{pacs}
+\citation{vlcs}
+\citation{biomed_clip}
+\citation{civilcomments,koh2021wilds}
+\citation{mathew2021hatexplain}
+\citation{amazon_data,koh2021wilds}
+\citation{gender_bias_1,gender_bias_2}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Main results. Best WG and Gap performance \textbf  {bolded}, second best \underline  {underlined}.\relax }}{7}{table.caption.8}\protected@file@percent }
+\newlabel{tab:main_performance}{{1}{7}{Main results. Best WG and Gap performance \textbf {bolded}, second best \underline {underlined}.\relax }{table.caption.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Improving multimodal models}{7}{subsection.5.1}\protected@file@percent }
+\newlabel{section/exp-performance}{{5.1}{7}{Improving multimodal models}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Improving language models}{7}{subsection.5.2}\protected@file@percent }
+\newlabel{section/exp-text}{{5.2}{7}{Improving language models}{subsection.5.2}{}}
+\citation{koh2021wilds}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces $\textsc  {RoboShot}$ text zero-shot classification. Best WG \textbf  {bolded}, second best \underline  {underlined}. We use inference models comparable to BERT embedding model (i.e., BART-MNLI) and to Ada embedding model (i.e., ChatGPT) for direct prompting experiments.\relax }}{8}{table.caption.9}\protected@file@percent }
+\newlabel{tab:text_performance}{{2}{8}{$\SYSNAME $ text zero-shot classification. Best WG \textbf {bolded}, second best \underline {underlined}. We use inference models comparable to BERT embedding model (i.e., BART-MNLI) and to Ada embedding model (i.e., ChatGPT) for direct prompting experiments.\relax }{table.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Label-free Adaptation (LFA)}{8}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:finetuning_results}{{5.3}{8}{Label-free Adaptation (LFA)}{subsection.5.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces LFA on CLIP ViT-B-32 embedding. Best WG \textbf  {bolded}, second best \underline  {underlined}. Best WG in \color@box {}{blue!20}{blue}, best AVG in \color@box {}{green!20}{green}\relax }}{8}{table.caption.10}\protected@file@percent }
+\newlabel{tab:lff_results}{{3}{8}{LFA on CLIP ViT-B-32 embedding. Best WG \textbf {bolded}, second best \underline {underlined}. Best WG in \colorbox {blue!20}{blue}, best AVG in \colorbox {green!20}{green}\relax }{table.caption.10}{}}
+\citation{ouyang2022training}
+\citation{chung2022scaling}
+\citation{radford2019language}
+\citation{touvron2023llama}
+\bibdata{iclr2024_conference}
+\bibcite{debias_1}{{1}{}{{Aboagye et~al.}}{{Aboagye, Zheng, Shunn, Yeh, Wang, Zhuang, Chen, Wang, Zhang, and Phillips}}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces $\textsc  {RoboShot}$ with LMs of varying capacity. Best WG \textbf  {bolded}, second best \underline  {underlined}\relax }}{9}{table.caption.11}\protected@file@percent }
+\newlabel{tab:lm_ablations}{{4}{9}{$\SYSNAME $ with LMs of varying capacity. Best WG \textbf {bolded}, second best \underline {underlined}\relax }{table.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Extracting concepts from LMs with varying capacities}{9}{subsection.5.4}\protected@file@percent }
+\newlabel{section/exp-lms}{{5.4}{9}{Extracting concepts from LMs with varying capacities}{subsection.5.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Ablation. Best WG and Gap performance \textbf  {bolded}, second best \underline  {underlined}.\relax }}{9}{table.caption.12}\protected@file@percent }
+\newlabel{tab:ablations_main}{{5}{9}{Ablation. Best WG and Gap performance \textbf {bolded}, second best \underline {underlined}.\relax }{table.caption.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Ablations}{9}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:ablation_projection}{{5.5}{9}{Ablations}{subsection.5.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{9}{section.6}\protected@file@percent }
+\bibcite{irm}{{2}{2019}{{Arjovsky et~al.}}{{Arjovsky, Bottou, Gulrajani, and Lopez-Paz}}}
+\bibcite{clip_debias2}{{3}{2022}{{Berg et~al.}}{{Berg, Hall, Bhalgat, Yang, Kirk, Shtedritski, and Bain}}}
+\bibcite{debias_2}{{4}{2016}{{Bolukbasi et~al.}}{{Bolukbasi, Chang, Zou, Saligrama, and Kalai}}}
+\bibcite{civilcomments}{{5}{2019}{{Borkan et~al.}}{{Borkan, Dixon, Sorensen, Thain, and Vasserman}}}
+\bibcite{chen2023project}{{6}{2023}{{Chen et~al.}}{{Chen, Lee, Setlur, Levine, and Finn}}}
+\bibcite{chen2022altclip}{{7}{2022}{{Chen et~al.}}{{Chen, Liu, Zhang, Ye, Yang, and Wu}}}
+\bibcite{choi2022lmpriors}{{8}{2022}{{Choi et~al.}}{{Choi, Cundy, Srivastava, and Ermon}}}
+\bibcite{chuang2023debiasing}{{9}{2023}{{Chuang et~al.}}{{Chuang, Jampani, Li, Torralba, and Jegelka}}}
+\bibcite{chung2022scaling}{{10}{2022}{{Chung et~al.}}{{Chung, Hou, Longpre, Zoph, Tay, Fedus, Li, Wang, Dehghani, Brahma, et~al.}}}
+\bibcite{dalvidiscovering}{{11}{2022}{{Dalvi et~al.}}{{Dalvi, Khan, Alam, Durrani, Xu, and Sajjad}}}
+\bibcite{debias_3}{{12}{2019}{{Dev \& Phillips}}{{Dev and Phillips}}}
+\bibcite{gender_bias_1}{{13}{2020}{{Dinan et~al.}}{{Dinan, Fan, Wu, Weston, Kiela, and Williams}}}
+\bibcite{bias_1}{{14}{2018}{{Dixon et~al.}}{{Dixon, Li, Sorensen, Thain, and Vasserman}}}
+\bibcite{vlcs}{{15}{2013}{{Fang et~al.}}{{Fang, Xu, and Rockmore}}}
+\bibcite{frome2013devise}{{16}{2013}{{Frome et~al.}}{{Frome, Corrado, Shlens, Bengio, Dean, Ranzato, and Mikolov}}}
+\bibcite{finetune_2}{{17}{2022}{{Goyal et~al.}}{{Goyal, Kumar, Garg, Kolter, and Raghunathan}}}
+\bibcite{holtzman2021surface}{{18}{2021}{{Holtzman et~al.}}{{Holtzman, West, Shwartz, Choi, and Zettlemoyer}}}
+\bibcite{jia2021scaling}{{19}{2021}{{Jia et~al.}}{{Jia, Yang, Xia, Chen, Parekh, Pham, Le, Sung, Li, and Duerig}}}
+\bibcite{kiciman2023causal}{{20}{2023}{{K{\i }c{\i }man et~al.}}{{K{\i }c{\i }man, Ness, Sharma, and Tan}}}
+\bibcite{kirichenko2022last}{{21}{2022}{{Kirichenko et~al.}}{{Kirichenko, Izmailov, and Wilson}}}
+\bibcite{koh2021wilds}{{22}{2021}{{Koh et~al.}}{{Koh, Sagawa, Marklund, Xie, Zhang, Balsubramani, Hu, Yasunaga, Phillips, Gao, et~al.}}}
+\bibcite{rex}{{23}{2021}{{Krueger et~al.}}{{Krueger, Caballero, Jacobsen, Zhang, Binas, Zhang, Le~Priol, and Courville}}}
+\bibcite{debias_4}{{24}{2020}{{Lauscher et~al.}}{{Lauscher, Glava{\v {s}}, Ponzetto, and Vuli{\'c}}}}
+\bibcite{le2020using}{{25}{2020}{{Le~Cacheux et~al.}}{{Le~Cacheux, Le~Borgne, and Crucianu}}}
+\bibcite{lee2022surgical}{{26}{2022}{{Lee et~al.}}{{Lee, Chen, Tajwar, Kumar, Yao, Liang, and Finn}}}
+\bibcite{lewis2019bart}{{27}{2019}{{Lewis et~al.}}{{Lewis, Liu, Goyal, Ghazvininejad, Mohamed, Levy, Stoyanov, and Zettlemoyer}}}
+\bibcite{pacs}{{28}{2017}{{Li et~al.}}{{Li, Yang, Song, and Hospedales}}}
+\bibcite{pmlr-v139-liu21f}{{29}{2021}{{Liu et~al.}}{{Liu, Haghgoo, Chen, Raghunathan, Koh, Sagawa, Liang, and Finn}}}
+\bibcite{celebA}{{30}{2015}{{Liu et~al.}}{{Liu, Luo, Wang, and Tang}}}
+\bibcite{maniparambil2023enhancing}{{31}{2023}{{Maniparambil et~al.}}{{Maniparambil, Vorster, Molloy, Murphy, McGuinness, and O'Connor}}}
+\bibcite{mathew2021hatexplain}{{32}{2021}{{Mathew et~al.}}{{Mathew, Saha, Yimam, Biemann, Goyal, and Mukherjee}}}
+\bibcite{menon2022visual}{{33}{2022}{{Menon \& Vondrick}}{{Menon and Vondrick}}}
+\bibcite{gender_bias_2}{{34}{2017}{{Miller et~al.}}{{Miller, Feng, Batra, Bordes, Fisch, Lu, Parikh, and Weston}}}
+\bibcite{openai_text_embedder}{{35}{2022}{{Neelakantan et~al.}}{{Neelakantan, Xu, Puri, Radford, Han, Tworek, Yuan, Tezak, Kim, Hallacy, et~al.}}}
+\bibcite{amazon_data}{{36}{2019}{{Ni et~al.}}{{Ni, Li, and McAuley}}}
+\bibcite{novack2023chils}{{37}{2023}{{Novack et~al.}}{{Novack, McAuley, Lipton, and Garg}}}
+\bibcite{ouyang2022training}{{38}{2022}{{Ouyang et~al.}}{{Ouyang, Wu, Jiang, Almeida, Wainwright, Mishkin, Zhang, Agarwal, Slama, Ray, et~al.}}}
+\bibcite{radford2019language}{{39}{2019}{{Radford et~al.}}{{Radford, Wu, Child, Luan, Amodei, Sutskever, et~al.}}}
+\bibcite{CLIP_base}{{40}{2021}{{Radford et~al.}}{{Radford, Kim, Hallacy, Ramesh, Goh, Agarwal, Sastry, Askell, Mishkin, Clark, et~al.}}}
+\bibcite{bert_embedder}{{41}{2019}{{Reimers \& Gurevych}}{{Reimers and Gurevych}}}
+\bibcite{gdro}{{42}{2019}{{Sagawa et~al.}}{{Sagawa, Koh, Hashimoto, and Liang}}}
+\bibcite{bias_2}{{43}{2011}{{Torralba \& Efros}}{{Torralba and Efros}}}
+\bibcite{touvron2023llama}{{44}{2023}{{Touvron et~al.}}{{Touvron, Lavril, Izacard, Martinet, Lachaux, Lacroix, Rozi{\`e}re, Goyal, Hambro, Azhar, et~al.}}}
+\bibcite{clip_debias3}{{45}{2021}{{Wang et~al.}}{{Wang, Liu, and Wang}}}
+\bibcite{wang2022fairclip}{{46}{2022}{{Wang et~al.}}{{Wang, Zhang, and Sang}}}
+\bibcite{wang2017chestx}{{47}{2017}{{Wang et~al.}}{{Wang, Peng, Lu, Lu, Bagheri, and Summers}}}
+\bibcite{williams-etal-2018-broad}{{48}{2018}{{Williams et~al.}}{{Williams, Nangia, and Bowman}}}
+\bibcite{spurious_finetune_1}{{49}{2023}{{Yang et~al.}}{{Yang, Nushi, Palangi, and Mirzasoleiman}}}
+\bibcite{zhang2022contrastive}{{50}{2022}{{Zhang \& R{\'e}}}{{Zhang and R{\'e}}}}
+\bibcite{biomed_clip}{{51}{2023}{{Zhang et~al.}}{{Zhang, Xu, Usuyama, Bagga, Tinn, Preston, Rao, Wei, Valluri, Wong, Lungren, Naumann, and Poon}}}
+\bibcite{ziegler2019fine}{{52}{2019}{{Ziegler et~al.}}{{Ziegler, Stiennon, Wu, Brown, Radford, Amodei, Christiano, and Irving}}}
+\bibstyle{iclr2024_conference}
+\citation{CLIP_base,frome2013devise,le2020using}
+\citation{spurious_finetune_1}
+\citation{novack2023chils}
+\citation{menon2022visual,maniparambil2023enhancing}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Glossary}{13}{appendix.A}\protected@file@percent }
+\newlabel{appendix:glossary}{{A}{13}{Glossary}{appendix.A}{}}
+\newlabel{sec:gloss}{{A}{13}{Glossary}{appendix.A}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces  Glossary of variables and symbols used in this paper. \relax }}{13}{table.caption.15}\protected@file@percent }
+\newlabel{table:glossary}{{6}{13}{Glossary of variables and symbols used in this paper. \relax }{table.caption.15}{}}
+\citation{kiciman2023causal}
+\citation{choi2022lmpriors}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Extended Related Work}{14}{appendix.B}\protected@file@percent }
+\newlabel{sec:extended_related_work}{{B}{14}{Extended Related Work}{appendix.B}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Theory details}{14}{appendix.C}\protected@file@percent }
+\newlabel{appendix:theory_details}{{C}{14}{Theory details}{appendix.C}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}Harmful concept removal}{14}{subsection.C.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.1.1}Effects on harmful coefficients}{14}{subsubsection.C.1.1}\protected@file@percent }
+\newlabel{thm:coefficient_removal_harmful_bound}{{C.1}{14}{}{theorem.C.1}{}}
+\newlabel{thm:coefficient_removal_harmful_better_bound}{{C.1.1}{16}{}{corollary.C.1.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.1.2}Effects on helpful, benign coefficients}{17}{subsubsection.C.1.2}\protected@file@percent }
+\newlabel{thm:coefficient_removal_nonharmful_bound}{{C.2}{17}{}{theorem.C.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.2}Helpful concept addition}{18}{subsection.C.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.2.1}Lower bound for the coefficient of helpful concept}{18}{subsubsection.C.2.1}\protected@file@percent }
+\newlabel{thm:coefficient_addition_helpful_bound}{{C.3}{18}{}{theorem.C.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.2.2}Effects on harmful, benign coefficients}{20}{subsubsection.C.2.2}\protected@file@percent }
+\newlabel{thm:coefficient_addition_nonhelpful_bound}{{C.4}{20}{}{theorem.C.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.3}Combined main results}{20}{subsection.C.3}\protected@file@percent }
+\newlabel{appendix:theory_details:main_results}{{C.3}{20}{Combined main results}{subsection.C.3}{}}
+\citation{gender_bias_1,gender_bias_2}
+\citation{amazon_data}
+\citation{civilcomments,koh2021wilds}
+\citation{mathew2021hatexplain}
+\citation{amazon_data,koh2021wilds}
+\citation{gender_bias_1,gender_bias_2}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Experiments details}{23}{appendix.D}\protected@file@percent }
+\newlabel{appendix:exp_details}{{D}{23}{Experiments details}{appendix.D}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}Datasets}{23}{subsection.D.1}\protected@file@percent }
+\newlabel{appendix:dataset}{{D.1}{23}{Datasets}{subsection.D.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Dataset details\relax }}{23}{table.caption.16}\protected@file@percent }
+\newlabel{table:dataset_details}{{7}{23}{Dataset details\relax }{table.caption.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Image dataset prompt details\relax }}{24}{table.caption.17}\protected@file@percent }
+\newlabel{table:prompt_images}{{8}{24}{Image dataset prompt details\relax }{table.caption.17}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces NLP dataset prompt details\relax }}{24}{table.caption.18}\protected@file@percent }
+\newlabel{table:prompt_nlp}{{9}{24}{NLP dataset prompt details\relax }{table.caption.18}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Class prompt details\relax }}{24}{table.caption.19}\protected@file@percent }
+\newlabel{table:class_prompt}{{10}{24}{Class prompt details\relax }{table.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Prompt templates}{24}{subsection.D.2}\protected@file@percent }
+\newlabel{appendix:prompt}{{D.2}{24}{Prompt templates}{subsection.D.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.3}Direct Prompting Prompt templates}{24}{subsection.D.3}\protected@file@percent }
+\newlabel{sec:direct_prompting_template}{{D.3}{24}{Direct Prompting Prompt templates}{subsection.D.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Direct prompting prompts for ChatGPT\relax }}{25}{table.caption.20}\protected@file@percent }
+\newlabel{table:direct_prompting_prompts}{{11}{25}{Direct prompting prompts for ChatGPT\relax }{table.caption.20}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.4}$\textsc  {RoboShot}$ Experiment Details}{25}{subsection.D.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.5}LFA Experiment Details}{25}{subsection.D.5}\protected@file@percent }
+\newlabel{sec:lfa_exp_details}{{D.5}{25}{LFA Experiment Details}{subsection.D.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces LFA hyperparameter choices\relax }}{25}{table.caption.21}\protected@file@percent }
+\newlabel{tab:lfa_hyperparams}{{12}{25}{LFA hyperparameter choices\relax }{table.caption.21}{}}
+\citation{holtzman2021surface}
+\citation{holtzman2021surface}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Full Ablation Result}{26}{appendix.E}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Ablation. Best WG and Gap performance \textbf  {bolded}, second best \underline  {underlined}.\relax }}{26}{table.caption.22}\protected@file@percent }
+\newlabel{tab:projection_ablations}{{13}{26}{Ablation. Best WG and Gap performance \textbf {bolded}, second best \underline {underlined}.\relax }{table.caption.22}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Additional experiments}{26}{appendix.F}\protected@file@percent }
+\newlabel{appendix:addition_exps}{{F}{26}{Additional experiments}{appendix.F}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.1}Combination with the calibration methods}{26}{subsection.F.1}\protected@file@percent }
+\newlabel{sec:calibration_baseline}{{F.1}{26}{Combination with the calibration methods}{subsection.F.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Additional baseline: text-classification calibration method \cite  {holtzman2021surface}\relax }}{26}{table.caption.23}\protected@file@percent }
+\newlabel{tab:calibration_baseline}{{14}{26}{Additional baseline: text-classification calibration method \cite {holtzman2021surface}\relax }{table.caption.23}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Synthetic experiment with varying $\sigma _{noise}$. As expected, the performance improves at a rate inversely proportional to $\sigma _{noise}$.\relax }}{27}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:synthetic_exp}{{3}{27}{Synthetic experiment with varying $\sigma _{noise}$. As expected, the performance improves at a rate inversely proportional to $\sigma _{noise}$.\relax }{figure.caption.24}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {\centering }}}{27}{subfigure.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {\centering }}}{27}{subfigure.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.2}Synthetic experiments}{27}{subsection.F.2}\protected@file@percent }
+\newlabel{sec:theory_exp}{{F.2}{27}{Synthetic experiments}{subsection.F.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.3}Embedding analysis}{27}{subsection.F.3}\protected@file@percent }
+\newlabel{sec:failure_explanation}{{F.3}{27}{Embedding analysis}{subsection.F.3}{}}
+\newlabel{fig:samples}{{4a}{28}{Subfigure 4a}{subfigure.4.1}{}}
+\newlabel{sub@fig:samples}{{(a)}{a}{Subfigure 4a\relax }{subfigure.4.1}{}}
+\newlabel{fig:keywords}{{4b}{28}{Subfigure 4b}{subfigure.4.2}{}}
+\newlabel{sub@fig:keywords}{{(b)}{b}{Subfigure 4b\relax }{subfigure.4.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces (a) Original (green) and projected (red) input embeddings $x$, and label embeddings $c^0$ and $c^1$. (b) label embeddings $c^0$ and $c^1$, harmful insight embeddings $v^k$ (black star) and helpful insight embeddings $u^j$ (blue star)\relax }}{28}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:align_clip_compare}{{4}{28}{(a) Original (green) and projected (red) input embeddings $x$, and label embeddings $c^0$ and $c^1$. (b) label embeddings $c^0$ and $c^1$, harmful insight embeddings $v^k$ (black star) and helpful insight embeddings $u^j$ (blue star)\relax }{figure.caption.25}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {\centering }}}{28}{subfigure.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {\centering }}}{28}{subfigure.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.4}Analysis on the robustness to spurious correlations.}{28}{subsection.F.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.5}Isolating concepts by averaging relevant concepts}{28}{subsection.F.5}\protected@file@percent }
+\newlabel{sec:concepts}{{F.5}{28}{Isolating concepts by averaging relevant concepts}{subsection.F.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Left: Cosine similarity between concept images and original embedding vs. averaged embedding. Right: $\textsc  {RoboShot}$ on Waterbirds with original vs. averaged embedding\relax }}{28}{table.caption.28}\protected@file@percent }
+\newlabel{tab:modeling_exp}{{15}{28}{Left: Cosine similarity between concept images and original embedding vs. averaged embedding. Right: $\SYSNAME $ on Waterbirds with original vs. averaged embedding\relax }{table.caption.28}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Margin analysis in Waterbirds dataset. Typically, inputs with spurious features $\mathcal  {D}_{sp}$ tend to be closer to the decision boundary, inducing more errors. As expected, we can observe that harmful insight removal procedure increases the margin of $\mathcal  {D}_{sp}$, but decreases the margin of inputs with non-spurious features $\mathcal  {D}_{nsp}$. This can explain the potential tradeoff between the accuracy of $\mathcal  {D}_{sp}$ and $\mathcal  {D}_{nsp}$. If the gain in $\mathcal  {D}_{sp}$ outweights the loss in $\mathcal  {D}_{nsp}$, the average accuracy increases as in most cases. However, if the gain in $\mathcal  {D}_{sp}$ is less the loss in $\mathcal  {D}_{nsp}$, the average accuracy decreases as in ALIGN. In either case, the model performance in $\mathcal  {D}_{sp}$ is improved by this procedure. In addition step, we expect that margin improves in both of $D_{sp}$, $D_{nsp}$ on average as in ViT-B-32. However, in most cases, the margin changes are not that crucial, implying extracting helpful insights is not easy in Waterbirds dataset.\relax }}{29}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:waterbirds_margin_analysis}{{5}{29}{Margin analysis in Waterbirds dataset. Typically, inputs with spurious features $\mathcal {D}_{sp}$ tend to be closer to the decision boundary, inducing more errors. As expected, we can observe that harmful insight removal procedure increases the margin of $\mathcal {D}_{sp}$, but decreases the margin of inputs with non-spurious features $\mathcal {D}_{nsp}$. This can explain the potential tradeoff between the accuracy of $\mathcal {D}_{sp}$ and $\mathcal {D}_{nsp}$. If the gain in $\mathcal {D}_{sp}$ outweights the loss in $\mathcal {D}_{nsp}$, the average accuracy increases as in most cases. However, if the gain in $\mathcal {D}_{sp}$ is less the loss in $\mathcal {D}_{nsp}$, the average accuracy decreases as in ALIGN. In either case, the model performance in $\mathcal {D}_{sp}$ is improved by this procedure. In addition step, we expect that margin improves in both of $D_{sp}$, $D_{nsp}$ on average as in ViT-B-32. However, in most cases, the margin changes are not that crucial, implying extracting helpful insights is not easy in Waterbirds dataset.\relax }{figure.caption.26}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces \centering }}{29}{subfigure.5.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces \centering }}{29}{subfigure.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(c)}{\ignorespaces \centering }}{29}{subfigure.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(d)}{\ignorespaces \centering }}{29}{subfigure.5.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Margin analysis in CelebA dataset. Again, inputs with spurious features "blond" tend to induce errors ("men"-"blond", "girl"-"non-blond"). As expected, we can observe that harmful insight removal procedure increases the margin of $\mathcal  {D}_{sp}$, but decreases the margin of inputs with non-spurious features $\mathcal  {D}_{nsp}$, which may lead to the potential tradeoff. However, in CelebA dataset, the helpful insight addition step turns out to be helpful, increasing the margins of both distributions much. It can be interpreted as helpful insights can be captured easily in images.\relax }}{30}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:celebA_margin_analysis}{{6}{30}{Margin analysis in CelebA dataset. Again, inputs with spurious features "blond" tend to induce errors ("men"-"blond", "girl"-"non-blond"). As expected, we can observe that harmful insight removal procedure increases the margin of $\mathcal {D}_{sp}$, but decreases the margin of inputs with non-spurious features $\mathcal {D}_{nsp}$, which may lead to the potential tradeoff. However, in CelebA dataset, the helpful insight addition step turns out to be helpful, increasing the margins of both distributions much. It can be interpreted as helpful insights can be captured easily in images.\relax }{figure.caption.27}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces \centering }}{30}{subfigure.6.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces \centering }}{30}{subfigure.6.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(c)}{\ignorespaces \centering }}{30}{subfigure.6.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(d)}{\ignorespaces \centering }}{30}{subfigure.6.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Number of insights ablations\relax }}{31}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:n_insights_ablation}{{7}{31}{Number of insights ablations\relax }{figure.caption.32}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {\centering Waterbirds}}}{31}{subfigure.7.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {\centering CelebA}}}{31}{subfigure.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Can we partition CLIP input representation into harmful, helpful, and benign concepts?}{31}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Does $\textsc  {RoboShot}$ gain improvement with isolated concept?}{31}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.6}Roboshot without decomposition}{31}{subsection.F.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Ablation of QR decomposition\relax }}{32}{table.caption.31}\protected@file@percent }
+\newlabel{tab:decomposition_ablation}{{16}{32}{Ablation of QR decomposition\relax }{table.caption.31}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Synthetic experiment on the number of insights\relax }}{32}{figure.caption.33}\protected@file@percent }
+\newlabel{fig:n_insights_synthetic}{{8}{32}{Synthetic experiment on the number of insights\relax }{figure.caption.33}{}}
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {\centering AVG}}}{32}{subfigure.8.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {\centering WG}}}{32}{subfigure.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.7}Insights Analysis}{32}{subsection.F.7}\protected@file@percent }
+\gdef \@abspage@last{33}

@@ -1,0 +1,68 @@
+\section{Universal Label Model For Isotropic Gaussian Embedding} 
+\label{appendix:isotropic}
+We illustrate the isotropic Gaussian version of the label model. It is simple, captures all the challenges of label model learning, and works well in practice. Algorithm~\ref{alg:isoapprox} gives the steps.
+
+Why does Algorithm~\ref{alg:isoapprox} estimate $\theta$ without observing the true label $y$? Note first that after embedding, the model is
+\begin{align*}
+p(\lambda^1, \ldots, \lambda^m | y) = \frac{1}{Z} \exp\big(\sum_{a=1}^m -\theta_a \|g(\lambda^a)-g(y)\|^2 + \sum_{(a,b) \in E} -\theta_{a,b} \|g(\lambda^a) - g(\lambda^b)\|^2  \big).
+\end{align*}
+If the embedding is a bijection, the resulting model is a multivariate Gaussian. Here ``isotropic'' means that for $d > 1$ the covariance of the random vector $\lambda^a$ is a multiple of $I$.
+
+\begin{algorithm}[t]
+	\caption{Isotropic Gaussian Label Model Learning }
+	\begin{algorithmic}[1]
+		\STATE \textbf{Input:}
+		Output of labeling functions $\lambda^a(i)$, correlation set $E$
+		\FOR{$a \in \{1,2,\ldots, m\}$}
+			\FOR{$b \in \{1,2,\ldots, m\} \setminus a$}
+			\STATE \textbf{Estimate Correlations:}$\forall i,j$,
+			$\Ehat{d(\lambda^a, \lambda^b)}  \leftarrow \frac{1}{n} \sum_{t=1}^n d(\lambda^a(i), \lambda^b(i))$
+			\ENDFOR
+			\STATE \textbf{Estimate Accuracy:} Pick $b, c: (a,b) \not\in E, (a,c) \not\in E, (b,c)\not\in E$ $\Ehat{d(\lambda^a, y)} \leftarrow 1/2(\E{d(\lambda^a, \lambda^b)} + \E{d(\lambda^a, \lambda^c)} - \E{d(\lambda^b, \lambda^c)})$
+		    \STATE Form estimated covariance matrix $\hat{\Sigma}$ from accuracies and correlations; Compute $\hat{\theta} \leftarrow \hat{\Sigma}^{-1}$
+		\ENDFOR
+		\RETURN $\hat{\theta}_a, \hat{\theta}_{a,b}$
+	\end{algorithmic}
+	\label{alg:isoapprox}
+\end{algorithm}
+
+
+Observe that if $(a,b) \not\in E$, then $\E{\|\lambda^a - \lambda^b\|^2} = \E{\|(\lambda^a-y) - (\lambda^b-y)\|^2} = \E{\|\lambda^a-y\|^2} + \E{\|\lambda^b-y\|^2}$. The left-hand side is estimable from samples, while the right-hand side contains two accuracy terms. Two more equations of this form, for the pairs $a,c$ and $b,c$, give a linear system:
+\begin{align*}
+\E{\|g(\lambda^a) - g(\lambda^b)\|^2} &= \E{\|g(\lambda^a)-y\|^2} + \E{\|g(\lambda^b)-y\|^2} \\
+\E{\|g(\lambda^a) - g(\lambda^c)\|^2} &= \E{\|g(\lambda^a)-y\|^2} + \E{\|g(\lambda^c)-y\|^2} \\
+\E{\|g(\lambda^b) - g(\lambda^c)\|^2} &= \E{\|g(\lambda^b)-y\|^2} + \E{\|g(\lambda^c)-y\|^2}. \\
+\end{align*}
+Adding the first two equations, subtracting the third, and dividing by two gives $\E{\|g(\lambda^a)-y\|^2}$, which is the accuracy estimation step in Algorithm~\ref{alg:isoapprox}. Inverting the estimated covariance matrix then gives the canonical parameters $\theta$. In practice we need not compute an embedding at all: we can work directly with the original metric space distances, implicitly assuming an isometric embedding exists.
+
+\section{Additional Algorithmic Details} \label{appendix:extended-algorithmic-details}
+
+
+\paragraph{Quadratic Triplets} Algorithm~\ref{alg:quadratic} gives the full accuracy estimation procedure for the case $Im(g)=\{\pm1\}^{d}$.
+
+\paragraph{Inference simplification in $\mathbb{R}$}
+For inference under the isotropic Gaussian embedding we need not recover the canonical parameters at all; the mean parameters estimated during label model learning suffice. For $d=1$, write the accuracy mean parameters as $\Ehat{g(\lambda^i) g(y)}$ and put them into a vector $\Ehat{\Sigma}_{\Lambda y}$. The correlations can be placed into the sample covariance matrix $\hat{\Sigma}_{g(\lambda^1), \ldots, g((\lambda^m)}$. Then,  
+\begin{align}
+\hat{y}(i) := \E{y | \lambda^1(i), \ldots \lambda^m(i)} = \hat{\Sigma}_{\Lambda y}^T \hat{\Sigma}_{\Lambda}^{-1}[\lambda^1 (i), \ldots, \lambda^m(i)].
+\label{eq:continf}
+\end{align}
+This is simply the mean of a conditional (scalar) Gaussian.
+
+\begin{algorithm}[t]
+	\caption{\textsc{QuadraticTriplets}}
+	\begin{algorithmic}
+		\STATE \textbf{Input:}
+        Estimates $O_{a,b}, O_{a,c}, O_{b,c}, \ell_a, \ell_b, \ell_c$, prior $p$, index $i$
+        \FOR{$y$ in $\mathcal{Y}$}
+        \STATE Obtain probability $p' = P(Y=y)$ from prior $p$
+        \STATE Set $\beta \leftarrow (O_{a,b}(1-p') + (\ell_a-p z) \ell_b)/(p' z - p' \ell_a)$
+        \STATE Set $\gamma \leftarrow (O_{a,c}(1-p') + (\ell_a-p z) \ell_c)/(p' z - p' \ell_a)$
+        \STATE Solve quadratic $(p\beta \gamma + \ell^b \ell^c -p \beta \ell^c - p \gamma \ell^b- O_{a,b}(1-p))(p'\alpha-p'\ell_a)^2 = 0$ in $z$
+        \STATE $\hat{P}(g(\lambda^a)_i | Y=y) \leftarrow z$
+        \STATE $\hat{P}(g(\lambda^b)_i | Y=y) \leftarrow (O_{a,b}(1-p') + (\ell_a-p \hat{P}(g(\lambda^a)_i | Y=y)) \ell_b)/(p' \hat{P}(g(\lambda^a)_i | Y=y) - p' \ell_a) $
+        \STATE $\hat{P}(g(\lambda^c)_i | Y=y) \leftarrow (O_{a,c}(1-p') + (\ell_a-p \hat{P}(g(\lambda^a)_i | Y=y)) \ell_c)/(p' \hat{P}(g(\lambda^a)_i | Y=y) - p' \ell_a)$
+        \ENDFOR 
+		\RETURN Accuracies $\hat{P}(g(\lambda^a)_i | Y=y) , \hat{P}(g(\lambda^b)_i | Y=y) , \hat{P}(g(\lambda^c)_i | Y=y)  \;$
+	\end{algorithmic}
+	\label{alg:quadratic}
+\end{algorithm}

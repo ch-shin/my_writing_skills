@@ -1,0 +1,23 @@
+\section{Conclusion}\label{sec:conclusion}
+%
+We introduced \textsc{CARE}, a confounder-aware aggregation framework that casts multi-judge scoring as a higher-rank latent-variable model.
+%
+\textbf{(i)} It models shared confounders explicitly, giving an aggregation scheme suited to LLM-judge settings.
+%
+\textbf{(ii)} It provides statistically principled estimators---sparse-plus-low-rank covariance recovery and a tensor method---with provable identifiability.
+%
+\textbf{(iii)} It yields consistent empirical gains in accuracy and robustness across diverse public benchmarks. % over majority vote, simple averaging, and recent weak-supervision baselines, while remaining robust to injected stylistic biases.
+% Taken together, these advances enable principled, scalable, and low-cost evaluation pipelines for LLMs.
+
+
+
+% Limitation is not compulsory in aistats
+% \noindent \textbf{Limitations.} Our theory assumes sufficient sparsity and approximate factor orthogonality; strong collinearity among latent variables, or latent components exhibiting similar spectral strengths may still hinder identifiability. 
+% In addition, selecting the ``quality'' factor currently relies on a simple loading-balance heuristic that can be unstable when confounders dominate, and our experiments are confined to English, text-only, scalar ratings—generalization to multilingual or multimodal settings remains future work.
+
+
+
+
+
+
+

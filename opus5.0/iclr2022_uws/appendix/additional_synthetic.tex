@@ -1,0 +1,57 @@
+\section{Additional Synthetic Experiments}\label{appendix:additional-synthetic-LF}
+We present several additional synthetic experiments, including results for partial ranking labeling functions and for parameter recovery in regression settings.
+
+\subsection{Ranking}
+We ran additional experiments with varied parameters to check that our algorithm works under different conditions, along with a partial ranking experiment.
+
+\paragraph{Ranking synthetic data generation}
+We first sample $n$ true rankings $Y$ uniformly at random. In the full ranking setup, each LF $\pi_i$ is sampled from the Mallows model $\lambda^{a}(i) \sim \frac{1}{Z}e^{-\beta_{a} d_{\tau}(\pi, Y_{i})}$ with parameters $\beta_a, Y_i$. In the partial ranking setup it is sampled from a selective Mallows model with parameters $\beta_a, Y_i, S_i$, where each $S_i\subseteq [d]$ is chosen randomly subject to each $x\in[d]$ appearing in at least a $p$ fraction of the subsets; larger $p$ gives denser partial rankings and smaller $p$ sparser ones. To model LFs of differing quality, we generate 18 LFs, 10 with $\beta_a\sim Uniform(0.1,0.2)$ and the rest with $\beta_a \sim Uniform(2,5)$, then shuffle them randomly so that the order of addition is not a factor. The partial rankings setup uses the same procedure for $\beta_a$ and generates $S_i$ according to the sparsity parameter $p$. For each set of LF parameters we run 5 random trials and record the mean and standard deviation.
+ 
+\paragraph{Full Ranking Experiments} 
+Figure \ref{fig:full-rank-agg} shows synthetic results without an end model, using the inference procedure directly as the label estimate. `Unweighted' is the Kemeny baseline that ignores differing accuracies, `Estimated Weights' is our approach, and `Optimal Weights' is an oracle with access to the true $\theta_a$. As expected, synthesis with estimated parameters improves on the Kemeny baseline. The improvement in the full rankings case (top) is larger for \emph{fewer} LFs, as adding more LFs improves estimation globally even when accuracies differ.
+
+\begin{figure}
+	\centering
+	\subfigure [$d=10, n=250$]{
+\includegraphics[width=\figwidth\textwidth]{./figures/synthetics/full-rankings-kemeny_d_10_n_250_m_18_trials_5_theta_shuffle_false.pdf} }
+\subfigure[$d=20, n=250$]{\includegraphics[width=\figwidth\textwidth]{./figures/synthetics/full-rankings-kemeny_d_20_n_250_m_18_trials_5_theta_shuffle_false.pdf}}
+
+	\caption{Inference via weighted and standard Kemeny rule over full rankings (top) with permutations of size $d=10, 20$. 
+% 	and partial rankings (bottom) with observation probability $p=0.5, 0.2$.
+    Error metric is Kendall tau distance (lower is better). Proposed weighted Kemeny rule is nearly optimal on full rankings.}
+	\label{fig:full-rank-agg}
+\end{figure}
+ 
+\paragraph{Partial Ranking Experiments}
+In the synthetic partial ranking setup we vary the observation probability $p$ from $0.9$ (dense) to $0.2$ (sparse) and apply our extension of the inference method. Figure \ref{fig:partial-rank-agg} shows the results: the comparison between unweighted and weighted aggregation matches the full rankings setup, so the universal approach delivers the same kind of gains for partial rankings.
+
+\begin{figure}[h]
+	\centering
+	\subfigure[$d=10, n=250, p=0.9$]{\includegraphics[width=\figwidth\textwidth]{./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.9_trials_5_theta_shuffle_false.pdf}}
+	\subfigure[$d=10, n=250, p=0.7$]{\includegraphics[width=\figwidth\textwidth]{./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.7_trials_5_theta_shuffle_false.pdf}}
+	\subfigure[$d=10, n=250, p=0.5$]{\includegraphics[width=\figwidth\textwidth]{./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.5_trials_5_theta_shuffle_false.pdf}}
+	\subfigure[$d=10, n=250, p=0.2$]{\includegraphics[width=\figwidth\textwidth]{./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.2_trials_5_theta_shuffle_false.pdf}}
+
+	\caption{Inference via weighted and standard majority vote over partial rankings with permutations of size $d=10$. 
+    Error metric is Kendall tau distance (lower is better). Proposed inference rule is nearly optimal on full rankings.}
+	\label{fig:partial-rank-agg}
+\end{figure}
+    
+    
+\subsection{Regression}
+We also ran a synthetic experiment on parameter recovery.
+
+\paragraph{Regression synthetic data generation}
+ The data generation model is linear, $Y = \beta^TX$, with data $(X, Y)$ where $X \in \mathbb{R}^q$ and $Y \in \mathbb{R}$; we generate $n$ samples. We add no noise variable $\varepsilon \sim \mathcal{N}(0, \sigma^2)$, since we never interact with $Y$ directly; the noise lives in the labeling functions instead.
+ 
+\paragraph{Parameter estimation in synthetic regression experiments}
+\begin{figure}[h]
+  \centering
+  \subfigure[Number of samples]{
+  \includegraphics[width=0.8\textwidth]{figures/synthetics/regression_synthetic_samples_full.pdf}
+  }
+  \subfigure[Number of LFs]{\includegraphics[width=0.8\textwidth ]{figures/synthetics/regression_synthetic_numLFs_full.pdf}}
+  \caption{Parameter and label estimation with varying the number of samples (top) and the number of labeling functions (bottom)}
+  \label{fig:regression-synthetic-full}
+\end{figure}
+ Figure \ref{fig:regression-synthetic-full} reports label model estimation error for the accuracy and correlation parameters ($\mu, \sigma$) and for estimating the label $Y$ directly. As expected, estimation improves with more samples. The top-right plot is the clearest case: our inference procedure improves greatly over naive averaging once it has enough samples to estimate the label model itself. The bottom row shows, as expected, that label estimation improves substantially with more labels.

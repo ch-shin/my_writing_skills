@@ -1,0 +1,62 @@
+\begin{table}[h]
+    \centering
+    \small
+    \begin{tabular}{llcccl}
+        \toprule
+        Dataset  & Groups & $N_{all}$ & $N_{wg}$ & $n_{class}$ & classes \\ \midrule
+        \multirow{4}{*}{Waterbirds}  & \{ landbird in land, & \multirow{4}{*}{5794} & \multirow{4}{*}{642} & \multirow{4}{*}{2} & \{landbird, \\ 
+        & landbird in water, &&&& waterbird \} \\
+                                        & waterbird on land, \\
+                                        & waterbird on water \} \\
+                                      
+        \midrule
+        \multirow{4}{*}{CelebA} & \{ male \& not blond, & \multirow{4}{*}{19962} & \multirow{4}{*}{180} & \multirow{4}{*}{2} & \{not blond, \\
+                                    & female \& not blond, &&&& blond\} \\
+                                    & male \& blond , \\
+                                    & female \& blond \}  \\
+        \midrule
+        \multirow{3}{*}{PACS} & \{ art, cartoons, & \multirow{3}{*}{9991} & \multirow{3}{*}{80} & \multirow{3}{*}{7} & \{dogs, elphant, \\
+                                    & photos, sketches,\} &&&& giraffe, guitar, \\
+                                    &&&&& house, person \} \\
+        \midrule
+        \multirow{4}{*}{VLCS} & \{ Caltech101, & \multirow{4}{*}{10725} & \multirow{4}{*}{20} & \multirow{4}{*}{5} & \{bird, car, \\
+                                    & LabelMe, &&&& chair, dog, person\} \\
+                                    & SUN09, \\
+                                    & VOC2007 \}  \\
+        \midrule
+        \multirow{2}{*}{CXR14} & \{ no-pneumothorax, & \multirow{2}{*}{2661} & \multirow{2}{*}{20} & \multirow{2}{*}{2} & \{no-pneumothorax,\\
+                                    & pneumothorax \}  &&&& pneumothorax\} \\
+        \midrule
+        \multirow{3}{*}{CivilComments-WILDS} & \{male, female, LGBTQ, & \multirow{3}{*}{133782} & \multirow{3}{*}{520} & \multirow{3}{*}{2} & \{non-toxic, \\
+                                    & christian, muslim, &&&& toxic \} \\
+                                     & other religions, black, white \}  \\
+        \midrule
+        \multirow{8}{*}{HateXplain} & \{hindu, islam, minority, & \multirow{8}{*}{1921} & \multirow{8}{*}{6} & \multirow{8}{*}{2} & \{normal, \\
+                                    & refugee, indian, caucasian, &&&& offensive\} \\
+                                     & hispanic, women, disability, \\
+                                     &  homosexual, arab, christian,  \\ 
+                                     & jewish, men, african, \\
+                                     & nonreligious, asian, indigenous, \\
+                                     & heterosexual, buddhism, \\
+                                     & bisexual, asexual\}  \\
+        \midrule
+        \multirow{12}{*}{Amazon-WILDS} & \{beauty, garden, books, & \multirow{12}{*}{90078} & \multirow{12}{*}{25} & \multirow{12}{*}{2} & \{good,bad\} \\
+                                    &  luxury beauty, kindle store, \\
+                                    & movies and TV, pet supplies,  \\
+                                     & industrial and scientific,   \\
+                                     & office products,  \\
+                                     & CDs and vinyl, electronics, \\
+                                     & cell phones, magazine, \\
+                                     & clothing, groceries, music, \\
+                                     & instruments, tools, sports,  \\
+                                     & automotive, toys, arts crafts, \\
+                                     & kitchen,  video games,\\
+                                     &  pantry, software, gift cards \} \\
+        \midrule
+        Gender Bias & \{male, female \} & 22750 & 3594 & 2 & \{female, male\} \\
+        \bottomrule
+    \end{tabular}
+    \vspace{1em}
+    \caption{Dataset details}
+    \label{table:dataset_details}
+\end{table}

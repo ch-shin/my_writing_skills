@@ -1,0 +1,201 @@
+\documentclass{article}
+\pdfoutput=1
+
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2023
+
+
+% ready for submission
+% \usepackage{neurips_2023}
+
+
+% to compile a preprint version, e.g., for submission to arXiv, add add the
+% [preprint] option:
+    % \usepackage[preprint]{neurips_2023}
+
+
+% to compile a camera-ready version, add the [final] option, e.g.:
+\PassOptionsToPackage{square,sort,comma,numbers,compress}{natbib}
+\usepackage[final]{neurips_2023}
+
+
+% to avoid loading the natbib package, add option nonatbib:
+   % \usepackage[nonatbib]{neurips_2023}
+
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+
+
+% Additional packages by authors
+\usepackage{amsmath}
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsthm}
+\usepackage{amssymb}  % Define \mathbb (in amsfonts too)
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{bbm}
+\usepackage{tikz}
+\usepackage{subfigure}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{wrapfig}
+\usepackage{thmtools,thm-restate}
+
+\usepackage{authblk}
+\usepackage[linesnumbered,ruled,noend]{algorithm2e}
+\usepackage{algorithmic}
+\usepackage[subtle]{savetrees}
+\usepackage{mathtools}
+\usepackage{dsfont}
+\usepackage{sidecap}
+\usepackage{enumitem}
+\usepackage{booktabs,arydshln}
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{makecell}
+
+
+\sidecaptionvpos{figure}{c}
+
+\title{Mitigating Source Bias for Fairer Weak Supervision}
+
+
+\author{
+  \textbf{Changho Shin, Sonia Cromp, Dyah Adila, Frederic Sala}\\
+  Department of Computer Sciences \\
+  University of Wisconsin-Madison \\
+  % City\\
+  \texttt{\{cshin23, cromp, adila, fsala\}@wisc.edu} \\
+}
+
+
+% Custom math stuff
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\EX}{\mathbb{E}}
+\DeclareMathOperator{\Var}{\textrm{Var}}
+\DeclareMathOperator{\Cov}{\textrm{Cov}}
+\DeclareMathOperator{\diag}{\textrm{diag}}
+\DeclareMathOperator{\size}{\textrm{size}}
+
+\DeclareMathOperator{\ind}{\mathbbm{1}}
+
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\Ehat}[1]{\hat{\mathbb{E}}\left[#1\right]}
+\newcommand{\E}[1]{\mathbb{E}\left[#1\right]}
+\newcommand\independent{\protect\mathpalette{\protect\independenT}{\perp}}
+\newcommand\figwidth{0.35}
+\newcommand{\ymv}[0]{\hat{y}_{\text{MV}}}
+\newcommand{\ylm}[0]{\hat{y}_{\text{LM}}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\newcommand{\defeq}{\vcentcolon=}
+\newcommand{\eqdef}{=\vcentcolon}
+\newcommand{\real}{\mathbb{R}}
+\newcommand{\indicator}{\mathds{1}}
+
+
+\makeatletter
+\def\adl@drawiv#1#2#3{%
+        \hskip.5\tabcolsep
+        \xleaders#3{#2.5\@tempdimb #1{1}#2.5\@tempdimb}%
+                #2\z@ plus1fil minus1fil\relax
+        \hskip.5\tabcolsep}
+\newcommand{\cdashlinelr}[1]{%
+  \noalign{\vskip\aboverulesep
+           \global\let\@dashdrawstore\adl@draw
+           \global\let\adl@draw\adl@drawiv}
+  \cdashline{#1}
+  \noalign{\global\let\adl@draw\@dashdrawstore
+           \vskip\belowrulesep}}
+\makeatother
+
+% Compactification
+% \usepackage{parskip} %--> original
+% \usepackage[skip=2.5pt]{parskip}
+
+% Reduce spaces before, after algorithm
+% \setlength{\textfloatsep}{0pt}
+% \setlength{\floatsep}{0pt}
+
+% Reduce spaces before, after equations
+% \makeatletter
+% \g@addto@macro\normalsize{%
+% \setlength\abovedisplayskip{0pt}
+% \setlength\belowdisplayskip{0pt}
+% \setlength\abovedisplayshortskip{0pt}
+% \setlength\belowdisplayshortskip{0pt}
+% }
+% \makeatother
+
+% Reduce spaces before, after items
+\usepackage{enumitem}
+\setlist{nolistsep}
+ % \setlength{\parskip}{1mm plus2mm minus2mm}
+\setlength{\tabcolsep}{3pt}
+
+% \vspace{\baselineskip}
+
+
+
+\begin{document}
+\maketitle
+
+% Main body
+\input{sections/abstract}
+\input{sections/1_intro.tex}
+\input{sections/2_setup.tex}
+\input{sections/3_method.tex}
+\input{sections/4_theoretical_result.tex}
+\input{sections/5_experiment.tex}
+\input{sections/6_conclusion.tex}
+
+
+
+% Reference
+% \bibliographystyle{abbrvnat}
+\subsubsection*{Acknowledgments}
+We are grateful for the support of the NSF under CCF2106707 (Program Synthesis for Weak Supervision) and the Wisconsin Alumni Research Foundation (WARF). We thank Nick Roberts, Harit Vishwakarma, Tzu-Heng Huang, Jitian Zhao, and John Cooper for their helpful feedback and discussion.
+
+\bibliographystyle{alpha}
+\bibliography{ref}
+
+% Appendix
+\newpage
+\appendix
+\section*{Appendix}
+The appendix contains additional details, proofs, and experimental results. The glossary contains a convenient reminder of our terminology (Appendix \ref{appendix:glossary}).
+%
+Appendix \ref{appendix:more_backgrounds} provides more related works and discussion about the relationship between our work and related papers.
+%
+In Appendix \ref{appendix:algorithm-details}, we describe the details of our algorithm and discuss their implementations.
+%
+Appendix \ref{appendix:theory-details} provides the proofs of theorems that appeared in Section \ref{sec:theoretical_results}.
+%
+Finally, we give more details and analysis of the experiments and provide additional experiment results.
+
+
+\input{appendices/1_glossary.tex}
+\input{appendices/2_more_backgrounds.tex}
+\input{appendices/3_algorithm_details.tex}
+\input{appendices/4_theory_details.tex}
+\input{appendices/5_experiment_details.tex}
+% \input{rebuttal/rebuttal_one_pager}
+
+
+\end{document}

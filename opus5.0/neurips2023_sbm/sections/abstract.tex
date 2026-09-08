@@ -1,0 +1,17 @@
+\begin{abstract}
+Weak supervision reduces the need for ground truth labels, making it possible to build training sets cheaply.
+%
+But the same property that makes it attractive---the ability to combine any source of signal into a label estimate---also makes the resulting pseudolabels prone to bias.
+%
+Despite its widespread use, weak supervision has not been studied from the point of view of fairness.
+%
+We begin such a study with the observation that a dataset from which a fair model can be trained with ground-truth labels can become arbitrarily unfair once it is labeled by weak supervision.
+%
+To address this, we propose and empirically validate a model of source unfairness in weak supervision, and introduce a simple correction based on counterfactual fairness.
+%
+Theoretically, we show that our approach can improve accuracy and fairness at the same time, in contrast to standard fairness methods that trade one against the other.
+%
+Empirically, it improves accuracy over weak supervision baselines by as much as 32\% while reducing the demographic parity gap by 82.5\%.
+%
+A simple extension aimed at maximizing performance achieves state-of-the-art results on five of the ten datasets in the WRENCH benchmark.
+\end{abstract}

@@ -1,0 +1,115 @@
+\section{Mitigating Labeling Function-Induced Unfairness}
+\label{sec:method}
+%
+We are ready to explain our approach to mitigating unfairness in weak supervision sources.
+%
+First, we provide a flexible model that captures such behavior, along with empirical evidence supporting it. 
+%
+Next, we propose a simple solution to correct unfair source behavior via optimal transport. 
+\paragraph{Modeling Group Bias in Weak Supervision}
+Weak supervision models the accuracies and correlations in labeling functions. 
+%
+The standard model, used in \cite{Ratner19, fu2020fast} and others is 
+%\begin{align}
+$P(\lambda^1, \ldots, \lambda^m,y) = \frac{1}{Z}\exp(\theta_y y + \sum_{j=1}^m \theta_j \lambda^j y)$, 
+%\label{eq:oldmodel}
+%\end{align}
+with $\theta_{j} \geq 0$. We leave out the correlations for simplicity; all of our discussion below holds when considering correlations as well. Here, $Z$ is the normalizing partition function. The $\theta$ are \emph{canonical parameters} for the model. $\theta_y$ sets the class balance. The $\theta_i$'s capture how accurate labeling function (LF) $i$ is: if $\theta_i = 0$, the LF produces random guesses. If $\theta_i$ is relatively large, the LF is highly accurate.
+%
+A weakness of this model is that it \emph{ignores the feature vector $x$}. It implies that LFs are uniformly accurate over the feature space---a highly unrealistic assumption.
+%
+A more general model was presented in \cite{chen2022shoring}, where there is a model for each feature vector $x$, i.e., 
+\begin{align}
+P_x(\lambda^1, \ldots, \lambda^m, y) = \frac{1}{Z}\exp(\theta_y y + \sum_{j=1}^m \theta_{j,x} \lambda^j(x) y).
+\label{eq:ligermodel}
+\end{align}
+However, as we see only one sample for each $x$, it is impossible to recover the parameters $\theta_x$. Instead, the authors assume a notion of \emph{smoothness}. This means that the $\theta_{j,x}$'s do not vary in small neighborhoods, so that the feature space can be partitioned and a single model learned per part. 
+%
+Thus \emph{model \eqref{eq:ligermodel} from \cite{chen2022shoring} is more general, but still requires a strong smoothness assumption}. It also does not encode any notion of bias. Instead, we propose a model that encodes both smoothness and bias. 
+
+Concretely, assume that the data are drawn from some distribution on $\mathcal{Z} \times \mathcal{Y}$, where $\mathcal{Z}$ is a latent space. We do not observe samples from $\mathcal{Z}$. Instead, there are $l$ transformation functions $g_1, \ldots, g_l$, where $g_k : \mathcal{Z} \rightarrow \mathcal{X}$. For each point $z_i$, there is an assigned group $k$ and we observe $x_i = g_k(z_i)$. Then, our model is the following: 
+\begin{align}
+\label{eq:model_general}
+P(\lambda^1(z), \ldots, \lambda^m(z), y) = \frac{1}{Z}\exp\left(\theta_yy + \sum_{j=1}^m \frac{\theta_{j}}{1+d(x^{\text{center}_j}, g_k(z))} \lambda^j(g_k(z)) y\right).
+\end{align}
+We explain this model as follows. We can think of it as a particular version of \eqref{eq:ligermodel}. However, instead of arbitrary $\theta_{j,x}$ parameters for each $x$, we explicitly model these parameters as two components:  
+%\begin{itemize}
+    %\item 
+    a feature-independent accuracy parameter $\theta_j$ and 
+    %\item 
+    a term that modulates the accuracy based on the distance between feature vector $x$ and some fixed center $x^{\text{center}_j}$.
+%\end{itemize}
+The center represents, for each LF, a \emph{most accurate point}, where accuracy is maximized at a level set by $\theta_j$. As the feature vector $x = g_k(z)$ moves away from this center, the denominator $1+d(x^{\text{center}_j}, g_k(z))$ increases, and the LF votes increasingly poorly. This is an explicit form of smoothness that we validate empirically below.
+
+For simplicity, we assume that there are two groups, indexed by $0,1$, that $\mathcal{X} = \mathcal{Z}$, and that $g_0(z) = z$. In other words, the transformation for group $0$ is the identity, while this may not be the case for group 1. Simple extensions of our approach can handle cases where none of these assumptions are met.
+\paragraph{Labeling Function Bias}
+\begin{wrapfigure}{R}{0.5\textwidth}
+\vspace{-5mm}
+\includegraphics[width=0.5\textwidth]{figures/lf_degradation_adult_lift_main.pdf}
+\captionof{figure}{Average accuracy (y-axis) depending on the distance to the center point (x-axis). The center is obtained by evaluating the accuracy of their neighborhood data points.}
+    \label{fig:adultdistance}
+    \vspace{-8mm}
+\end{wrapfigure}
+
+The model \eqref{eq:model_general} explains how and when labeling functions might be biased. Suppose that $g_k$ takes points $z$ far from $x^{\text{center}_j}$. Then, the denominator term in \eqref{eq:model_general} grows---and so the penalty for $\lambda(x)$ to disagree with $y$ is reduced, making the labeling function less accurate. 
+%
+This is common in practice. For example, consider a situation where a bank uses features that include credit scores for loan review. 
+%
+Suppose that the group variable is the applicant's nationality.
+%
+Immigrants typically have a shorter period to build credit; this is reflected in a transformed distribution $g_1(z)$. 
+%
+A labeling function using a credit score threshold may be accurate for non-immigrants, but may end up being highly inaccurate when applied to immigrants.
+
+We validate this notion empirically. 
+%
+We used the Adult dataset \citep{kohavi1996scaling}, commonly used for fairness studies, with a set of custom-built labeling functions.
+%
+In Figure~\ref{fig:adultdistance}, we track the accuracies of these LFs as a function of distance from an empirically-discovered center $x^{\text{center}_{j}}$. On the left is the high-accuracy group in each labeling function; as expected in our model, as the distance from the center $\norm{x-x^{center_j}}$ is increased, the accuracy decreases. On the right-hand side, we see the lower-accuracy group, whose labeling functions are voting $x_i = g_1(z_i)$. This transformation has sent these points further away from the center (note the larger distances). As a result, the overall accuracies have also decreased. Note, for example, how LF 5, in purple, varies between 0.9 and 1.0 accuracy in one group and is much worse---between 0.6 and 0.7---in the other.
+
+
+\subsection{Correcting Unfair LFs}
+\begin{figure}[!t]
+\vspace{-5mm}
+\begin{algorithm}[H]
+    \caption{\textsc{Source Bias Mitigation (SBM)}} \label{alg:sbm}
+	\begin{algorithmic}[1]
+        % \small
+		\STATE \textbf{Parameters:}
+        Features $X_{0}$, $X_{1}$ and LF outputs $\Lambda_{0}=[\lambda^{1}_{0}, \ldots, \lambda^{m}_{0}]$, $\Lambda_{1}=[\lambda^{1}_{1}, \ldots, \lambda^{m}_{1}]$ for groups 0, 1, transport threshold $\varepsilon$
+            \STATE \textbf{Returns:} Modified weak labels $\Lambda=[\lambda^{1}, \ldots, \lambda^{m}]$
+
+        \STATE Estimate accuracy of $\lambda^{j}$ in each group, $\hat{a}^{j}_{0}=\hat{\EX}[\lambda_{j}Y|A=0], \hat{a}^{j}_{1}=\hat{\EX}[\lambda_{j}Y|A=1]$ from $\Lambda_{0}, \Lambda_{1}$ with Algorithm \ref{alg:triplet}
+        \FOR{$j \in \{1,2,\ldots, m\}$}
+        \STATE \textbf{if} $\hat{a}^{j}_{1} \geq \hat{a}^{j}_{0}+\varepsilon$ \textbf{then} update $\lambda^{j}_{0}$ by transporting $X_{0}$ to $X_{1}$ (Algorithm \ref{alg:transport}) \\
+        \STATE \textbf{else if} $\hat{a}^{j}_{0} \geq \hat{a}^{j}_{1}+\varepsilon$ \textbf{then} update $\lambda^{j}_{1}$ by transporting $X_{1}$ to $X_{0}$ (Algorithm \ref{alg:transport})
+        \ENDFOR
+        \RETURN $\Lambda=[\lambda^{1}, \ldots, \lambda^{m}]$
+	\end{algorithmic} 
+\end{algorithm}
+\vspace{-5mm}
+\end{figure}
+
+
+Given the model \eqref{eq:model_general}, how can we reduce the bias induced by the $g_k$ functions?
+%
+A simple idea is to \emph{reverse} the effect of the $g_k$'s.
+%
+If we could invert these functions, violations of fairness would be mitigated, since the accuracies of labeling functions would be uniformized over the groups.
+
+Concretely, suppose that $g_k$ is invertible and that $h_k$ is this inverse. If we knew $h_k$, then we could ask the labeling functions to vote on $h_k(x) = h_k(g_k(x)) = z$, rather than on $x = g_k(z)$, and we could do so for any group, yielding equal-accuracy estimates for all groups.
+%
+The technical challenge is how to estimate the inverses of the $g_k$'s, without any parametric form for these functions.
+%
+To do so, we deploy optimal transport (OT) \cite{peyre2019computational}. OT transports a probability distribution to another probability distribution by finding a minimal cost coupling. We use OT to recover the reverse map $h_{k}: \mathcal{X}\to \mathcal{Z}$ by 
+$\hat{h}_k = \arg\inf_{T_{\sharp}\nu = \omega}  \left \{ \int_{x \in \mathcal{X}} c(x, T(x))d\nu(x)  \right\}$, 
+where $c$ is a cost functon, $\nu$ is a probability measure in $\mathcal{X}$ and $\omega$ is a probability measure in $\mathcal{Z}$. %Note that true OT mappings morph one probability distribution to another distribution, which guarantees fairness, and OT mappings can be consistently recovered. %For more details about OT, refer to 
+
+Our proposed approach, building on the use of OT, is called \emph{source bias mitigation}  (SBM). It seeks to reverse the group transformation $g_{k}$ via OT. The core routine is described in Algorithm \ref{alg:sbm}. 
+% 
+The first step of the algorithm is to estimate the accuracies of each group so that we can identify which group is privileged, i.e., which of the transformations $g_0, g_1$ is the identity map. To do this, we use Algorithm \ref{alg:triplet} \citep{fu2020fast} by applying it to each group separately. 
+
+After identifying the high-accuracy group, we transport data points from the low-accuracy group to it. Since not every transported point perfectly matches an existing high-accuracy group point, we find a nearest neighbor and borrow its label. We do this only when there is a sufficient inter-group accuracy gap, since the error in transport might otherwise offset the benefit. 
+% 
+%We apply OT to get the best mapping between the privileged group and the low-accuracy group. 
+In practice, if the transformation is sufficiently weak, it is possible to skip optimal transport and simply use nearest neighbors. Doing this turned out to be effective in some experiments (Section \ref{subsec:real_exp}). Finally, after running SBM, modified weak labels are used in a standard weak supervision pipeline, which is described in Appendix \ref{appendix:algorithm-details}.

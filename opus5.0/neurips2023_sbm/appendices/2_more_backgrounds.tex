@@ -1,0 +1,46 @@
+\section{Extended related work} \label{appendix:more_backgrounds}
+% Here we provide
+
+\paragraph{Weak supervision}
+%
+In weak supervision, we assume the true label $Y\in \mathcal{Y}$ cannot be accessed, but labeling functions $\lambda^{1}, \lambda^{2}, \ldots, \lambda^{m} \in \mathcal{Y}$ which are noisy versions of true labels, are provided. These weak label sources include code snippets expressing heuristics about $Y$, crowdworkers, external knowledge bases, pretrained models, and others \citep{karger2011iterative, mintz2009distant, gupta2014improved, Dehghani2017, Ratner18}.
+%
+Given $\lambda^{1}, \lambda^{2}, \cdots, \lambda^{m}$, WS typically produces an end model in two steps \cite{dawid1979maximum, Ratner16, fu2020fast, ratner2019training, shin21universalizing, vishwakarmalifting}.
+%
+The label model first produces fine-grained pseudolabels by modeling the accuracies and correlations of the label sources.
+%
+The end model is then trained or fine-tuned on these pseudolabels, generalizing better than the label model.
+%
+Our method improves performance and fairness while remaining compatible with existing label models, since it operates at the label source level, before the label model.
+%
+
+Another related line of work is WS using embeddings of inputs \cite{langtraining, chen2022shoring, zhang2023leveraging}. The first work, \cite{langtraining}, uses embeddings for subset selection, where high-confidence subsets are selected based on the proximity to the same pseudolabels. The second, \cite{chen2022shoring}, exploits embeddings to estimate local accuracy and improve coverage. The third \cite{zhang2023leveraging} also incorporates instance features into label model via Gaussian process and Bayesian mixture models.
+Our method likewise uses embeddings, mapping points across groups in the embedded space to improve fairness. Embedding spaces from a pretrained model typically offer better distance metrics than the input space, which helps when modeling relationships between input points.
+\paragraph{Fairness in machine learning}
+%
+Fairness in machine learning is an active area concerned with detecting and addressing biases in ML algorithms, and many fairness (bias) notions and corresponding solutions have been proposed \cite{dwork2012fairness, hardt2016equality, kusner2017counterfactual, heidari2019long, gupta2019equalizing, huan2020fairness, guldogan2022equal}.
+%
+Popular approaches include adopting constrained optimization or regularization with fairness metrics \cite{dwork2012fairness, hardt2016equality, agarwal2018reductions, heidari2019long, gupta2019equalizing, huan2020fairness} and postprocessing model outputs to guarantee fairness notions \cite{menon2018cost, zeng2022bayes}.
+%
+These methods reduce bias successfully, but often face a fundamental tradeoff between accuracy and fairness.
+%
+
+A more recent line of work using Optimal Transport (OT) \cite{gordaliza2019obtaining, black2020fliptest, silvia2020general, si2021testing, buyl2022optimal} shows that fairness can be improved without such tradeoffs by uniformizing the distributions of the different groups.
+%
+Our method uses OT to improve fairness and performance at the same time.
+%
+OT-based methods can incur additional error from the transport mapping.
+%
+In our case, OT-induced errors occur at the label sources and can be absorbed by the label model, since labeling functions that are made worse are down-weighted during label model fitting.
+%
+One limitation is that the resulting fairness scores cannot be predicted in advance, whereas methods with fairness-accuracy tradeoffs typically expose tunable parameters that control the tradeoff a priori.
+%
+As we argued in Section \ref{sec:experiment}, however, our method is compatible with such methods, so the fairness of the end model can still be controlled by combining them.
+%
+
+Another related line of research is fairness under noisy labels \cite{wang2021fair, konstantinov2022fairness, wei2023fairness, zhang2023fair}. \cite{wang2021fair, wu2022fair} suggests a new loss function that considers the noise level in labels to improve fairness. \cite{konstantinov2022fairness} studies PAC learning under a noisy label setting with fairness considerations. \cite{wei2023fairness} introduces a regularizer to boost fairness under label noise, focusing on the performance difference in subpopulations. Finally, \cite{zhang2023fair} also proposes a regularizer based on mutual information to improve fairness of representations under label noise. We share the assumption of label noise, but differ in that we have access to multiple noisy estimates whose noise rates we can learn, and can apply fairness notions to each estimate separately. Other methods consider a single noisy label source, which corresponds to the pseudolabels produced by a label model in weak supervision. Their methods can therefore be used alongside SBM, as with other fair ML methods such as optimal threshold. Moreover, the typical weak supervision pipeline does not train individual label sources, so techniques based on optimizing loss functions or regularizers do not fit this setting.
+
+\paragraph{Data slice discovery}
+A data slice is a group of examples that share a common attribute or characteristic \cite{eyuboglu2022domino}. Slice discovery finds semantically meaningful subgroups in unstructured input data, most often to identify slices where a model underperforms. For example, \cite{de2019does} analyzed off-the-shelf object recognition models' performance with additional context annotations, revealing that model performance can vary depending on the geographical location where the image is taken. \cite{winkler2019association} shows that the melanoma detection models do not work well for dermascopic images with skin markings since they use those markings as a spurious feature. \cite{oakden2020hidden} found pneumothorax classification models in chest X-rays underperform for chest x-ray images with chest drains. Several strategies discover such slices without additional annotations. \cite{oakden2020hidden, sohoni2020no, eyuboglu2022domino} used clustering or mixture modeling with dimensionality reduction such as U-MAP \cite{sohoni2020no}, SVD \cite{eyuboglu2022domino}. \cite{d2022spotlight} solves an optimization problem to find high loss data points given a subgroup size.
+
+Typical slice discovery methods need true labels to find underperforming slices, which the weak supervision setting does not provide. We instead replace true labels with pseudolabels from the label model and apply slice discovery to the outputs of each LF, so the discovered slices consist of points where an LF disagrees with the aggregated pseudolabels.

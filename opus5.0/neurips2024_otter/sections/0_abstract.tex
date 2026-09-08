@@ -1,0 +1,18 @@
+\begin{abstract}\label{sec:abs}
+Popular zero-shot models suffer from artifacts inherited from pretraining.
+%
+One particularly damaging artifact, caused by unbalanced web-scale pretraining data, is \textit{mismatched label distribution}.
+%
+Existing methods for repairing the label distribution do not fit the zero-shot setting: they require labeled downstream task data or knowledge of the true label balance in the pretraining distribution.
+%
+We sidestep these requirements with a simple and lightweight approach that adjusts pretrained model predictions via optimal transport.
+%
+Our technique needs only an \textit{estimate} of the downstream task's label distribution.
+%
+Theoretically, we characterize the improvement our procedure produces under mild conditions and bound the error caused by misspecification.
+%
+Empirically, we validate the method on a wide array of zero-shot image and text classification tasks, improving accuracy by 4.8\% and 15.9\% on average and beating baselines such as prior matching, often by large margins, on 17 of 21 datasets.
+
+% Additionally, we introduce various strategies to obtain label distribution specification.
+%Additionally, we provide sensitivity study on label distribution misspecification and ablation study on the variants of foundation models and optimal transport methods.
+\end{abstract}

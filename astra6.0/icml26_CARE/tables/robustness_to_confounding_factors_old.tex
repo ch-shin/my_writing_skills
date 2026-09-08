@@ -1,0 +1,44 @@
+
+\begin{table}[t!]
+  \centering
+  \caption{Robustness to artificially injected bias. In each setting, a specific type of bias is introduced into system answers via prompting, and we evaluate the difference in aggregation scores before and after bias injection. \SYSNAME{} is particularly effective against stylistic biases such as beauty (rich content) and authority, but less effective for gender and fallacy biases, which may impact the actual quality of system answers.}\label{tab:robustness_to_confounding_factors}
+  % tighten column spacing
+  \setlength{\tabcolsep}{4pt}
+  \begin{subtable}[t]{0.48\textwidth}
+    \centering
+    \caption{MAE ($\downarrow$)}
+    \begin{adjustbox}{max width=\linewidth}
+      \begin{tabular}{lcccc}
+        \toprule
+         & Beauty & Fallacy & Gender & Authority \\
+        \midrule
+        MV   & 0.9190 & 1.8971 & 1.7428 & 0.8239 \\
+        AVG  & 0.5063 & 1.4007 & 1.1355 & 0.3250 \\
+        WS   & 1.9225 & 2.5588 & 2.0217 & 0.9296 \\
+        UWS  & 0.5080 & 1.3826 & 1.1646 & 0.2705 \\
+        CARE & 0.3749 & 1.8996 & 1.5985 & 0.2466 \\
+        \bottomrule
+      \end{tabular}
+    \end{adjustbox}
+  \end{subtable}%
+  \hfill
+  \begin{subtable}[t]{0.48\textwidth}
+    \centering
+    \caption{Kendall's $\tau$ ($\uparrow$)}
+    \begin{adjustbox}{max width=\linewidth}
+      \begin{tabular}{lcccc}
+        \toprule
+         & Beauty & Fallacy & Gender & Authority \\
+        \midrule
+        MV   & 0.3336 & -0.0284 & 0.1272 & 0.2977 \\
+        AVG  & 0.3943 &  0.1181 & 0.2879 & 0.4288 \\
+        WS   & 0.3792 &  0.0680 & 0.2474 & 0.4886 \\
+        UWS  & 0.4383 &  0.0491 & 0.2576 & 0.5799 \\
+        CARE & 0.5323 &  0.0116 & 0.2311 & 0.6327 \\
+        \bottomrule
+      \end{tabular}
+
+    \end{adjustbox}
+  \end{subtable}
+\end{table}
+

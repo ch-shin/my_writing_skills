@@ -1,0 +1,100 @@
+\usetikzlibrary{positioning}
+
+% pick a nice orange from the Tableau palette
+\definecolor{tableauorange}{RGB}{237,125,49}
+
+\tikzset{
+  judge/.style={
+    circle,
+    draw=tableauorange!80!black,
+    fill=tableauorange!30,
+    minimum size=20pt,
+    inner sep=1pt
+  },
+  quality/.style={
+    circle,
+    draw=blue!80!black,
+    fill=blue!20,
+    dashed,
+    minimum size=20pt
+  },
+  confounder/.style={
+    circle,
+    draw=red!80!black,
+    fill=red!20,
+    dashed,
+    minimum size=20pt
+  },
+  edgestyle/.style={thick}
+}
+
+\begin{figure*}[t]
+  \centering
+  % (a) Only true‐quality
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      every path/.style=edgestyle
+      ]
+      % Judges
+      \node[judge]  (J1a)               {J1};
+      \node[judge, right=1cm of J1a] (J2a)               {J2};
+      \node[judge, right=1cm of J2a] (J3a)            {J3};
+      % latent Q
+      \node[quality, above=1cm of J2a] (Q1)                {Q};
+      % edges
+      \draw (Q1) -- (J1a);
+      \draw (Q1) -- (J2a);
+      \draw (Q1) -- (J3a);
+    \end{tikzpicture}
+    \caption{Naive: only true‐quality}
+  \end{subfigure}
+  \hfill
+  % (b) Connection‐aware
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      every path/.style=edgestyle
+      ]
+      % Judges
+      \node[judge]  (J1b)               {J1};
+      \node[judge, right=1cm of J1b] (J2b)               {J2};
+      \node[judge, right=1cm of J2b] (J3b)            {J3};
+      % latent Q
+      \node[quality, above=1cm of J2b] (Q2)                {Q};
+      % edges
+      \draw (Q2) -- (J1b);
+      \draw (Q2) -- (J2b);
+      \draw (Q2) -- (J3b);
+      \draw (J2b) -- (J3b);
+    \end{tikzpicture}
+    \caption{Connection-aware}
+  \end{subfigure}
+  \hfill
+  % (c) Confounder‐aware
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[
+      every path/.style=edgestyle
+      ]
+      % Judges
+      \node[judge]                  (J1c)    {J1};
+      \node[judge, right=1cm of J1c] (J2c)    {J2};
+      \node[judge, right=1cm of J2c] (J3c)    {J3};
+      % Latents
+      \node[quality, above=1cm of J2c, xshift=-0.8cm] (Qc) {Q};
+      \node[confounder, right=of Qc]                  (Cc) {C};
+      % edges
+      \draw (Qc) -- (J1c) (Qc) -- (J2c) (Qc) -- (J3c);
+      \draw (Cc) -- (J1c) (Cc) -- (J2c) (Cc) -- (J3c);
+      \draw (J2c) -- (J3c);
+    \end{tikzpicture}
+    \caption{Confounder-aware (Ours)}
+  \end{subfigure}
+
+  \caption{Graphical models for aggregating judge scores under different structural assumptions. 
+    \textbf{(a)} Naive model: each judge score is driven only by a single latent quality factor, with no inter-judge links. 
+    \textbf{(b)} Connection-aware model: adds direct links among judges. 
+    \textbf{(c)} Confounder-aware model (ours): introduces a shared latent confounder $C$ in addition to the true‐quality $Q$.}
+  \label{fig:latent_subplots}
+\end{figure*}

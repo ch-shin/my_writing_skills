@@ -1,0 +1,42 @@
+\section{Related Work}
+We give a brief description of related areas. Our work is complementary to many of these, as our focus is on understanding \emph{what forms} of data promote weak-to-strong generalization---and how to obtain more of it---rather than new frameworks or training approaches. Extended related work is provided in Appendix \ref{appsec:extended-related-work}.
+
+\noindent \textbf{Self-Training and Data-Efficient Learning.} Strategies that attempt to train high-quality models with less labeled data date back to the infancy of machine learning \citep{ScudderOld}. 
+%
+This idea has spawned entire fields, including semi-supervised learning \citep{zhu2022introduction}, weak supervision \citep{Ratner16, shin2022universalizing}, self-training \citep{amini2023selftraining, wei2022theoretical}, and more. 
+%
+The key distinction between such works and ours is that we are not concerned with improving performance on benchmark datasets via algorithmic improvements.
+%
+Instead, we seek to understand what aspects of data result in stronger performance---and how to obtain more of the data that drives it. 
+
+\noindent \textbf{Weak-to-Strong Generalization and Superalignment.} One application of weak-to-strong generalization is \emph{superalignment}. 
+%
+Superalignment, in the narrow sense, is the notion of aligning a superintelligent system to human values. 
+%
+More broadly, it can be thought of as aligning any large-scale system at a level of complexity beyond any individual person.
+%
+As such systems may be far off into the future, researchers are currently studying \emph{proxies}, such as smaller large language models supervising larger and more capable ones \citep{burns2023weak}.
+%
+Recently, several studies \citep{lang2024theory,charikar2024quantifyingw2s,somerstep2024statisticalw2s} have proposed theoretical frameworks to understand weak-to-strong generalization.
+%
+However, these works have yet to explore the specific data characteristics that facilitate weak-to-strong generalization.
+%
+In contrast, our work provides a concrete characterization of the data that induces weak-to-strong generalization: overlap density.
+%
+Building on the theoretical framework from \cite{lang2024theory}, we derive new theoretical results that characterize how overlap density drives weak-to-strong generalization.
+
+
+% \paragraph{Data Valuation.}
+% A large number of works have studied ways to understand the impact of each point in a training dataset on the performance of the resulting model.
+% %
+% These include approaches via influence functions \cite{koh2017understanding}, Shapley values \cite{ghorbani2019data}, and other methods \cite{karr2006data, yoon2020data}. 
+% %
+% The main difference between these works and ours is that we are less concerned with any single point and model training in general, but with an \emph{overall data mechanism} that is relevant to the weak-to-strong generalization setting. 
+
+
+% \noindent \textbf{Shortcuts \& Shortcut Learning.} Our work also overlaps with the notion of \emph{shortcuts} \cite{geirhos2020shortcut, shah2020pitfallssimplicitybias}. Spurious shortcuts produce non-causal paths for prediction, leading to very poor performance when models are deployed in the wild and are subject to distribution shifts. 
+% %
+% In contrast, the easy-hard overlap datapoints that we are interested in can be thought of as points that contain \emph{beneficial} shortcuts. 
+% %
+% These shortcuts permit weak models to help strong models learn deeper relationships.
+

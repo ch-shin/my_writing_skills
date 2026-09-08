@@ -1,0 +1,35 @@
+\section{Related Work}
+%
+We discuss related work in \emph{bias in LLM-as-a-judge}, \emph{label aggregation}, and highlight our contribution.
+%
+An extended discussion is provided in Appendix~\ref{appsec:extended_related_work}.
+
+\paragraph{Bias in LLM-as-a-judge.}
+%
+LLMs used as automated evaluators exhibit systematic preferences such as positional, verbosity, authority, and self‑enhancement biases~\citep{ye2025justice,zhujudgelm}.
+%
+To mitigate these issues, prior work has explored prompt-based interventions~\citep{shi2024judging,jiao2024enhancing,ye2025justice} and fine-tuned evaluators such as JudgeLM and PandaLM, which aims to align model judgments more closely with human preferences~\citep{zhujudgelm,wangpandalm,li-etal-2024-split}.
+%
+\textit{\textbf{While effective locally, these techniques debias each single LLM judge and do not address the downstream problem of aggregating multiple, potentially correlated, LLM scores.}}
+
+
+\paragraph{Label Aggregation.} 
+%
+Classic aggregation models such as Dawid–Skene~\citep{dawid1979}, GLAD~\citep{whitehill2009glad}, and MACE~\citep{hovy2013mace} infer latent truth by modeling annotator‑specific error rates.
+%
+Weak supervision frameworks generalize this idea to programmatic sources~\citep{bach2018snorkel,fu2020fast, shin21universalizing}.
+%
+Recently, \citep{hu2024language} introduce GED, a framework that ensembles and denoises preference graphs from multiple weak LLM evaluators to produce consistent and reliable model rankings.
+%
+Additionally, \citet{wang2025improving} analyzed inference methods for LLM-as-a-judge, examining judge probability distributions and comparing pre- and post-aggregation effects on scores using statistics like mean and mode (i.e., greedy decoding).
+%
+\textit{\textbf{However, these methods do not account for shared confounding factors that systematically influence annotators or LLMs alike.}}
+
+
+\paragraph{Our Contribution.} 
+%
+We propose the first \emph{confounder-aware aggregation} method for LLM-as-a-judge setting.
+%
+Unlike prior work that assumes independent annotator noise around a latent true score, our approach explicitly models shared latent confounders, such as verbosity or formality, that may jointly affect all judges.
+%
+This bridges the gap between single-judge bias mitigation and statistical aggregation, enabling more reliable consensus in the presence of correlated judgment errors.

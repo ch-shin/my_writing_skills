@@ -1,0 +1,60 @@
+\section{Theoretical Analysis}\label{sec:theory}
+We characterize identifiability, stability, and finite-sample recovery for the joint-Gaussian and binary Gaussian mixture models, then discuss misspecification. Technical assumptions and proofs appear in the Appendix.
+
+
+\paragraph{Notation and setup.}
+Let $J\in\mathbb{R}^p$ denote judge scores. We write the observable precision as $K_{JJ}=S-L$, where $S$ is sparse and $L$ is low rank. In the joint-Gaussian setup, $L=K_{JH}K_{HH}^{-1}K_{HJ}$ with latent factors $H\in\mathbb{R}^h$. In the mixed binary Gaussian with three conditionally independent judge groups, we exploit a factorized third-order moment built from the three views. 
+
+We start with the fully Gaussian case. To ensure that latent directions are recoverable from $L$, we assume latent independence and orthogonality in the latent-observable link. Under these conditions, the columns of $K_{JH}$ (and hence the eigen-directions of $L$) are uniquely identified up to sign and permutation; moreover, the recovery is stable to small violations of orthogonality.
+
+\begin{proposition}[Identifiability and stability of latent--judge directions]\label{prop:ident-stable}
+Assume $K_{HH}=\mathrm{diag}(d_1,\dots,d_h)$ with $d_1>\cdots>d_h>0$ and the columns of $K_{JH}$ are orthogonal. Then the columns of $K_{JH}$ (equivalently, the latent directions encoded by $L$) are identifiable from $L$ up to sign and permutation. Moreover, if $K_{JH}$ is perturbed to $\tilde K_{JH}=K_{JH}+E$, letting $\delta_i$ denote the eigengap of $L$ at eigenvector $u_i$, then
+\[
+\|\hat u_i-u_i\|_2 \lesssim \|K_{HH}^{-1}\|_2\,\frac{\|E\|_2}{\delta_i}\qquad(i\in[h]).
+\]
+\end{proposition}
+
+We next quantify how many samples suffice to estimate these directions from data via $S{+}L$ estimation, highlighting the role of eigengaps and the curvature of the low-rank tangent space.
+% \begin{theorem}[Finite-sample recovery for the spectral path]\label{thm:spectral-rate}
+% Let $L^\star=K_{JH}K_{HH}^{-1}K_{HJ}$ have global eigengap $\delta>0$, and let $\xi(T)$ denote the curvature constant of the tangent space $T(L^\star)$ governing $S{+}L$ estimation.
+% Under standard identifiability/incoherence/curvature conditions (Appendix \ref{appsec:theory}), with probability at least $1-2e^{-\varepsilon}$,
+% \[
+% \max_{i\le h}\,\|\hat u_i-u_i\|_2
+% =
+% O\!\left(\sqrt{\frac{\varepsilon}{n}}\frac{1}{\xi(T)\,\delta}\right).
+% \]
+% \end{theorem}
+
+\begin{theorem}[Finite-sample recovery for the spectral path]\label{thm:spectral-rate}
+Let $L^\star=K_{JH}K_{HH}^{-1}K_{HJ}$ have global eigengap $\delta>0$, and let $\xi(T)$ denote the curvature constant of the tangent space $T(L^\star)$ governing $S{+}L$ estimation.
+Under standard identifiability/incoherence/curvature conditions (Appendix \ref{appsec:theory}), for any $\eta>0$, with probability at least $1-2e^{-\eta}$,
+\[
+\max_{i\le h}\,\|\hat u_i-u_i\|_2
+=
+O\!\left(\sqrt{\frac{\eta}{n}}\frac{1}{\xi(T)\,\delta}\right).
+\]
+\end{theorem}
+
+
+For the mixed binary Gaussian model with three conditionally independent judge groups, we show that the CP (CANDECOMP/PARAFAC) structure of the third-order cross-moment enables recovery of mixture means and weights at a rate that scales with noise, separation (gap), and the number of judges.
+
+\begin{theorem}[Sample complexity for recovering $(\mu_{qc},\pi_{qc})$]\label{thm:tensor-rate}
+Assume the three judge groups are conditionally independent given $(Q,C)\in\{0,1\}^2$, the third-order moment admits a CP decomposition with spectral gap $\delta>0$, and the within-component observation covariance $\Sigma$ satisfies
+$\|\Sigma\|_{\mathrm{op}} \le \sigma_{\max}^2$. Let $p$ be the total number of judges and $\pi_{\min}=\min_{q,c}\pi_{qc}$. If
+\[
+n \gtrsim \frac{\sigma_{\max}^6}{\delta^2\,\pi_{\min}^2} p\,\log\!\bigl(p/\varepsilon\bigr),
+\]
+then with probability at least $1-\varepsilon$,
+\begin{align*}
+\max_{q,c}\bigl\|\hat{\mu}_{qc}-\mu_{qc}\bigr\|_2
+  &\lesssim \frac{\sigma_{\max}^3}{\delta}
+    \sqrt{\frac{p\log(p/\varepsilon)}{n}},\\
+\max_{q,c}\lvert \hat{\pi}_{qc}-\pi_{qc}\rvert
+  &\lesssim \sqrt{\frac{p\log(p/\varepsilon)}{n}}.
+\end{align*}
+\end{theorem}
+
+Finally, when the model omits confounding latent factors, the estimated conditional means incur a systematic bias. We provide an explicit bound on this misspecification error in Appendix \ref{appsec:theory}, quantifying how it scales with the strength of the omitted confounders and their alignment with the recovered directions.
+
+
+ 

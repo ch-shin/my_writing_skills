@@ -1,0 +1,58 @@
+\section{Background and Overview}
+%
+We introduce automated evaluation using LLM judges and its connection to probabilistic graphical models.
+
+
+\noindent \textbf{LLM-as-a-judge.} 
+%
+% The goal of these techniques is to efficiently and cheaply evaluate model generations.
+%
+LLMs can act as inexpensive and fast proxies for human raters by assessing model generations via 
+%
+(i) \emph{scalar quality scores} (e.g., 1–10 Likert or percentiles) \citep{zhujudgelm,wangpandalm,shi2024judging}, or 
+%
+(ii) \emph{pairwise preferences} indicating which of two responses is better, as widely used in RLHF pipelines~\citep{ouyang2022training,bai2022training}. 
+%
+% (iii) \emph{categorical labels} such as error type, topic tag, or correctness flags \citep{gilardi2023chatgpt,chen-etal-2024-humans}.
+%
+Since individual LLM judges are often biased, recent work \citep{verga2024replacing} deploys \emph{multiple} judges and aggregates their opinions---typically via majority vote or average pooling---to improve robustness.
+%
+Our framework builds on this work by \textbf{\emph{explicitly modeling shared confounders and correlated errors across judges}}.
+
+
+\noindent \textbf{Graphical Models and Latent-Variable MRFs.} 
+%
+Graphical models encode conditional independence structure in multivariate distributions, with Markov Random Fields (MRFs) being particularly well suited for modeling complex dependencies due to their flexibility, efficient inference, and amenability to structure learning.
+%
+In the LLM-as-a-judge setting, we use MRFs to jointly model observed judge scores ($J$), shared confounding factors ($C$), and latent quality variables.
+%
+This formulation allows us to capture structured dependencies among LLM evaluations while maintaining computationally efficient and statistically tractable inference.
+%
+When key influences are unobserved---most notably the true underlying quality of a model output---augmenting an MRF with latent nodes enables recovery of this hidden structure from noisy observations.
+%
+The latent-variable MRF allows us to estimate true quality from observed judge scores while accounting for correlated errors.
+
+
+% \noindent \textbf{Graphical Models and Markov Random Fields.} Graphical models are used to represent conditional independence information in multivariate distributions. In particular, Markov random fields (MRFs) represent node interactions encode conditional independence between nodes. MRFs have long been valuable due to their effective structure learning and efficient inference methods, enabling practitioners to discover meaningful dependency structures from data and perform probabilistic reasoning at scale. In our LLM-as-a-judge setting, we use MRFs \emph{to jointly model judge scores $J$, confounding factors $C$, and latent quality variables, allowing us to capture intricate dependencies among LLM evaluations while maintaining efficient inference and learnability.}
+
+% \noindent \textbf{Latent-variable MRFs.} When key influences are unobserved, augmenting an MRF with latent nodes lets us \emph{recover hidden structure or “ground-truth’’ variables} from noisy observations.  
+% Classical examples include Boltzmann machines and latent Gaussian graphical models, where sparse–plus–low-rank decompositions separate direct interactions from shared confounders \citep{hinton1986learning,Chandrasekaran_2012}.  
+% This perspective is useful in our setting: the true quality signal is latent, judges’ scores are observables, and a latent-variable MRF provides a principled way to estimate the former while accounting for correlated judging errors. Our goal is to model the observed judge scores $J$ while recovering the \emph{latent, true‐quality signal} they imperfectly measure. We note, as well, that the case of Gaussian mixtures, while not strictly an MRF, is highly-related and can be addressed using the techniques we propose. 
+
+
+
+\begin{figure*}[t!]
+    \centering
+    \subfloat[Naive: only true‐quality]{{\includegraphics[width=0.23\textwidth]{figures/naive.png}}}%
+    \hspace{1cm}
+    \subfloat[Connection-aware]
+    {{\includegraphics[width=0.23\textwidth]{figures/aware.png}}}%
+    \hspace{1cm}
+    \subfloat[Confounder-aware (Ours)]
+    {{\includegraphics[width=0.23\textwidth]{figures/our.png}}}
+    \vspace{-5pt}
+    \caption{\textbf{Graphical models for aggregating judge scores under different structural assumptions.} \textbf{(a)} A naive model assumes scores reflect only a true latent quality ($Q$) and that all judges are equally reliable and represent independent views. \textbf{(b)} A connection-aware approach models intra-judge interactions ($J_2-J_3-J_4$), but still assumes the presence of a single latent quality score. \textbf{(c)} Our Confounder-aware model introduces additional latent confounders ($C$) influencing judge scores.}
+    \vspace{-2mm}
+    \label{fig:latent_subplots}
+\end{figure*}
+

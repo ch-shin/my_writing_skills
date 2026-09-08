@@ -1,0 +1,35 @@
+%!TEX root = ../wshc-uai-draft.tex
+
+\section{Theoretical Results}
+\label{sec:theory}
+
+\subsection{Rankings}
+The Mallows model is a single-parameter model (two if you count the central permutation). It's an exponential model that penalizes permutations by distance from the central permutation $\pi^*$. The standard model looks like
+\begin{align}
+P_{\theta, \pi^*} = \frac{1}{Z(\theta)} \exp(-\theta d(\pi, \pi^*)),
+\label{eq:mallows}
+\end{align}
+where $d$ is the Kendall tau distance.
+
+A typical application is rank aggregation: get samples $\pi_1, \pi_2, \ldots, \pi_m$ from $P_{\theta, \pi^*}$ and produce an estimate of $\pi^*$, the center or mode permutation.
+
+In our problem, we expect to have $m$ rankers, each produce a permutation $\pi$, but we know that they're not all from the same distribution. Instead, we expect them to have different accuracies; these accuracies are encoded in the parameter $\theta$ in \eqref{eq:mallows}. 
+
+Specifically, imagine that this parameter is very large; in this case, the accuracy is quite good. If the $\theta$ instead goes to 0, then we get a uniform distribution over permutations, which means that we're completely inaccurate.
+
+To model this, consider any distribution $\mathcal{D}$ over permutations. Then, we have the following conditional model
+\begin{align}
+P_{\theta_1, \theta_2, \ldots, \theta_m}(\pi_1, \pi_2, \ldots, \pi_m | \pi^*) = \frac{1}{Z} \exp(-\sum_{i=1}^m \theta_i d(\pi_i , \pi^*)),
+\end{align}
+where $\pi^* \sim \mathcal{D}$. One important thing to note---the $\theta_i$ accuracy parameters are not themselves a function of $\pi^*$.
+
+Now, suppose we run the model above in the following way, We sample $\pi^* \sim \mathcal{D}$ $n$ times. Each of these times, we have a different mode permutation $\pi^*$. Then we get our $m$ values of $\pi$. We can stack these in the matrix $O$, where $O_{i,j} = \pi_i^j$ is the $i$th permutation produced by ranker $j$.
+
+Our goal may be to learn the sequence of modes $\pi^*_1, \ldots, \pi^*_n$. Or, our goal may be to learn the accuracies $\theta_1, \ldots, \theta_m$ so that we can estimate some future mode from a single such sample. These are basically equivalent.
+
+\paragraph{What's different} How does this differ from the standard problems above? Note that this time, while we do have $n$ samples from each marginal model with parameter $\theta_i$, these are for different permutations---so we cannot aggregate them. That is, for ranker $j$, we get to observe $O_{1}^j, O_2^j, \ldots, O_n^j$. However, these all come from different conditional models $P(\cdot | \pi^*)$, with a different $\pi^*$ for each draw, so we can't aggregate/directly learn $\theta$. Note that if all of our $\pi^*$'s are identical, we'd be back in the standard setting.
+
+On the other hand, we do get to observe $m$ views of the same permutation $\pi^*$ for each draw from $\mathcal{D}$. But, unlike in standard rank aggregation, these do not come from the same model. Now the $\theta$ accuracy parameter is the one that changes. However, if $\theta$ is identical (same accuracy) for all $m$ rankers, we get back to the standard case.
+
+
+\subsection{Continuous}

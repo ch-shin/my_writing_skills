@@ -1,0 +1,51 @@
+\section{Theoretical Results} \label{sec:theoretical_results}
+We provide two types of theoretical results. 
+%
+First, we show that labeling function bias can be arbitrarily bad---resulting in substantial unfairness---regardless of whether the underlying dataset is fair. 
+%
+Next, we show that in certain settings, we can consistently recover the fair labeling function performance when using Algorithm~\ref{alg:sbm}, and provide a finite-sample error guarantee.
+%
+Finally, we comment on extensions. All proofs appear in Appendix~\ref{appendix:theory-details}.
+
+% {\hv{ $P(x), P(x'), P(z)$ is confusing. Would be helpful to index the distributions by group e.g. $P_0(x), P_1(x)$ etc.}}
+\paragraph{Setting and Assumptions}
+We assume that the distributions $P_0(x)$ and $P_1(x')$ are subgaussian with means $\mu_0$ and $\mu_1$ and positive-definite covariance matrices $\Sigma_0$ and $\Sigma_1$, respectively. Note that by assumption, $P_0(x) = P(z)$ and $P_1(x')$ is the pushforward of $P_0(x)$ under $g_1$. Let $\mathbf r(\Sigma)$ denote the effective rank of $\Sigma$ \citep{vershynin2018high}. 
+%
+We observe $n_0$ and $n_1$ i.i.d. samples from groups 0 and 1, respectively. We use Euclidean distance as the distance $d(x,y) = \norm{x-y}$ in model (\ref{eq:model_general}). For the unobserved ground truth labels, $y_i$ is drawn from some distribution $P(y|z)$. Finally, the labeling functions voting on our points are drawn via the model~\eqref{eq:model_general}.
+
+\subsection{Labeling Functions can be Arbitrarily Unfair}
+We show that, as a result of the transformation $g_1$, the predictions of labeling functions can be arbitrarily unfair even if the dataset is fair. The idea is simple: the average group $0$ accuracy, $\mathbb E_{ z \in \mathcal Z}[P(\lambda(I(z))=y)]$, is independent of $g_1$, so it suffices to show that $\mathbb E_{x' \in g_1(\mathcal{Z})}[P(\lambda(x')=y)]$ can deteriorate when $g_1$ moves data points far from the center $x^{\text{center}_0}$. As such, we consider the change in $\mathbb E_{x' \in g_1(\mathcal{Z})}[P(\lambda(x')=y)]$ as the group $1$ points are transformed increasingly far from $x^{center_0}$ in expectation.
+
+% \hv{What does the sequence $g^{(k)}_1$ mean in the context of the problem? and what does it mean for the lim to go to $\infty$ in the context of the problem.}
+
+\begin{theorem}\label{thrmUnfair}
+Let $g_1^{(k)}$ be an arbitrary sequence of functions such that $\lim_{k\to \infty} \mathbb E_{x' \in g_1^{(k)}(\mathcal Z)} [\norm{x'-x^{\text{center}_{0}}}] \rightarrow \infty$. 
+Suppose our assumptions above are met; in particular, that the label $y$ is independent of the observed features $x=I(z)$ or $x' =g_1^{(k)}(z), \forall k,$ conditioned on the latent features $z$. 
+    Then, 
+\[    \lim_{k \to \infty} \mathbb E_{x' \in g_1^{(k)}(\mathcal{Z})}[P(\lambda(x')=y)]= \frac{1}{2},\]
+which corresponds to random guessing.
+\end{theorem}
+It is easy to construct such a sequence of functions $g_1^{(k)}$, for instance, by letting $g_1^{(k)}(z)=z + ku$, where $u$ is a $d$-dimensional vector of ones.  
+%
+When the distribution of group 1 points lies far from $x^{\text{center}_{0}}$ while the distribution of group 0 points lies near $x^{\text{center}_{0}}$, the accuracy parity of $\lambda$ suffers. With adequately large expected $d(x^{\text{center}_{0}}, g_1^{(k)}(z))$, the performance of $\lambda$ on group 1 points approaches random guessing.
+
+\subsection{Finite-Sample Bound for Mitigating Unfairness}
+Next, we provide a result bounding the difference in LF accuracy between group 0 points, $\mathbb E_{x \in \mathcal Z}[P(\lambda(x)=y)]$, and group 1 points transformed using our method, $\mathbb E_{x' \in \mathcal{X}} [P(\lambda(\hat h(x'))=y)]$. A tighter bound on this difference corresponds to better accuracy intra-group parity.
+
+\begin{theorem} \label{thrmHhat}
+%\hfill
+Set $\tau$ to be $\max \left({\mathbf r(\Sigma_0)}/{n_0}, 
+{\mathbf r(\Sigma_1)}/{n_1}, 
+{t}/{\min(n_0,n_1)}, 
+{t^2}/{\max(n_0,n_1)^2} \right)$, and let $C$ be a constant. Under the assumptions described above, when using Algorithm~\ref{alg:sbm}, for any $t>0$, we have that with probability $1-e^{-t}-{1}/{n_1}$,  
+\begin{align*}
+    |\mathbb E_{x \in \mathcal Z}[P(\lambda(x)=y)]-\mathbb E&_{x' \in \mathcal{X}} [P(\lambda(\hat h(x'))=y)]| \leq 4\theta_0 C \sqrt{ \tau \mathbf r(\Sigma_1)},
+\end{align*}
+
+\label{thm:finite_sample}
+\end{theorem}
+We now interpret Theorem~\ref{thm:finite_sample}. LF accuracy recovery scales with $\max\left(1/\sqrt{n_0}, 1/\sqrt{n_1}\right)$. This does not present any additional difficulties compared to vanilla weak supervision---it is the same rate we need to learn LF accuracies. In other words, there is no sample complexity penalty for using our approach. 
+% 
+Furthermore,  LF accuracy recovery scales inversely to $\max\left(\sqrt{\mathbf r(\Sigma_0) \mathbf r( \Sigma_1)}, \mathbf r(\Sigma_1)\right)$. That is, when the distributions $P_0(x)$ or $P_1(x')$ have greater spread, it is more difficult to restore fair behavior. 
+
+Finally, we briefly comment on extensions. These results can be extended to settings with less restrictive assumptions. For example, we can take $P$ to be a mixture of Gaussians. In this case, it is possible to combine algorithms for learning mixtures \cite{chen2018optimal} with the approach we presented.  

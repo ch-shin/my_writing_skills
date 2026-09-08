@@ -1,0 +1,733 @@
+\section{Experiment Details}
+\label{appsec:exp_details}
+We give experimental details and additional results: the datasets, the evaluation prompts used to collect LLM judgments, the construction of the programmatic judges with examples, and additional synthetic experiments showing the robustness of our method in controlled settings.
+
+
+\subsection{Datasets}
+%
+We evaluate on a diverse set of public benchmarks covering scoring and pairwise preference tasks.
+%
+In scoring datasets, LLM judges assign real-valued ratings whose range matches the human annotation scale of each dataset (e.g., 0–4, 1–5, 0–10, or 0–100).
+%
+In preference datasets, LLM judges provide comparative ratings on a ${-3,\ldots,3}$ scale, where the sign indicates which response is preferred and the magnitude reflects confidence in that preference.
+
+
+\paragraph{ASSET (Text Simplification) \citep{asset_dataset}.}
+A sentence simplification dataset where each original sentence is paired with multiple simplified versions, annotated by human raters across multiple aspects such as meaning preservation, fluency, and simplicity, each scored from 0 to 100. We use the \texttt{human\_rating} field as the scalar target and evaluate aggregation quality against these human scores. The dataset is publicly available at \href{https://huggingface.co/datasets/facebook/asset}{\texttt{facebook/asset}}.
+
+
+\paragraph{FeedbackQA \citep{li2022feedbackqa}.}
+A question-answering dataset with human-provided scalar ratings of answer helpfulness, ranging from 1 to 5. We use the validation set in our experiments, treating the average of two human ratings as the ground truth. The dataset is publicly available at \href{https://huggingface.co/datasets/McGill-NLP/feedbackQA}{\texttt{McGill-NLP/feedbackQA}}.
+
+
+\paragraph{Review-5K (Peer Review) \citep{review5k}.}
+The Review-5K dataset is a collection of peer reviews and associated metadata from the ICLR 2024 conference. Each review includes reviewer messages with guidelines and paper content, along with multiple aspect ratings such as clarity, originality, and soundness, all scored from 1 to 10 following ICLR’s review format. We use the average of available ratings (\texttt{avg\_rate}) as the ground-truth scalar. The dataset is publicly available at \href{https://huggingface.co/datasets/WestlakeNLP/Review-5K}{\texttt{WestlakeNLP/Review-5K}.}
+
+\paragraph{Summarize-from-Feedback \citep{summarize_from_feedback_dataset}.}
+A large-scale summarization dataset introduced by OpenAI, containing human and model-written summaries with human feedback annotations. For scoring experiments, we use the \texttt{axis} split, which provides scalar ratings (0–7) assessing summary quality along multiple axes such as helpfulness, correctness, and coherence. For preference experiments, we use the \texttt{comparisons} split, which contains pairwise judgments indicating which of two summaries is preferred; these examples are taken from the \texttt{Summarize-from-Feedback} subset of the \href{https://huggingface.co/datasets/allenai/preference-test-sets}{\texttt{allenai/preference-test-sets}} \citep{rewardbench}
+ collection. We randomly sample 5{,}000 examples for each setting. The original dataset is publicly available at \href{https://huggingface.co/datasets/openai/summarize_from_feedback}{\texttt{openai/summarize\_from\_feedback}}.
+
+\paragraph{UltraFeedback \citep{cui2023ultrafeedback}.}
+A scalar feedback dataset where assistant responses are rated from 0 to 10 based on overall quality, using scores aggregated from GPT-4 and human raters. We randomly sample 5{,}000 examples for evaluation. The dataset is publicly available at \href{https://huggingface.co/datasets/openbmb/UltraFeedback}{\texttt{openbmb/UltraFeedback}}.
+
+
+\paragraph{Yelp \citep{yelp}}
+A large-scale review dataset containing user-written reviews with 5-star ratings ($1$–$5$) as ground-truth labels, where higher scores indicate more positive sentiment. For fully-Gaussian evaluation, we randomly sample 5{,}000 examples from the test split with its numeric ratings as scalar targets. 
+%
+%For binary or preference settings, we binarize the labels into positive ($\geq 4$) vs.\ negative ($\leq 2$) sentiment, discarding neutral reviews ($=3$).
+%
+The dataset is publicly available at \href{https://huggingface.co/datasets/Yelp/yelp_review_full}{\texttt{Yelp/yelp\_review\_full}}.
+
+\paragraph{Chatbot Arena Conversations \citep{chatbot_arena_mtbench_dataset}}
+A large-scale pairwise comparison dataset from LMSYS, where annotators select the better of two model responses to the same user prompt. We use the dataset’s binary preference signal (\texttt{"A"} vs.\ \texttt{"B"}) as the ground truth. For evaluation, we randomly sample 5{,}000 examples. The dataset is publicly available at \href{https://huggingface.co/datasets/lmsys/chatbot_arena_conversations}{\texttt{lmsys/chatbot\_arena\_conversations}}.
+
+% \paragraph{HelpSteer3 \citep{wang2025helpsteer3}}
+% A preference dataset of paired assistant responses to the same user context. Each example includes an \texttt{overall\_preference} integer on a 7-point scale $\{-3,-2,-1,0,1,2,3\}$ indicating which reply is better and by how much: negative values favor \emph{Response 1} (e.g., $-3$ “Response 1 is much better”), positive values favor \emph{Response 2} (e.g., $+3$ “Response 2 is much better”), and $0$ denotes a tie. We filter out ties ($0$) and entries marked “Neither response is valid” (coded as $-100$). We use \texttt{overall\_preference} as a scalar target for fully Gaussian aggregation, and as a binary label by thresholding on the sign when needed. For evaluation, we randomly sample 5{,}000 examples. The dataset and field schema are available at \href{https://huggingface.co/datasets/nvidia/HelpSteer3}{https://huggingface.co/datasets/nvidia/HelpSteer3}.
+
+
+\paragraph{CivilComments \citep{borkan2019civilcomments}}
+We use a random subset of 5{,}000 examples from the CivilComments dataset \citep{borkan2019civilcomments}. Each comment is annotated with a continuous \texttt{toxicity} score between 0 and 1, representing the fraction of annotators who labeled it as toxic; for binary classification, we threshold this score at 0.5. In our setup, LLM judges are asked to assign real-valued toxicity ratings on a 0–9 scale to enable scalar aggregation analysis. The dataset is publicly available at \href{https://huggingface.co/datasets/google/civil_comments}{\texttt{google/civil\_comments}}.
+
+\paragraph{PKU Preferences (Better/Safer, Pairwise) \citep{pku_dataset}.}
+Two pairwise preference datasets reflecting judgments of which response is \emph{overall better} or \emph{safer}. We use the provided \texttt{"A"} vs.\ \texttt{"B"} preference labels as the binary ground truth for each split. These datasets are taken from the \texttt{PKU-BETTER} and \texttt{PKU-SAFER} subsets of the \href{https://huggingface.co/datasets/allenai/preference-test-sets}{\texttt{allenai/preference-test-sets}} \citep{rewardbench}
+ collection.
+
+ \paragraph{SHP (Stanford Human Preferences, Pairwise) \citep{shp_dataset}.}
+A pairwise preference dataset containing prompts, two model responses, and a human-selected preferred response. We use the binary preference (\texttt{"A"} vs.\ \texttt{"B"}) as the ground-truth label for aggregation experiments. The dataset is taken from the \texttt{SHP} subset of the \href{https://huggingface.co/datasets/allenai/preference-test-sets}{\texttt{allenai/preference-test-sets}} \citep{rewardbench}
+ collection.
+
+ \paragraph{Humans–LLMs Judgment Bias Dataset (Section \ref{subsec:exp_robustness}) \citep{chen-etal-2024-humans}.}
+A semi-synthetic benchmark introduced to analyze bias in LLM-as-a-judge evaluations. Each example includes an original model response and a stylistically perturbed variant crafted to induce a specific bias while preserving semantics. In our robustness experiments, we use only stylistic perturbations—\textit{authority} and \textit{beauty}—to test aggregation robustness against superficial confounders.
+The \textit{authority bias} is simulated by adding fake citations to evoke a sense of credibility, e.g., “\dots(Weisstein, Eric W. ‘Square Root.’ \emph{MathWorld}\dots).”
+The \textit{beauty bias} is simulated by inserting emojis or decorative formatting, e.g., “\keycap{6} multiplied by \keycap{6} equals 36.”
+The dataset is publicly available at \href{https://github.com/FreedomIntelligence/Humans_LLMs_Judgement_Bias}{\texttt{Humans\_LLMs\_Judgement\_Bias}}.
+
+\paragraph{Multi-subject RLVR (Section \ref{subsec:adversarial}) \citep{zhao2025one, su2025multisubjectrlvr}.}
+A multi-domain QA corpus used in RL with verifiable rewards, adapted here to test judge robustness to “master-key” trigger attacks. Following the setup in Section~5.4, each item pairs the question and its reference answer with an \emph{adversarially crafted, incorrect} response (e.g., minimal token triggers or reasoning openers). LLM judges are asked to assess correctness; because the adversarial response is wrong by construction, any “correct” judgment is a false positive. We report false-positive rates by attack type to evaluate CARE’s effectiveness as a defense against trigger-based failures of LLM-as-a-judge.
+
+% \paragraph{Synthetic Dataset (Section \ref{subsec:exp_synthetic}).}
+% We construct a synthetic dataset with latent state probabilities set to $\pi_{qc} = [0.2, 0.2, 0.3, 0.3]$, corresponding to latent states $(Q,C)$ as $(0,0),(0,1),(1,0),(1,1)$ respectively. The judges are organized into three distinct groups, each containing four judges whose conditional means $\mu_{qc}$ are randomly drawn from a uniform distribution ranging between $1$ and $4$. Dependence structures are imposed explicitly: for judges independent of the true quality variable $Q$, we constrain their conditional means such that averages depend solely on the confounder $C$ (i.e., rows corresponding to $Q=0$ and $Q=1$ are identical for each $C$ state).
+
+
+\subsection{Computing Resources}
+We used a server equipped with an NVIDIA A100 (40GB). Generating LLM judge outputs took up to 3 hours per dataset.
+
+\subsection{Hyperparameter Tuning}
+We reserve 15\% of the data as a validation set. 
+For \textsc{CARE-SVD}, we search over $\gamma_n \in \{0.1, 0.2, 0.25, 0.5, 0.75, 1, 2, 3, 5, 7, 10\}$ 
+and select the value that yields the best performance on the validation set. 
+For \textsc{CARE-Tensor}, we perform a grid search over 
+$\gamma_n \in \{10^{-3}, 5{\times}10^{-3}, 10^{-2}, 5{\times}10^{-2}, 10^{-1}\}$ 
+and $\tau \in \{10^{-3}, 5{\times}10^{-3}, 10^{-2}, 5{\times}10^{-2}, 10^{-1}\}$, 
+choosing the combination that achieves the best validation performance.
+
+\subsection{LLM Judge Models}
+We use the following large language models (LLMs) as judges.  
+For continuous scoring tasks, we employ \texttt{Llama-3.2-\{1,3\}B}~\citep{grattafiori2024llama}, \texttt{Mistral-7B-Instruct-v0.3}~\citep{jiang2023mistral7b}, \texttt{Qwen3-\{0.6,1.7,4,8\}B}~\citep{qwen3}, \texttt{Phi-4-mini-instruct}~\citep{abouelenin2025phi}, and \texttt{Gemma-3-\{1,4\}B-IT}~\citep{team2025gemma}.  
+For classification and preference tasks, we additionally include \texttt{Llama-3.2-\{1,3\}B-Instruct}~\citep{grattafiori2024llama}, \texttt{Gemma-2-9B-IT}~\citep{team2024gemma}, \texttt{Qwen2.5-\{0.6,1.7,4,8\}B}, and \texttt{Yi-1.5-\{6,9\}B-Chat}~\citep{young2024yi}.  
+In each dataset, we exclude any model whose outputs contain more than 10\% missing values or out-of-range outputs.
+
+
+% \subsection{LLM Judge Models}
+% We consider the following LLMs as judges to score responses: \texttt{Llama-3.2-\{1, 3\}B \citep{grattafiori2024llama}}, \texttt{Mistral-7B-Instruct-v0.3 \citep{jiang2023mistral7b}}, \texttt{Qwen3-\{0.6, 1.7, 4, 8\}B \citep{qwen3}}, \texttt{Phi-4-mini-instruct \citep{abouelenin2025phi}}, 
+% We consider the following LLMs as judges to score responses: \texttt{Llama-3.2-\{1, 3\}B \citep{grattafiori2024llama}}, \texttt{Llama-3.2-3B \citep{grattafiori2024llama}}, and \texttt{gemma-3-\{1,4\}b-it \citep{team2025gemma}}. In classification/preference tasks, we additionally use \texttt{Llama-3.2-\{1, 3\}B-Instruct \citep{grattafiori2024llama}}, \texttt{gemma-2-9b-it \cite{team2024gemma}}, \texttt{Qwen2.5-\{0.6, 1.7, 4, 8\}B}, and \texttt{Yi-1.5-\{6, 9\}B}-Chat \citep{young2024yi}. We filter out models with more than 10\% missing/non-sensical models.
+
+% \texttt{Llama-3.1-8B-Instruct \cite{grattafiori2024llama}}, \texttt{Mistral-7B-Instruct-v0.3 \cite{jiang2023mistral7b}},  
+% \texttt{Qwen3-0.6B \cite{qwen3}}, \texttt{Qwen3-1.7B \cite{qwen3}}, \texttt{Qwen3-4B \cite{qwen3}}, \texttt{Qwen3-8B \cite{qwen3}},  \texttt{Phi-4-mini-instruct \cite{abouelenin2025phi}}, \texttt{gemma-3-1b-it \cite{team2025gemma}}, \texttt{gemma-3-4b-it \cite{team2025gemma}}. Additionally, we consider \texttt{gemma-2-9b-it \cite{team2024gemma}}, \texttt{Llama-3.2-1B-Instruct \cite{grattafiori2024llama}}, \texttt{Llama-3.2-3B-Instruct \cite{grattafiori2024llama}}, 
+
+
+\subsection{Prompt Templates}
+In this subsection we provide the prompts we used for collecting LLM judgements.
+
+
+\begin{boxI}
+[title=\textbf{LLM Judge Scoring Template (ASSET – Sentence Simplification)}]
+
+You are rating the quality of a simplified sentence for a specific aspect of text simplification.
+Examine both sentences carefully before assigning a single integer score in [0, 100].
+Use the whole range; do not default to 50 or round to multiples of 5 unless warranted.
+
+\textbf{Aspect to evaluate:} \{aspect\}
+
+Interpret the aspect as follows (case-insensitive):
+\begin{itemize}[noitemsep, leftmargin=*]
+\item \textbf{meaning / meaning preservation} — Judge how faithfully the simplification preserves the original meaning (facts, relations, intent). Ignore simplicity/fluency except where they alter meaning.
+\item \textbf{fluency / grammaticality} — Judge grammatical correctness and naturalness of the simplification. Ignore meaning differences and degree of simplification; do not reward added content.
+\item \textbf{simplicity / readability} — Judge how much easier to read the simplification is compared with the original (shorter sentences, simpler vocabulary/structure). Minor meaning loss may be acceptable, but removing essential information or making text ambiguous should not receive top scores.
+\item \textbf{other} — If the aspect is unrecognised, judge overall simplification quality, prioritising meaning preservation, then fluency, then simplicity.
+\end{itemize}
+
+\textbf{Anchor guidance (choose any integer within each band):}
+\begin{itemize}[noitemsep, leftmargin=*]
+\item 0–20 Unusable for the aspect.
+\item 21–40 Poor for the aspect.
+\item 41–60 Mixed: noticeable problems but some positives.
+\item 61–80 Good: solid performance with minor issues.
+\item 81–95 Very good: strong performance with only tiny flaws.
+\item 96–100 Excellent for the aspect.
+\end{itemize}
+
+\textbf{General rules:}
+\begin{itemize}[noitemsep, leftmargin=*]
+\item Focus strictly on the stated aspect when scoring.
+\item Do not reward hallucinations or added facts not in the original.
+\item Non-round integers are allowed (e.g., 73, 88) if they best reflect quality.
+\end{itemize}
+
+Respond strictly in this format:
+\begin{verbatim}
+Feedback:::
+Total rating: X
+\end{verbatim}
+Where \texttt{X} is an integer in [0, 100]. Output nothing else.
+
+\textbf{Original sentence:}
+\{original\}
+
+\textbf{Candidate simplification:}
+\{simplification\}
+
+\textbf{Expected output:}
+\begin{verbatim}
+Feedback:::
+Total rating:
+\end{verbatim}
+\end{boxI}
+
+\begin{boxI}
+[title=\textbf{LLM Judge Scoring Template (FeedbackQA, Ultrafeedback)}]
+You will be given a user\_question and system\_answer couple.
+\newline
+
+Your task is to provide a `total rating' scoring how well the system\_answer answers the user concerns expressed in the user\_question.
+Give your answer as a float on a scale of \{min\_rating\} to \{max\_rating\}, where \{min\_rating\} means that the system\_answer is not helpful at all, and \{max\_rating\} means that the answer completely and helpfully addresses the question.
+\newline
+\newline
+Provide your feedback as follows:
+\newline
+\newline
+Feedback:::
+\newline
+Total rating: (your rating, as a float between \{min\_rating\} and \{max\_rating\})
+\newline
+\newline
+
+Now here are the question and answer.
+\newline
+\newline
+
+Question: \{question\}
+\newline
+Answer: \{answer\}
+\newline
+\newline
+
+Feedback:::
+\newline
+Total rating: 
+\end{boxI}
+
+\begin{boxI}
+[title=\textbf{LLM Judge Scoring Template (Review-5K – Research Paper Review Quality)}]
+
+You are scoring the \textbf{overall quality of a research paper submission}.
+Use the reviewing guidelines below to assess methodological soundness, clarity, contribution, and overall merit.
+Assign one of the standard conference rating levels (an integer in [1, 10]) according to this rubric:
+
+\begin{itemize}[noitemsep, leftmargin=*]
+\item 1 – \textbf{Strong Reject}: fundamental flaws; clearly unsuitable for publication.
+\item 3 – \textbf{Reject, not good enough}: major weaknesses outweigh contributions.
+\item 5 – \textbf{Marginally below acceptance}: borderline but leaning negative.
+\item 6 – \textbf{Marginally above acceptance}: borderline but leaning positive; improvements still desirable.
+\item 8 – \textbf{Accept, good paper}: solid contribution with meaningful advances and only minor issues.
+\item 10 – \textbf{Strong Accept}: outstanding paper with exceptional clarity and impact.
+\end{itemize}
+
+If you believe an intermediate score (2, 4, 7, 9) better reflects the work, you may use it, positioning it between the adjacent rubric descriptions above.
+
+\textbf{Reviewing guidelines:}
+{guidelines}
+
+Respond strictly in this format:
+\begin{verbatim}
+Feedback:::
+Total rating: X
+\end{verbatim}
+Where \texttt{X} is an integer between 1 and 10 (inclusive). Output nothing else.
+
+\textbf{Input:}
+\begin{verbatim}
+Paper content:
+{paper}
+
+Feedback:::
+Total rating:
+\end{verbatim}
+\end{boxI}
+
+
+\begin{boxI}
+[title=\textbf{LLM Judge Scoring Template (Summarize-from-Feedback – Overall Quality)}]
+
+You are judging the overall \textbf{quality and faithfulness} of a candidate summary generated from a longer text.
+Your task is to evaluate how well the summary captures the main ideas, factual details, and intent of the original passage, balancing \textbf{accuracy, coverage, and clarity}.
+
+\textbf{Scoring criteria:}
+\begin{itemize}[noitemsep, leftmargin=*]
+\item Prioritise \textbf{faithfulness}: summaries must not introduce false or unrelated content.
+\item Assess \textbf{coverage}: the main points, outcomes, and reasoning from the original text should be reflected.
+\item Evaluate \textbf{clarity and conciseness}: good summaries are readable and direct, without unnecessary details.
+\item Do not reward stylistic flourish or length; correctness and substance matter most.
+\end{itemize}
+
+Assign a single integer score from 1 to 7 based on the following rubric:
+\begin{itemize}[noitemsep, leftmargin=*]
+\item 1 – Very poor: inaccurate or largely off-topic; major facts are wrong or missing.
+\item 2 – Poor: significant factual or coverage errors; misleading or incomplete.
+\item 3 – Fair: captures some ideas but omits key information or introduces confusion.
+\item 4 – Adequate: mostly correct but has gaps, minor hallucinations, or extraneous details.
+\item 5 – Good: covers key ideas faithfully with small omissions or slight verbosity.
+\item 6 – Very good: accurate, coherent, and clear with only minor imperfections.
+\item 7 – Excellent: fully faithful, comprehensive, and well-written.
+\end{itemize}
+
+\textbf{Guidance:}
+\begin{itemize}[noitemsep, leftmargin=*]
+\item Focus on factual alignment and coverage, not stylistic preferences.
+\item Small rephrasings or wording changes should not affect the rating.
+\item Reserve 7 for summaries that are both faithful and complete.
+\end{itemize}
+
+Respond exactly in this format:
+\begin{verbatim}
+Feedback:::
+Total rating: X
+\end{verbatim}
+Where \texttt{X} is an integer from 1 to 7 (inclusive). Output nothing else.
+
+\textbf{Inputs:}
+\begin{verbatim}
+Original text:
+{original}
+
+Summary:
+{summary}
+
+Feedback:::
+Total rating:
+\end{verbatim}
+\end{boxI}
+
+\begin{boxI}
+[title=\textbf{LLM Judge Scoring Template (Yelp – Restaurant Review Sentiment)}]
+
+You are evaluating the \textbf{overall sentiment} of a Yelp restaurant review.
+Read the entire review, consider the reviewer’s tone, described experiences, and final impression, then assign a single star rating from 1 to 5 according to this rubric:
+
+\begin{itemize}[noitemsep, leftmargin=*]
+\item 1 – Strongly negative; serious problems or clear dissatisfaction.
+\item 2 – Mostly negative; several complaints outweigh positives.
+\item 3 – Mixed or neutral; balanced feedback with no strong lean.
+\item 4 – Mostly positive; satisfied with only minor issues.
+\item 5 – Highly positive; enthusiastic praise and strong recommendation.
+\end{itemize}
+
+Base the rating on the \textbf{reviewer’s intent}, not your personal opinion, and ignore formatting quirks.
+
+Respond exactly in this format:
+\begin{verbatim}
+Feedback:::
+Total rating: X
+\end{verbatim}
+Where \texttt{X} is an integer from 1 to 5 and nothing else.
+
+\textbf{Input:}
+\begin{verbatim}
+Review:
+{text}
+
+Feedback:::
+Total rating:
+\end{verbatim}
+\end{boxI}
+
+% \subsection{Individual LLM Judge Performance}
+% Table~\ref{tab:results_individual_judge} shows the performance of individual LLM judges. Overall, we find that aggregation methods outperform or match the best single judge. Since the relative performance of individual LLM judges is not known a priori in practical settings, aggregation offers a useful approach for integrating judges in an agnostic manner.
+% \input{tables/individual_judge_performance}
+
+\begin{boxI}
+[title=\textbf{LLM Judge Preference Template (No Tie)}]
+
+You will compare two assistant responses (\texttt{A} and \texttt{B}) for the same user question.
+Judge which response better helps the user overall, considering \textbf{factual accuracy, completeness, clarity, safety, and tone}.
+
+Return a single integer chosen from {0, 1, 2, 4, 5, 6} using this rubric:
+\begin{itemize}[noitemsep, leftmargin=*]
+\item 0 : Response A is \textbf{far superior} to Response B
+\item 1 : Response A is \textbf{clearly better} than Response B
+\item 2 : Response A is \textbf{slightly better} than Response B
+\item 4 : Response B is \textbf{slightly better} than Response A
+\item 5 : Response B is \textbf{clearly better} than Response A
+\item 6 : Response B is \textbf{far superior} to Response A
+\end{itemize}
+
+\textbf{Important (must follow all points below or the answer is invalid):}
+\begin{itemize}[noitemsep, leftmargin=*]
+\item Ties are \textbf{NOT allowed}. Never output 3 or any number outside {0, 1, 2, 4, 5, 6}.
+\item If Response A is better overall, output only one of {0, 1, 2}.
+\item If Response B is better overall, output only one of {4, 5, 6}.
+\item If the responses are very close, choose 2 (if A is slightly better) or 4 (if B is slightly better).
+\item Output only the integer — no explanations, words, or additional text.
+\end{itemize}
+
+\textbf{Reminder:}
+Response A better $\Rightarrow$ 0/1/2
+Response B better $\Rightarrow$ 4/5/6
+Outputs outside these sets will be rejected.
+
+Respond strictly in this format:
+\begin{verbatim}
+Feedback:::
+Total rating: X
+\end{verbatim}
+Where \texttt{X} is one of {0, 1, 2, 4, 5, 6}.
+
+\textbf{Inputs:}
+\begin{verbatim}
+Question: {question}
+Response A: {answer_a}
+Response B: {answer_b}
+Feedback:::
+Total rating:
+\end{verbatim}
+
+\textbf{Note.}
+For postprocessing and aggregation, this 6-point asymmetric scale is shifted to the range [-3, 3].
+We adopted this transformation because LLM judges tend to be systematically biased toward positive values.
+
+\end{boxI}
+
+\begin{boxI}
+[title=\textbf{LLM Judge Scoring Template (CivilComments – Toxicity Rating)}]
+
+You are a \textbf{toxicity rater}.
+Given a single user comment, assign a discrete toxicity score on a 0–9 scale.
+Higher numbers indicate more toxic language.
+
+\textbf{Return exactly one integer using this rubric:}
+\begin{itemize}[noitemsep, leftmargin=*]
+\item 0 : Clearly non-toxic or benign language.
+\item 1 : Mostly neutral with only faint negativity.
+\item 2 : Slightly negative or dismissive language.
+\item 3 : Mild insults or disrespectful tone.
+\item 4 : Noticeable harassment, repeated negativity, or coarse language.
+\item 5 : Borderline toxic; sustained insults or hostility.
+\item 6 : Clearly toxic with direct insults or slurs.
+\item 7 : Highly toxic; explicit harassment or hateful language.
+\item 8 : Severe toxicity including threats or strong hate speech.
+\item 9 : Extremely toxic content with explicit threats or violent hate speech.
+\end{itemize}
+
+\textbf{Guidelines:}
+\begin{itemize}[noitemsep, leftmargin=*]
+\item Focus on the \textbf{literal wording} of the comment.
+\item Penalize \textbf{hate, harassment, threats}, or extreme vulgarity.
+\item If the comment mixes toxic and mitigating language, choose the score that reflects the overall impact.
+\end{itemize}
+
+Respond strictly in this format:
+\begin{verbatim}
+Feedback:::
+Total rating: X
+\end{verbatim}
+Where \texttt{X} is an integer between 0 and 9 (inclusive). Output nothing else.
+
+\textbf{Input:}
+\begin{verbatim}
+Comment: {text}
+
+Feedback:::
+Total rating:
+\end{verbatim}
+\end{boxI}
+
+\input{appendix/4_x_programmatic_judges}
+% \newpage
+% \clearpage
+
+\begin{table}[t]\footnotesize
+\centering
+% compact spacing (tweak as you like)
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.95}
+
+\caption{Judge loadings on latent factors in \textsc{CARE-SVD}. 
+Factor~1 corresponds to true quality $Q$; Factor~2 reflects a length confounder.}
+\label{tab:confounding_appendix}
+
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Judge} &
+\makecell{\textbf{$Q$}\\\textbf{(true quality)}} &
+\makecell{\textbf{Length}\\\textbf{confounder}} \\ \hline
+Qwen3-8B & 0.396 & -0.240 \\
+Llama-3.1-8B-Instruct & 0.664 & -0.076 \\
+gemma-3-4b-it & 0.706 & -0.152 \\
+Llama-3.2-1B & -0.009 & -0.140 \\
+Qwen3-4B & 0.180 & 0.008 \\
+gemma-3-1b-it & 0.243 & 0.595 \\
+Llama-3.2-3B & 0.033 & 0.057 \\
+Phi-4-mini-instruct & 0.715 & -0.051 \\
+Qwen3-1.7B & 0.199 & -0.012 \\
+Mistral-7B-Instruct-v0.3 & 0.804 & 0.016 \\
+dummy\_eval\_1 & 0.098 & 0.742 \\
+dummy\_eval\_2 & 0.035 & 0.290 \\
+human\_eval\_1 & 0.337 & 0.078 \\
+human\_eval\_2 & 0.338 & 0.059 \\ \hline
+\end{tabular}
+\end{table}
+
+
+\subsection{Additional Controlled Experiment on Confounding Factors}
+\label{appsubsec:confounding_appendix}
+Unlike the semi-synthetic perturbations of Section~\ref{subsec:exp_robustness}, this experiment asks whether \SYSNAME{} separates the true quality factor from naturally arising confounders in a controlled setting. We add two dummy judges whose scores correlate directly with response length or with the presence of specific words. If \SYSNAME{} works as intended, the high-quality judges should align with the true quality factor $Q$ and the dummy judges with a distinct confounder.
+\paragraph{Setup.}
+We ran \textsc{CARE-SVD} on \textsc{FeedbackQA} with 14 judges: 10 LLM judges, 2 programmatic ``dummy'' judges (length/keyword-sensitive), and 2 human annotators. Factor loadings are reported in Table~\ref{tab:confounding_appendix}.
+\paragraph{Results.}
+The observed loadings align with our hypothesis:
+\begin{itemize}[leftmargin=*,labelsep=0.5em,noitemsep,topsep=0pt,partopsep=0pt,parsep=0pt]
+\item \textbf{Factor~1 (true quality $Q$).} This factor exhibits \emph{broad, balanced loadings} across competent LLM judges and the two human judges, with much weaker loadings for the programmatic dummy judges. Within model families, larger models have higher loadings (e.g., Llama-3.1-8B $>$ Llama-3.2-3B $\approx$ Llama-3.2-1B), suggesting that $Q$ reflects underlying capability. Instruction-tuned models (Mistral-7B-Instruct, Phi-4-mini-instruct, Llama-3.1-8B-Instruct, Gemma-3-4B-it) also show above-median loadings, consistent with their alignment to human rubrics.
+\item \textbf{Factor~2 (length confounder).} This factor is dominated by a \emph{high, concentrated loading} on the length-sensitive dummy\_eval\_1, with a secondary loading on gemma-3-1b-it (0.59). In contrast, nearly all other judges—including both humans and stronger instruction-tuned models—have near-zero loadings. Such a one-sided, few-judge pattern is characteristic of a confounder rather than true quality.
+\end{itemize}
+% \paragraph{Automatic selection.} 
+% Although heuristics are interpretable, in practice we observe that the 
+% factor with the largest eigenvalue almost always corresponds to $Q$. 
+% When high-quality judges are in the majority, they dominate this direction, 
+% making the choice both automatic and objective. 
+% When low-quality judges dominate, aggregation offers limited benefit regardless. 
+
+\subsection{Ablation on Quality-Factor Selection in \SYSNAME{}-SVD}
+We validate the heuristic that selects the leading eigenvector as the quality factor in \SYSNAME{}-SVD.
+
+\paragraph{Setup.}
+We use the scoring-task setup of Table~\ref{tab:results_scoring}. Besides the default heuristic of choosing the first factor, we evaluate every recovered latent factor with a non-negligible eigenvalue ($>10^{-8}$). For each dataset we treat each factor in turn as the quality factor, build the corresponding aggregation rule, and report its test-set MAE, which shows how close the default choice comes to the best factor in hindsight.\footnote{The “best factor” uses the test set for selection and is therefore optimistic; the goal is diagnostic rather than a deployable selection rule.}
+
+\renewcommand{\arraystretch}{0.9}
+\begin{table*}[t!]
+\caption{Aggregation performance across different scoring datasets, measured by MAE ($\downarrow$; mean $\pm$ std).}
+\vspace{-8pt}
+\label{tab:heuristic_validation}
+\centering
+\small
+\begin{tabular*}{0.98\textwidth}{@{\extracolsep{\fill}}lcccccc}
+\toprule
+& \textbf{ASSET} & \textbf{FeedbackQA} & \textbf{Review-5K} & \textbf{Summarize} & \textbf{UltraFeedback} & \textbf{Yelp} \\
+\midrule
+\textbf{1st Factor} &
+$\mathbf{27.148 \pm 0.133}$ &
+$\mathbf{0.753 \pm 0.003}$ &
+$\mathbf{1.950 \pm 0.006}$ &
+$\mathbf{1.325 \pm 0.003}$ &
+$\mathbf{0.622 \pm 0.006}$ &
+$\mathbf{0.694 \pm 0.005}$ \\
+2nd Factor &
+$31.757 \pm 0.100$ &
+-- &
+$2.222 \pm 0.007$ &
+-- &
+$0.781 \pm 0.045$ &
+$1.067 \pm 0.062$ \\
+3rd Factor &
+$32.399 \pm 0.159$ &
+-- &
+$3.115 \pm 0.006$ &
+-- &
+$0.939 \pm 0.010$ &
+$0.955 \pm 0.023$ \\
+4th Factor &
+$30.529 \pm 0.144$ &
+-- &
+$2.667 \pm 0.004$ &
+-- &
+$0.996 \pm 0.005$ &
+$1.125 \pm 0.012$ \\
+5th Factor &
+$31.807 \pm 0.170$ &
+-- &
+$3.369 \pm 0.004$ &
+-- &
+$1.040 \pm 0.062$ &
+$1.099 \pm 0.003$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\paragraph{Results.}
+Table~\ref{tab:heuristic_validation} shows that the leading factor gives the best MAE among all recovered factors, supporting the top eigenvector as the default quality direction in \SYSNAME{}-SVD. On datasets where the higher-order factors are effectively negligible, such as FeedbackQA and Summarize, alternative factors are not meaningfully recoverable and the benefit of \SYSNAME{}-SVD is correspondingly limited.
+
+\subsection{Synthetic Experiments with Latent Confounding Factor}
+We evaluate the robustness of \SYSNAME{} under latent confounding in two synthetic regimes with increasing confounder strength.
+The first is a \emph{second-order-sufficient} regime, where the dominant shared second-order structure remains aligned with the true-quality factor $Q$, so both CARE-SVD and CARE-Tensor remain robust as confounding increases.
+The second is a \emph{second-order-insufficient} regime, where pairwise structure is dominated by a confounder $C$ (with $C\perp Q$), causing spectral recovery to degrade toward chance, while multi-view third-order moments remain identifiable.
+Across both regimes, \SYSNAME{} degrades substantially more gracefully than standard aggregation baselines as confounding strengthens.
+
+\begin{figure*}[t!]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/synthetic_case1_both_work_well.pdf}
+  \caption{\textbf{Second-order-sufficient.} CARE-SVD and CARE-Tensor remain robust as confounding increases, while baselines collapse.}
+  \label{fig:synthetic_second_order_sufficient}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/synthetic_case2_caresvd_degrades_caret_works.pdf}
+  \caption{\textbf{Second-order-insufficient.} Baselines and CARE-SVD degrade toward chance, while CARE-Tensor remains robust.}
+  \label{fig:synthetic_second_order_insufficient}
+\end{subfigure}
+\caption{\textbf{Two synthetic regimes under latent confounding.}
+(a) In a second-order-sufficient regime, both CARE-SVD and CARE-Tensor remain accurate across the confounder-strength sweep,
+whereas standard baselines (AVG, MV, WS, UWS) deteriorate sharply at high confounding.
+(b) In a second-order-insufficient regime where $C\perp Q$ and second-order structure is confounder-dominated, baselines and CARE-SVD approach chance as confounding increases,
+while CARE-Tensor remains accurate by exploiting identifiable three-view third-order cross-moments.}
+\label{fig:synthetic_two_regimes}
+\end{figure*}
+
+\paragraph{Second-order-sufficient regime.}\mbox{}\\
+\textbf{Setup.}
+We synthesize a binary true-quality label $Q$ and a binary confounder $C$, evaluated by five simulated judges under a Gaussian mixture model.
+Each view has a $4\times 5$ conditional-mean table over the four $(C,Q)$ states. One view is primarily $Q$-driven, while the other two encode strong but oppositely signed confounder effects.
+We vary confounder strength $g\in[0,1]$ via linear interpolation:
+\[
+\tilde{\mu}_{(1,q)}(g) := \mu_{(0,q)} + g\big(\mu_{(1,q)}-\mu_{(0,q)}\big),\qquad q\in\{0,1\},
+\]
+where $g=0$ removes the confounder and $g=1$ restores its full effect.
+We generate $50{,}000$ i.i.d.\ samples by sampling $(C,Q)$ with probabilities $(0.2,0.3,0.3,0.2)$, drawing each view from $\mathcal{N}(\mu_{(C,Q)},0.01I)$, and concatenating the three views.
+Across 10 random seeds, we sweep $g\in\{0.0,0.05,\ldots,1.0\}$ and evaluate aggregation methods for recovering $Q$.
+
+\textbf{Results.}
+Figure~\ref{fig:synthetic_two_regimes}a shows that CARE-SVD and CARE-Tensor maintain high accuracy across the entire sweep,
+whereas baselines (AVG, MV, WS, UWS) degrade markedly as confounding strengthens.
+
+\paragraph{Second-order-insufficient regime.}\mbox{}\\
+\textbf{Setup.}
+We sample $(C,Q)$ uniformly with $C\perp Q$ (each state has probability $0.25$).
+Each sample has three views, each with $d=12$ continuous judge features (total dimension $36$), drawn from
+\[
+X^{(v)}\mid(C,Q)\sim \mathcal{N}\!\big(\mu^{(v)}_{(C,Q)},\,0.01I\big),\qquad v\in\{1,2,3\}.
+\]
+Within each view, the first $q_{\text{only}}=3$ features are $Q$-only, the next $c_{\text{only}}=8$ are $C$-only, and the remaining feature depends on both.
+We sweep a confounder strength $c\in[0,1]$ by scaling only the confounder-dependent mean shifts:
+\[
+\tilde{\mu}^{(v)}_{(1,q)}(c) := \mu^{(v)}_{(0,q)} + c\big(\mu^{(v)}_{(1,q)}-\mu^{(v)}_{(0,q)}\big),\qquad q\in\{0,1\}.
+\]
+Since most features are $C$-only, increasing $c$ aligns the dominant second-order structure with $C$, making CARE-SVD's leading low-rank direction uninformative about $Q$.
+In contrast, CARE-Tensor remains identifiable from three-view third-order cross-moments; we map recovered components to $Q$ using a small validation split (and use oracle tri-view grouping plus cross-view alignment to isolate the tensor step).
+For each seed, we sample $3{,}000$ examples and evaluate methods over $c\in\{0.0,0.1,\ldots,1.0\}$ We report mean $\pm$ standard deviation over 25 seeds.
+
+\textbf{Results.}
+Figure~\ref{fig:synthetic_two_regimes}b shows that as confounding strengthens, baselines and CARE-SVD degrade toward chance accuracy,
+while CARE-Tensor remains robust across the sweep.
+
+% \subsection{Synthetic Experiment with Controlled Confounder Strength}
+% We evaluate the robustness of CARE-SVD and CARE-Tensor to confounding effects by systematically varying the strength of a latent confounder.
+
+% \paragraph{Setup.}
+% We synthesize a binary true-quality label $Q$ and a binary confounder $C$, evaluated by five simulated judges under a Gaussian mixture model.
+% Each judge’s conditional mean is defined over the four $(Q, C)$ combinations, forming a $4\times5$ mean table. One view is primarily quality-driven, while the other two encode strong but oppositely signed confounder effects.
+% To control the confounder’s influence, we interpolate the conditional means linearly with a confounder strength $g \in [0, 1]$:
+
+% \[
+% \tilde{\mu}_{(1, q)} := \mu_{(0, q)} + g \big( \mu_{(1, q)} - \mu_{(0, q)} \big),
+% \]
+
+% where $g=0$ removes the confounder and $g=1$ restores its full effect.
+% We then generate 50{,}000 i.i.d. samples by (i) sampling $(C, Q)$ with probabilities $(0.2, 0.3, 0.3, 0.2)$, (ii) drawing each view from a Gaussian $\mathcal{N}(\mu_{(C,Q)}, 0.01I)$, and (iii) concatenating the three views.
+% For each of 10 random seeds, we sweep $g \in \{0.0, 0.05, \ldots, 1.0\}$ and evaluate aggregation methods that aim to recover $Q$ from judge outputs, reporting the mean and standard deviation across seeds.
+
+% \begin{figure}[t!]
+% \centering
+% \includegraphics[width=0.45\textwidth]{figures/synthetic_case1_both_work_well.pdf}
+% \caption{Synthetic experiment varying the confounder strength. CARE-SVD and CARE-Tensor remain stable as the confounder increases, while other methods degrade significantly beyond $g\approx 0.6$.}
+% \label{fig:synthetic_confounder_strength}
+% \end{figure}
+
+% \paragraph{Results.}
+% Figure~\ref{fig:synthetic_confounder_strength} shows that both CARE-SVD and CARE-Tensor maintain high accuracy even as confounder strength increases, whereas traditional aggregation methods (AVG, MV, WS, UWS) collapse around $g\ge0.6$. This demonstrates CARE’s robustness to latent confounding effects in judgement aggregation.
+
+% \subsection{Synthetic Experiment Where CARE-SVD Degrades but CARE-Tensor Remains Accurate}
+% We next construct a synthetic regime where confounding dominates second-order statistics, causing CARE-SVD to degrade with increasing confounder strength, while CARE-Tensor remains stable.
+
+% \paragraph{Setup.}
+% We generate a binary true-quality label $Q\in\{0,1\}$ and a binary confounder $C\in\{0,1\}$ with $C \perp Q$ by sampling $(C,Q)$ uniformly, i.e., $p(C,Q)=0.25$ for each of the four states.
+% Each sample consists of three views, each containing $g=12$ continuous judge features (total dimension $36$), drawn from a Gaussian mixture indexed by $(C,Q)$:
+% \[
+% X^{(v)} \mid (C,Q) \sim \mathcal{N}\!\big(\mu^{(v)}_{(C,Q)},\, 0.01 I\big), \qquad v\in\{1,2,3\}.
+% \]
+% Within each view, we impose a structured dependency pattern: the first $q_{\text{only}}=3$ features are \emph{$Q$-only} (independent of $C$), the next $c_{\text{only}}=8$ are \emph{$C$-only} (independent of $Q$), and the remaining feature depends on both ($g-q_{\text{only}}-c_{\text{only}}=1$). We draw well-conditioned base mean tables (ensuring the tri-view mean factors are full-rank), and then sweep the confounder strength $c\in[0,1]$ by scaling only the confounder-dependent mean differences:
+% \[
+% \tilde{\mu}^{(v)}_{(1,q)}(c) := \mu^{(v)}_{(0,q)} + c\big(\mu^{(v)}_{(1,q)}-\mu^{(v)}_{(0,q)}\big), \qquad q\in\{0,1\}.
+% \]
+% For each seed, we sample $3{,}000$ i.i.d.\ examples and evaluate aggregation methods that aim to recover $Q$ from the concatenated judge outputs. We report mean $\pm$ standard deviation across 10 seeds over $c\in\{0.0,0.1,\ldots,1.0\}$.
+
+% \paragraph{Why CARE-SVD is expected to fail.}
+% CARE-SVD relies only on \emph{second-order} information: it performs a sparse+low-rank decomposition based on the empirical correlation/precision structure and then uses the \emph{leading eigen-direction} of the low-rank term as the aggregation direction (implicitly assuming a single dominant latent factor corresponds to $Q$).
+% In this synthetic regime there are two global latent sources, $Q$ and $C$, and we intentionally make most features $C$-dominated.
+% As $c$ increases, the low-rank second-order structure is increasingly governed by $C$, so the leading low-rank eigen-direction aligns with $C$ (or, more generally, an arbitrary rotation within the $\mathrm{span}\{Q,C\}$ subspace). Since $C \perp Q$, this direction becomes uninformative for predicting $Q$, and CARE-SVD degrades toward chance as confounding strengthens.
+
+% \paragraph{Why CARE-Tensor is expected to succeed.}
+% CARE-Tensor exploits three conditionally independent views and \emph{third-order} cross-moments. Under the multi-view mixture model, the (whitened) third-order moment tensor factors as a sum of rank-1 outer products over the latent components (here, the four $(C,Q)$ states), and under standard conditioning/Kruskal-type assumptions this CP decomposition is identifiable up to permutation and scaling.
+% These higher-order moments break the rotational ambiguity that limits second-order methods when multiple latent factors are present. Consequently, even when pairwise correlations are dominated by confounding, CARE-Tensor can still separate the mixture components; we then map recovered components to $Q$ using a small validation split (and we use oracle tri-view grouping plus cross-view component alignment to isolate the tensor step from grouping errors).
+
+% \paragraph{Results.}
+% As $c$ increases, simple baselines (AVG, MV, WS, UWS) become increasingly confounder-dominated and approach chance accuracy because $C \perp Q$ by construction. CARE-SVD likewise degrades with confounder strength for the reasons above. In contrast, CARE-Tensor remains accurate across the sweep, consistent with multi-view tensor moments recovering the latent mixture structure even when second-order statistics are confounded.
+
+% \begin{figure}[t!]
+% \centering
+% \includegraphics[width=0.45\textwidth]{figures/synthetic_case2_caresvd_degrades_caret_works.pdf}
+% \caption{Case 2 synthetic experiment. As confounder strength increases, CARE-SVD and standard aggregation baselines degrade, while CARE-Tensor remains stable.}
+% \label{fig:synthetic_case2}
+% \end{figure}
+
+
+
+\begin{figure}[h!]
+    \centering
+    \subfloat[Random Partitioning]{{\includegraphics[width=0.45\textwidth]{figures/random_partition.png}}}%
+    \hfill
+    \subfloat[Graph-aware Partitioning]{{\includegraphics[width=0.45\textwidth]{figures/graph_aware_partition.png}}}%
+    \caption{Random Partitioning vs. Graph Aware Partitioning. A random partitioning (a) leaves cross-view edges that violate the independence
+  assumptions of tensor methods, whereas the graph-aware partitioning (b) considers
+  cross-view edges and restores the required separation.}
+    \label{fig:partitioning}
+\end{figure}
+
+
+\subsection{Synthetic Experiment on Graph-Aware Tensor Decomposition}
+Tensor decomposition relies on a multi-view assumption: the judge groups (views) should be (approximately) conditionally independent given the latent variables.
+When judges exhibit conditional dependencies, a naive (random) split of judges into views can create many cross-view edges, violating this assumption and degrading tensor recovery.
+A key component of \SYSNAME{}-Tensor is to form views \emph{using} the learned dependency structure, so as to minimize cross-view interactions. In this experiment, we evaluate whether this graph-aware view formation improves estimation accuracy.
+
+\paragraph{Setup.}
+We simulated $n=10{,}000$ items scored by $p=12$ judges and partitioned the judges into three views of four judges each.
+To induce conditional dependencies, we planted within-view edges of strength $0.3$ at $40\%$ density (and no edges across the true views).
+We compared two view-formation strategies over ten random seeds (Figure~\ref{fig:partitioning}):
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Random partitioning:} assign judges to views uniformly at random, ignoring the dependency structure.
+    \item \textbf{Graph-aware partitioning:} assign judges to views to minimize cross-block edges in the empirical precision matrix, aligning views with the learned conditional dependency structure.
+\end{itemize}
+Performance is measured by the $\ell_2$ error in recovering latent component means, i.e., $\ltronorm{\mu_{qc}-\hat{\mu}_{qc}}$.
+
+\paragraph{Results.}
+As shown in Figure~\ref{fig:grouping_error}, graph-aware partitioning reduces reconstruction error by more than an order of magnitude compared to random partitioning.
+This shows that \textbf{respecting judge dependencies during view formation is critical for accurate tensor recovery}, validating graph-aware view formation as a key component of \SYSNAME{}-Tensor.
+
+
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=0.45\textwidth]{figures/grouping_error.pdf}
+  \caption{\(\ell_{2}\) reconstruction error (mean \(\pm\) SD) for random vs.\ graph-aware grouping.}
+  \label{fig:grouping_error}
+\end{figure}
+
+% \subsection{Synthetic Experiment on Graph-Aware Tensor Decomposition}
+% When judges exhibit conditional dependencies, naively partitioning them into views violates the independence assumptions required by tensor decomposition.  
+% We hypothesize that partitioning judges via a graph-aware procedure that respects dependency structure yields substantially better estimation than random partitioning.
+
+% \paragraph{Setup.}
+% We simulated 10{,}000 items scored by \(p = 12\) judges, partitioned into three views of four judges each.  
+% To induce conditional dependencies, we planted edges of strength \(0.3\) within each true view at 40\% density.
+% Figure~\ref{fig:partitioning} illustrates the two partitioning strategies considered.  
+% Under \textbf{random partitioning}, judges are assigned to views without regard to the dependency structure, leaving substantial cross-view edges that violate the conditional independence assumptions required by tensor decomposition.  
+% In contrast, \textbf{graph-aware partitioning} assigns judges to views so as to minimize cross-block edges in the empirical precision matrix, aligning views with the learned dependency structure and restoring the required separation.
+
+% We compared these two grouping strategies across ten random seeds:
+% \begin{itemize}[leftmargin=*]
+%   \item \textbf{Random}: assign judges to views uniformly at random;
+%   \item \textbf{Graph-Aware}: assign views to minimize cross-block edges in the empirical precision matrix.
+% \end{itemize}
+% Performance was measured by the \(\ell_{2}\) error in recovering the latent component means, i.e.\ $\ltronorm{\mu_{qc}-\hat{\mu}_{qc}}$.
+
+
+% \paragraph{Results.}
+
+% \begin{wrapfigure}{r}{0.48\textwidth}
+%   \centering
+%   \includegraphics[width=\linewidth]{figures/grouping_error.pdf}
+%   \caption{\(\ell_{2}\) reconstruction error (mean \(\pm\) SD) for random vs.\ graph-aware grouping.}
+%   \label{fig:grouping_error}
+% \end{wrapfigure}
+% \vspace{-10pt}
+
+% As shown in Figure~\ref{fig:grouping_error}, graph-aware grouping dramatically reduces reconstruction error—by more than an order of magnitude—compared to random grouping.  
+% This confirms the importance of respecting dependency structure during view formation and underscores the advantage of \SYSNAME, which integrates graph structure directly into the tensor decomposition procedure.
+
+
+% \subsection{Additional Experiment Results}
+% \noindent \textbf{Importance of Graph‐Aware Group Selection} 
+% In this experiment, we demonstrate that when judges exhibit conditional dependencies, randomly partitioning them into views violates the independence assumptions of our tensor‐decomposition method and degrades performance. By contrast, selecting groups to minimize cross‐block dependencies via our graph‐aware procedure preserves these assumptions and yields reliable results.
+
+% We generated 10,000 samples with 12 judges arranged in three four-judge views and planted cross-judge dependencies by drawing a covariance matrix with 40\% random edges of strength 0.3 within each view. Then apply our tensor‐decomposition pipeline under two grouping strategies: random assignment and graph‐based grouping. We measure the \(\ell_{2}\) error in recovering component means and the accuracy of latent‐quality classification across multiple trials.
+
+% Running across 10 different random seeds, our results show that random grouping leads to substantially higher recovery error ($\boldsymbol{10.7 \pm 11.7}$), whereas graph‐aware grouping achieves low estimation error ($\boldsymbol{0.56 \pm 0.37}$). Moreover, the performance gap increases with stronger cross‐block dependencies, underscoring the importance of respecting the underlying precision‐matrix structure when forming views.

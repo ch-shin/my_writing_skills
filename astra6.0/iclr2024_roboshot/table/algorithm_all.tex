@@ -1,0 +1,43 @@
+\begin{minipage}{0.48\textwidth}
+
+\small
+\begin{algorithm}[H]
+        \caption{\textsc{$\SYSNAME$}} \label{alg:roboshot}
+	\begin{algorithmic}[1]
+		\STATE \textbf{Parameters:}
+        Input embedding $x$, class embeddings $c^0, c^1$, harmful insight representations $v^1,\ldots, v^{S}$, helpful insight representations $u^1,\ldots, u^{R}$\\
+            \FOR{$j \in \{1,2,\ldots, S\}$}
+            \STATE Remove harmful insight $v^j$: set $x \leftarrow x-{\ip{x}{v^j}}/{\ip{v^j}{v^j}}v^j$
+            \STATE Renormalize $x=x/\norm{x}$
+            \ENDFOR
+
+            \FOR{$k \in \{1,2,\ldots, R\}$}
+            \STATE Amplify helpful insight $u_k$: set $x \leftarrow x+{\ip{x}{u^k}}/{\ip{u^k}{u^k}}u^k$
+
+            \ENDFOR         
+            \STATE $\hat{y}= \mathbbm{1}\{x^T c^0 < x^Tc^1\}$ 
+            \STATE \textbf{Returns:} Robustified zero-shot prediction $\hat{y}$
+	\end{algorithmic} 
+\end{algorithm}
+
+\end{minipage}
+% \hfill
+\begin{minipage}{0.48\textwidth}
+
+\small
+\begin{algorithm}[H]
+        \caption{Label-free adaptation} \label{alg:lff}
+	\begin{algorithmic}[1]
+		\STATE \textbf{Parameters:}
+        Input embedding matrix $X$, $\SYSNAME$ projected embedding matrix $X_R$, spurious insight representations $v$, useful insights representations $u$, class embeddings $c^0, c^1$, epoch number $e$
+            \STATE Initialize $\Pi = X_{R}X^{\dagger}$
+            \FOR{epoch in $1,2,\ldots, e$}
+            \STATE $\Pi_{i+1} \leftarrow \argmin_{\Pi} \E_{x}[\mathcal{L}_{LFF}(\Pi_i x, u, v)] $ (Equation \ref{eq:lff_equation})
+            \ENDFOR
+            \STATE $\Pi \leftarrow BestValidation(\Pi_1,\cdots,\Pi_e) $
+            \STATE $\hat{y}= \mathbbm{1}\{\Pi x ^T c^0 < \Pi x^Tc^1\}$ 
+            \STATE \textbf{Returns:} Robustified zero-shot prediction $\hat{y}$
+	\end{algorithmic} 
+\end{algorithm}
+
+\end{minipage}

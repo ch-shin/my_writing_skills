@@ -1,0 +1,57 @@
+{
+  "engine": "latexmk -pdf (pdfLaTeX + BibTeX)",
+  "all_builds_successful": true,
+  "unresolved_references": 0,
+  "unresolved_citations": 0,
+  "duplicate_label_warnings": 0,
+  "papers": [
+    {
+      "paper": "iclr2022_uws",
+      "pdf": "iclr2022_uws/uws_revised.pdf",
+      "pages": 33,
+      "bytes": 3019931,
+      "sha256": "553d0ea73c0f04ebfe97e800f3220dbbd9d520f1e468c7a9ecf539b8bfd908da",
+      "overfull_hbox_warnings": 2
+    },
+    {
+      "paper": "iclr2024_roboshot",
+      "pdf": "iclr2024_roboshot/roboshot_revised.pdf",
+      "pages": 33,
+      "bytes": 1600136,
+      "sha256": "28b84cad31950418375f7c5b063c0c275154039cb3c497830bebbdb50392d58e",
+      "overfull_hbox_warnings": 17
+    },
+    {
+      "paper": "iclr2025_datacentric_w2s",
+      "pdf": "iclr2025_datacentric_w2s/datacentric_w2s_revised.pdf",
+      "pages": 39,
+      "bytes": 951261,
+      "sha256": "6f7bd58b04035b01499bb6bad83b6af03875a8be0610b82c55c3889eb3903ce8",
+      "overfull_hbox_warnings": 4
+    },
+    {
+      "paper": "icml26_CARE",
+      "pdf": "icml26_CARE/care_revised.pdf",
+      "pages": 37,
+      "bytes": 1695156,
+      "sha256": "3a96dbf46040b3e3e46fca8792df074f825a8e5715f900a41db1515bb732748c",
+      "overfull_hbox_warnings": 3
+    },
+    {
+      "paper": "neurips2023_sbm",
+      "pdf": "neurips2023_sbm/sbm_revised.pdf",
+      "pages": 42,
+      "bytes": 1317816,
+      "sha256": "3f288139d54a20f3a61d2d6d7782c72e60c5b0b0dc827267eb975c418ebc907c",
+      "overfull_hbox_warnings": 6
+    },
+    {
+      "paper": "neurips2024_otter",
+      "pdf": "neurips2024_otter/otter_revised.pdf",
+      "pages": 38,
+      "bytes": 1039398,
+      "sha256": "f2dbcfd0cb664ebcc10d511864217966452f3798c35d5f9d3edd218b5aa0270f",
+      "overfull_hbox_warnings": 3
+    }
+  ]
+}

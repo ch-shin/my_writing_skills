@@ -1,0 +1,391 @@
+\section{Theory details}\label{appsec:theory_details}
+\subsection{Proof of Theorem \ref{thm:classification_as_ot}}
+\begin{proof}
+%The proof can be easily done using the optimality.
+Suppose $\hat{y}^{OT}_i \neq \hat{y}^{ZS}_i$ for some $i \in [n]$. It implies $\sum_{i=1}^n -\log P_\theta(Y=\hat{y}^{OT}_i|X=x_i) < \sum_{i=1}^n -\log P_\theta(Y=\hat{y}^{ZS}_i|X=x_i)$. However, this is a contradiction since, for any $i \in [n]$,  $\hat{y}^{ZS}_i = \arg \max_{j \in [K]} P_\theta(Y=j|X=x_i)$, thus $-\log P_\theta(Y=\hat{y}^{ZS}_i|X=x_i) \leq  -\log P_\theta(Y=j|X=x_i)$ for all $j \in [K]$, which results in $\hat{y}^{OT}_i = \hat{y}^{ZS}_i$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:label_shift_invariance}}
+To prove Theorem \ref{thm:label_shift_invariance}, we first establish an invariance property of optimal transport.
+\begin{theorem}\label{thm:invariant_col_perturb}
+Suppose $\pi^* = \arg\min_{\gamma \in \Pi(\mu, \nu)}\ip{\gamma}{C}$ and $E$ is a columnwise perturbation, i.e.,
+\[E=\begin{bmatrix}
+\epsilon_1\mathbf{1} & \epsilon_2\mathbf{1} & \cdots \epsilon_K\mathbf{1}
+\end{bmatrix}
+,\]
+ where $\mathbf{1}$ denotes n dimensional vectors and $\epsilon_1, \ldots, \epsilon_K$ are constants. For the perturbed cost matrix $\tilde{C}=C+E$, $\pi^*$ is also an optimal transport map with respect to the cost matrix $\tilde{C}$.
+\end{theorem}
+
+
+\begin{proof}
+By the optimality condition, we have
+\[\sum_{i,j} \pi_{ij}^* C_{ij} \leq \sum_{i,j} \pi_{ij} C_{ij}\]
+for any $\pi \in \Pi(\mu, \nu)$. Then,
+\[\sum_{i,j} \pi_{ij}^* C_{ij} + \sum_{j=1}^K \nu_j \epsilon_j  \leq \sum_{i,j} \pi_{ij} C_{ij} + \sum_{j=1}^K \nu_j \epsilon_j,\] which is 
+\[\sum_{i,j} \pi_{ij}^* C_{ij} + \sum_{j=1}^K \sum_{i=1}^n \pi^*_{ij} \epsilon_j  \leq \sum_{i,j} \pi_{ij} C_{ij} + \sum_{j=1}^K \sum_{i=1}^n \pi_{ij} \epsilon_j.\]
+ Thus, 
+\[\sum_{i,j} \pi_{ij}^* \tilde{C}_{ij} \leq \sum_{i,j} \pi_{ij} \tilde{C}_{ij}.\]
+\end{proof}
+
+
+The same argument applies to row-wise perturbations, yielding the following corollary. 
+\begin{corollary}\label{cor:invariance_ot}
+Suppose $\pi^* = \arg\min_{\gamma \in \Pi(\mu, \nu)}\ip{\gamma}{C}$, $E$ is a columnwise perturbation and $F$ is a row-wise perturbation, such that
+\[E=\begin{bmatrix}
+\epsilon_1\mathbf{1} & \epsilon_2\mathbf{1} & \cdots \epsilon_K\mathbf{1}
+\end{bmatrix},
+\]
+\[F=\begin{bmatrix}
+\eta_1\mathbf{1}^T \\
+\eta_2\mathbf{1}^T \\
+\cdots \\
+\eta_K\mathbf{1}^T
+\end{bmatrix},
+\]
+where $\mathbf{1}$ denotes $n$ dimensional vectors with 1s, and $\epsilon_1, \ldots, \epsilon_K, \eta_1, \ldots, \eta_{K}$ are constants. Suppose the perturbed cost matrix is defined as $\tilde{C}=C+E+F$, then $\pi^*$ is also an optimal transport map with respect to the perturbed cost matrix $\tilde{C}$.
+\end{corollary}
+
+Now we provide the proof of Theorem \ref{thm:label_shift_invariance}.
+\begin{proof}
+Given \[C_{ij}=-\log P_\theta(Y=j|X=x_i)=-\log P_s(Y=j|X=x_i),\] the posteriors in the target distribution can be defined as $C^*_{ij}=-\log P_t(Y=j|X=x_i)$. From \[P_t(Y=j|X=x_i) = P_s(Y=j|X=x_i)\frac{P_s(X=x_i)P_t(Y=j)}{P_t(X=x_i)P_s(Y=j)},\]
+we can see that
+\begin{align*}
+C^*_{ij} &=-\log P_t(Y=j|X=x_i) \\
+               &=-\log P_s(Y=j|X=x_i)\frac{P_s(X=x_i)P_t(Y=j)}{P_t(X=x_i)P_s(Y=j)} \\
+               &= -\log P_s(Y=j|X=x_i) + \log P_s(Y=j) \\
+               &\quad- \log P_t(Y=j) - \log P_s(X=x_i) + \log P_t(X=x_i)\\
+               &= C_{ij} + E_{\cdot j} + F_{i \cdot}
+\end{align*}
+where $E_{\cdot j} =\log P_s(Y=j) - \log P_t(Y=j)$, $F_{i \cdot } = -\log P_s(X=x_i) + \log P_t(X=x_i)$. And, assuming $\nu_j=\frac{1}{n}\sum_{i=1}^n\mathbbm{1}[\hat{y}^{*}_i=j]$, where $\hat{y}^{*}$ is the Bayes classifier prediction such that
+\begin{align*}
+\hat{y}^{*}_i &=\arg\max_{j \in [K]}P_t(Y=j|X=x_i)\\
+              &=\arg\min_{j \in [K]}-\log P_t(Y=j|X=x_i).
+\end{align*}
+Then, optimal transport solution \[\pi^* = \arg\min_{\gamma \in \Pi(\mu, \nu)}\ip{\gamma}{C^*}\] leads to Bayes classifier predictions by Theorem \ref{thm:classification_as_ot}.
+
+Finally, by Corollary \ref{cor:invariance_ot}, we have \[\pi^* =\arg\min_{\gamma \in \Pi(\mu, \nu)}\ip{\gamma}{C^*}=\arg\min_{\gamma \in \Pi(\mu, \nu)}\ip{\gamma}{C}.\]
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:perturbation_bound}}
+The proof of Theorem \ref{thm:perturbation_bound} relies on the following result of \cite{robinson1973bounds}.
+
+\begin{lemma}[\cite{robinson1973bounds}, Corollary 3.1.]\label{thm:imported} Let the primal linear programming problem be \[\min_{z}\{p^Tz|Gz \geqslant g, z \geqslant 0\}\] and its dual be \[\max_w\{w^Tg | w^TG \leqslant p^T, w \geqslant 0\}.\] Let $\bar{z}, \bar{w}$ be the primal, dual solution. And, let the perturbed primal linear programming problem be \[\min_z\{\hat{p}^Tz|\hat{G}z \geqslant \hat{g}, z \geqslant 0\}\] and its dual be \[\max_w\{w^T\hat{g} | w^T\hat{G} \leqslant \hat{p}^T, w \geqslant 0\}.\] Let $\hat{z}, \hat{w}$ be the corresponding primal, dual solution.
+
+% And, define \[ A:=\begin{bmatrix}
+% -G & 0 \\
+% 0 & G^T \\
+% -I & 0 \\
+% 0 & -I \\
+% \end{bmatrix}, b:=\begin{bmatrix}
+% -g \\
+% p \\
+% 0 \\
+% 0 \\
+% \end{bmatrix}, D:=\begin{bmatrix}p^T & -g^T \end{bmatrix}, d:=[0] \]
+Suppose that the primal and dual problems are solvable. Then,
+\[\begin{Vmatrix}
+\begin{pmatrix}
+\bar{z} \\
+\bar{w} 
+\end{pmatrix} - \begin{pmatrix}
+\hat{z} \\
+\hat{w}
+\end{pmatrix}
+
+\end{Vmatrix}_{2}
+\leq
+\kappa
+\begin{Vmatrix}
+[(G-\hat{G})\hat{z}-(g-\hat{g})]^- \\
+[(G-\hat{G})^T\hat{w}-(p-\hat{p})]^+ \\
+(p-\hat{p})\hat{z} - (g-\hat{g})\hat{w}
+\end{Vmatrix}_p,
+\] where $1 \leq p \leq \infty$ and $\kappa$ is the Hoffmann constant determined by $p, G, g$. \cite{hoffman1952approximate}.
+
+% Explain hoffmann constant separately.
+% \begin{align*}
+% \kappa_{\beta \gamma}(A,D):=\max\{&\mu_{\beta \gamma}(\begin{bmatrix}
+% I_N & 0 \\
+% -I & 0 
+% \end{bmatrix}
+% , \begin{bmatrix}
+% A^T & C^T
+% \end{bmatrix})|\\
+% & N \subset \{1, \ldots, m\}\}
+% \end{align*}
+% \begin{align*}
+% \mu_{\beta \gamma}(A,C):=\sup \{\min\{\norm{x}_\beta|Ax \geqslant b, Cx=d\}|\\\norm{(b,d)}_{\gamma}\geqslant 1, (b,d) \in F\}
+% \end{align*}
+% , $\norm{}_{\beta}, \norm{}_{\gamma}$ are arbitrary norms
+\end{lemma}
+
+This Lemma provides a bound for error in the solution of the perturbed linear program. Since discrete optimal transport can be translated to standard linear program, we obtain Theorem \ref{thm:perturbation_bound} by plugging in the definitions.
+
+\paragraph{Proof of Theorem \ref{thm:perturbation_bound}} A discrete optimal transport problem \[\min \left\{\sum_{i,j}C_{i,j}\pi_{i,j}| \pi \mathbf{1}=\mu, \pi^T \mathbf{1}=\nu, \pi_{ij} \geq 0\right\}\] can be written as a linear program
+\[\min\{p^Tz|Gz \geqslant g, z \geqslant 0\},\] where $p=vec(C)$, $z=vec(\pi), H=\begin{bmatrix}
+\mathbf{1}_n^T \otimes \mathbbm{I}_K \\
+\mathbbm{I}_n \otimes \mathbf{1}_K^T \\
+\end{bmatrix}, G=\begin{bmatrix}
+    H \\
+    -H
+\end{bmatrix}, g=\begin{bmatrix}
+    \mu \\
+    \nu \\
+    -\mu \\
+    -\nu
+\end{bmatrix}$. Note that the equality constraints are converted to stacked inequalities. We have noisy cost matrix and label distribution in our setting, which leads to the perturbation on cost matrix $C$ and $\nu$ such that the perturbed cost matrix is $\hat{C} = C+\Delta_C$, the perturbed label distribution $\hat{\nu}=\nu + \Delta_{\nu}$, such that $\hat{g} = g+\Delta_g$ where $\Delta_g=\begin{bmatrix}
+    0 \\
+    \hat{\nu}-\nu \\
+    0 \\
+    -\hat{\nu}+\nu
+\end{bmatrix}
+$. Since there is no perturbation to the constraint matrix $G$, $\hat{G}=G$. Substituting these terms into Lemma \ref{thm:imported} gives
+
+\begin{align*}
+\begin{Vmatrix}
+\begin{pmatrix}
+\bar{z} \\
+\bar{w} 
+\end{pmatrix} - \begin{pmatrix}
+\hat{z} \\
+\hat{w}
+\end{pmatrix}
+\end{Vmatrix}_{2}
+&\leq
+\kappa
+\begin{Vmatrix}
+[(G-\hat{G})\hat{z}-(g-\hat{g})]_- \\
+[(G-\hat{G})^T\hat{w}-(p-\hat{p})]_+ \\
+(p-\hat{p})\hat{z} - (g-\hat{g})\hat{w}
+\end{Vmatrix}_2\\
+&=
+\kappa\begin{Vmatrix}
+[g-\hat{g}]_- \\
+[p-\hat{p}]_+ \\
+(p-\hat{p})\hat{z} - (g-\hat{g})\hat{w}
+\end{Vmatrix}_2\\
+&=
+\kappa\begin{Vmatrix}
+0 \\
+[\hat{\nu} - \nu]_-\\
+0 \\
+[\nu - \hat{\nu}]_-\\
+[p-\hat{p}]_+ \\
+p\hat{z} - g\hat{w}
+\end{Vmatrix}_2 \quad \because \text{ Optimality of }\hat{z},\hat{w} \text{ in the perturbed problem.}\\
+&=
+\kappa\begin{Vmatrix}
+[\hat{\nu} - \nu] \\
+[p-\hat{p}]_+ \\
+p\hat{z} - g\hat{w}
+\end{Vmatrix}_2
+% &\leq
+% \kappa\left(\norm{(\Delta_\nu)}_2+\norm{[vec(\Delta_C)]_+}_2+\norm{vec(C)^T vec(\hat{\pi}) - g^T \hat{w}}_2\right).
+\end{align*}
+Then, we have \[\begin{Vmatrix}
+\begin{pmatrix}
+\bar{z} \\
+\bar{w} 
+\end{pmatrix} - \begin{pmatrix}
+\hat{z} \\
+\hat{w}
+\end{pmatrix}
+\end{Vmatrix}_{2}^2\leq\kappa^2\begin{Vmatrix}
+[\hat{\nu} - \nu] \\
+[p-\hat{p}]_+ \\
+p\hat{z} - g\hat{w}
+\end{Vmatrix}_2^2.\]
+Then, \[\|\bar{z} -\hat{z}\|_2^2 \leq \kappa^2\begin{Vmatrix}
+[\hat{\nu} - \nu] \\
+[p-\hat{p}]_+ \\
+p\hat{z} - g\hat{w}
+\end{Vmatrix}_2^2-\|\bar{w}-\hat{w}\|_2^2\]
+Plugging in $\bar{z}=vec(\pi), \hat{z}=vec(\hat{\pi}), \Delta_\nu=\hat{\nu}-\nu, \Delta_C=\hat{C}-C$, and rearranging, we obtain \[ 
+\|\pi - \hat{\pi} \|_F^2 \leq \kappa^2
+    \left(\| \Delta_\nu \|_2^2 
+    + \|[\text{vec}(\Delta_C)]_+ \|_2^2 +\|\text{vec}(C)^T \text{vec}(\hat{\pi}) - g^T \hat{w} \|_2^2\right) - \|w-\hat{w}\|_2^2.\]
+% \begin{align*}
+% \begin{Vmatrix}
+% \begin{pmatrix}
+% \bar{z} \\
+% \bar{w} 
+% \end{pmatrix} - \begin{pmatrix}
+% \hat{z} \\
+% \hat{w}
+% \end{pmatrix}
+% \end{Vmatrix}_{2}
+% &\leq
+% \kappa
+% \begin{Vmatrix}
+% [(G-\hat{G})\hat{z}-(g-\hat{g})]^- \\
+% [(G-\hat{G})^T\hat{w}-(p-\hat{p})]^+ \\
+% (p-\hat{p})\hat{z} - (g-\hat{g})\hat{w}
+% \end{Vmatrix}_2\\
+% % &=\kappa
+% % \begin{Vmatrix}
+% % [(G-\hat{G})\hat{z}-(g-\hat{g})]^- \\
+% % [(G-\hat{G})^T\hat{w}-(p-\hat{p})]^+ \\
+% % (p-\hat{p})\hat{z} - (g-\hat{g})\hat{w}
+% % \end{Vmatrix}_2
+
+% \end{align*}
+% With Lemma \ref{thm:imported}, we first notice constraint matrix $G$ stays same for original and perturbed problem. Objective function vector $p$ corresponds to cost matrix $C$ and hence $p-\hat{p}=vec(-\Delta_C)$. Constraint vector $g$ corresponds to marginal distribution, for which we applied same notation in optimal transport problem. Hence, we immediately obtain Theorem \ref{thm:perturbation_bound} by plugging in the definitions. \shin{Reiterate the definitions and show full derivation}
+
+% Hoffman constant $\kappa$ in our problem is defined as follows. Let $G, g, p$ be defined as in the above proof, define\]
+We use the definition of the Hoffman constant $\kappa$ from \cite{robinson1973bounds}. Computing Hoffman constant or even bounding it has been a long-standing problem \cite{aze2002sensitivity,pena2021new,pena2024easily}. However, it has been shown that the Hoffman constant is a finite real number \cite{robinson1973bounds}, and specifically under our problem setup, it is independent of perturbations and depends only on the original optimization problem. This suggests the possibility to regularize the parameters $C, G, g$ in the original problem such that $\kappa$ does not depend on the dimensionality of cost matrix or target distribution. We leave further exploration of $\kappa$ in this context as future work.
+
+% Next, we show a bound for the dual solution of the optimal transport problem.
+% \begin{lemma}
+%     Suppose $w$ is the dual solution corresponds to the primal problem defined in Theorem \ref{thm:perturbation_bound}, then we have
+%     \[\|w\|_1 \leq \sum_{i}\min_j C_{i,j}+\sum_j \min_i C_{i,j}.\]
+% \end{lemma}
+% \begin{proof}
+%     Dual problem is defined as $max \{w^T g | w^T G \leq vec(C)^T, w\geq 0 \}$. Since 
+%     \[G=\begin{bmatrix}
+%     H \\
+%     -H
+% \end{bmatrix}, g=\begin{bmatrix}
+%     \mu \\
+%     \nu \\
+%     -\mu \\
+%     -\nu
+% \end{bmatrix}\]
+% We observe that suppose $w^*$ is optimal dual solution, then without loss of generality we can set last $n+k$ elements in $w$ to be 0 without breaking the constraint or changing the objective function value. And according to the constraint we have
+% $w_{[0:n+k]}^T H \leq vec(C)^T$, which suggests 
+% \[w_i+w_{n+j} \leq C_{i,j}, \forall i\in \{1,\ldots,n\}, j \in \{1, \ldots, K\}. \]
+% Hence 
+% \[\|w\|_1=\sum_{i=1}^{n+k}w_i =\sum_{i=1}^n w_i+\sum_{j=1}^k w_{n+j} \leq \sum_i \min_j C_{i,j}+\sum_j \min_i C_{i,j}.\]
+% And with similar idea we can bound $\|w\|_2 \leq \sqrt{\sum_i (\min_j C_{i,j})^2+\sum_j (\min_j C_{i,j})^2}$.
+
+% \end{proof}
+
+% \subsection{Proof of Corollary \ref{cor:prediction_acc_bound}}
+% \begin{proof}
+% We first show a lemma to connect optimal transport plan with prediction accuracy. Let $\pi$ and $\hat{\pi}$ be ground-truth and perturbed transport plan separately. Both transport plans are non-negative matrices of size $n\times K$, each row $i$ contains one $1/n$ at column $j$ and all other entries are zero, implying assigning the data point $i$ to class $j$. Denote such classification rule as $f_\pi$ and $f_{\hat{\pi}}$. By bounding $L_2$ error between the ground-truth and perturbed transport plan, we can infer the prediction accuracy of the perturbed transport plan as follows:
+% \begin{lemma}
+% If $\|vec(\pi)-vec(\hat{\pi})\|_2 \leq \epsilon$, then:
+% \begin{equation*}
+%     Acc(f_{\hat{\pi}}) = \sum_{i=1}^n \mathbf{1}[f_\pi(x_i)= f_{\hat{\pi}}(x_i)]/n \geq 1-\frac{n \epsilon^2 }{2}.
+% \end{equation*}
+% \end{lemma}
+% \begin{proof}
+% Since one wrong prediction in $\hat{\pi}$ induces $\sqrt{2/n^2}$ $L_2$ error between $vec(\pi)$ and $vec(\hat{\pi})$, an error bounded by $\epsilon$ suggests at most $\epsilon^2 n^2/2$ wrong predictions.
+%     \begin{align*}
+%         Acc(f_{\hat{\pi}}) &= \sum_{i=1}^n \mathbf{1}[f_\pi(x_i)= f_{\hat{\pi}}(x_i)]/n \\
+%         &=(n-\sum_{i=1}^n \mathbf{1}[f_\pi(x_i)\neq f_{\hat{\pi}}(x_i)])/n \\
+%         &\geq 1-\frac{n \epsilon^2 }{2}.
+%     \end{align*}
+% \end{proof}
+% Plugging in the transport plan error obtained from Theorem \ref{thm:perturbation_bound} as $\epsilon$, we can obtain the final prediction accuracy lower bound.
+% \end{proof}
+
+
+\subsection{Bounding label distribution estimation errors in few-shot learning}
+In few-shot learning, we assume that a few labeled samples per class are given. They can be used for estimating label distribution in the target distribution using label shift estimation methods \cite{lipton2018detectingbbse, azizzadenesheli2019regularizedrlls, garg2020unifiedmlls}. These methods provide sample complexity analyses under label shift assumptions, which can be used to bound label distribution estimation errors.  
+
+% In a practical scenario, we may try to estimate label distribution in the target distribution with 
+% the label shift estimation methods \cite{lipton2018detectingbbse, azizzadenesheli2019regularizedrlls, garg2020unifiedmlls}. For example, when we use the Black Box Shift Estimator (BBSE) \cite{lipton2018detectingbbse} with linear probing, we could use the following result.
+
+\begin{lemma}\label{lem:cb_sample_complexity}
+Let $m$ and $n$ denote the number of few-shot learning data and test datapoints, $w_i=\nu_i/\nu^s_i$ and $\hat w_i=\hat \nu_i/\nu^s_i$. Also let $\sigma_{\min}$ be the smallest eigenvalue of the covariance matrix $V_{\hat y, y}$ where $[V_{\hat y, y}]_{i,j}=P_s(f(x)=i,y=j)$. For $m>80\log(m)\sigma_{\min}^{-2}$ and constant $c>0$,
+the perturbation $\Delta_\nu$ may be bounded as 
+\begin{equation*}
+    ||\Delta_\nu||^2 \leq ||\nu^s||^2 \frac{c}{\sigma^2_{\min}} \left( ||w||^2 \frac{\log m}{m} + K \frac{\log n}{n} \right),
+\end{equation*}
+with probability at least $1-3Km^{-10}-2Kn^{-10}$.
+\end{lemma}
+
+The proof of Lemma~\ref{lem:cb_sample_complexity} relies on the following result of \cite{lipton2018detecting}. 
+
+\begin{lemma}
+    \label{lem:lipton}
+    Assume that
+    \begin{enumerate}
+        \item $\forall x \in \mathcal{X}$ and $\forall y \in \mathcal{Y}$, $P_s(x|y)=P_t(x|y)$,
+        \item if $P_t(y)>0$ then $P_s(y)>0$ $\forall y \in \mathcal{Y}$, and
+        \item the expected confusion matrix $C_s(f)=P_s(f(x),y)\in \mathbb{R}^{K\times K}$ for classifier $f$ is invertible. 
+    \end{enumerate}
+
+Then, there exists a constant $c>0$ such that for all $m>80\log(m)\sigma_{\min}^{-2}$, with probability at least $1-3Km^{-10} -2Kn^{-10}$,
+\begin{equation*}
+    ||\hat w-w||^2\leq \frac{c}{\sigma^2_{\min}} \left( ||w||^2 \frac{\log m}{m} + K \frac{\log n}{n} \right).
+\end{equation*}
+
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cb_sample_complexity}]
+    Where all norms are Euclidean unless otherwise denoted, we have that 
+    \begin{align*}
+        ||\Delta_{\nu}||^2 &= ||\hat \nu-\nu||^2 \\
+        &= ||\nu^s \otimes (\hat w-w)||^2
+    \end{align*}
+    for element-wise multiplication operation $\otimes$. Further,
+    \begin{align*}
+        ||\nu^s \otimes (\hat w-w)||^2 &\leq ||\nu^s(\hat w-w)||^2_F\\
+        &\leq ||\nu^s||^2_2 ||\hat w-w||^2\\
+        &\leq ||\nu^s||^2 \frac{c}{\sigma^2_{\min}} \left( ||w||^2 \frac{\log m}{m} + K \frac{\log n}{n} \right),
+    \end{align*}
+    where the last line follows from Lemma~\ref{lem:lipton} with probability at least  $1-3Km^{-10} -2Kn^{-10}$.
+\end{proof}
+
+\subsection{Bounding the perturbation on cost matrix}
+Further, we can bound $[vec(\Delta_C)]_+$ by the Total Variation Distance (TVD) between $P_s$ and $P_\theta$ as follows.
+
+\begin{lemma}
+    \label{lem:deltac}
+    Let $\tau= \frac{1}{2} ||P_s-P_\theta||_1$ denote the Total Variation Distance between $P_s$ and $P_\theta$ and define $\min(C)=\min_{i,j} C_{ij}$. Then,
+    \begin{equation*}
+        ||[vec(\Delta_C)]_+||\leq \sqrt{m(K-1)} \log\left(\frac{\tau}{\min(C)}+1\right).
+    \end{equation*}
+\end{lemma}
+
+
+\begin{proof}[Proof of Lemma~\ref{lem:deltac}]
+    For each element $\Delta_C^{(ij)}$ of $\Delta_C$, we have that
+    \begin{align*}
+        \Delta_C^{(ij)}&=\log P_\theta(Y=j|X=x_i) - \log P_s(Y=j|X=x_i)\\
+        &= \log \frac{P_\theta(Y=j|X=x_i)}{P_s(Y=j|X=x_i)}.
+    \end{align*}
+
+    For $i,j$ such that $P_\theta(Y=j|X=x_i) \leq P_s(Y=j|X=x_i)$, clearly $\Delta_C^{(ij)}\leq 0$ and so $[vec(\Delta_C^{(ij)})]_+=0$.
+
+    Otherwise, for $i,j$ such that $P_\theta(Y=j|X=x_i) > P_s(Y=j|X=x_i)$, it follows that $\Delta_C^{(ij)} > 0$ and
+    \begin{align*}
+        \Delta_C^{(ij)} &= \log \frac{P_\theta(Y=j|X=x_i) -P_s(Y=j|X=x_i) + P_s(Y=j|X=x_i)}{P_s(Y=j|X=x_i)}\\
+        &\leq \log \left( \frac{\tau}{P_s(Y=j|X=x_i)} +1 \right)\\
+        &\leq \log \left( \frac{\tau}{\min(C)} +1 \right).
+    \end{align*}
+
+    For each $i \in [m]$, there are at most $K-1$ possible $j$ such that $P_\theta(Y=j|X=x_i) > P_s(Y=j|X=x_i)$, because $\sum_{j\in [K]} P_\theta(Y=j|X=x_i) = \sum_{j\in K} P_s(Y=j|X=x_i)$. Therefore, there are at most $m(K-1)$ pairs $(i,j) \in [m]\times[K]$ such that $0<\Delta_C^{(ij)}\leq \log \left( \frac{\tau}{\min(C)} +1 \right)$. Thus,
+    \begin{equation*}
+        ||[vec(\Delta_C)]_+||\leq \sqrt{m(K-1)} \log \left( \frac{\tau}{\min(C)} +1 \right).
+    \end{equation*}
+
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:rotter}}\label{appsubsec:rotter_proof} We provide the proof of Theorem \ref{thm:rotter}.
+
+
+\begin{proof}
+By assumption, we have $P_\theta(Y|X)=P_s(Y|X)$. By the result of Theorem \ref{thm:label_shift_invariance}, $y_{\OTTER}$ samples are generated by $\arg \max_{j \in [K]}P_t(Y=j|X=x)$. Suppose $r^*=P_t(Y)/P_s(Y)$. Then,
+
+\begin{align*}
+P_{\theta, r^*}(Y=j|X=x)&= \cfrac{r_j^* P_\theta(Y=j|X=x)}{\sum_{j'=1}^K r^*_{j'} P_\theta(Y=j'|X=x)} \\
+&=\cfrac{r_j^* P_s(Y=j|X=x)}{\sum_{j'=1}^K r_{j'}^* P_s(Y=j'|X=x)} \\
+&=\cfrac{\frac{P_t(Y=j)}{P_s(Y=j)}\frac{P_s(X=x|Y=j)P_s(Y=j)}{P_s(X=x)}}{\sum_{j'=1}^K\frac{P_t(Y=j')}{P_s(Y=j')}\frac{P_s(X=x|Y=j')P_s(Y=j')}{P_s(X=x)}} \\
+&=\cfrac{P_t(Y=j)P_s(X=x|Y=j)}{\sum_{j'=1}^KP_t(Y=j')P_s(X=x|Y=j')} \\
+&=\cfrac{P_t(Y=j)P_t(X=x|Y=j)}{\sum_{j'=1}^KP_t(Y=j')P_t(X=x|Y=j')} \\
+&=\cfrac{\frac{P_t(Y=j)P_t(Y=j|X=x)P_t(X=x)}{P_t(Y=j)}}{\sum_{j'=1}^K\frac{P_t(Y=j')P_t(Y=j'|X=x)P_t(X=x)}{P_t(Y=j')}} \\
+&=\cfrac{P_t(Y=j|X=x)}{\sum_{j'=1}^K P_t(Y=j'|X=x)}
+\end{align*}
+Thus, we have
+\begin{align*}
+y_{\text{\ROTTER}} &= \arg\max_{j}P_{\theta, r^*}(Y=j|X=x) \\
+&=\arg\max_{j}\cfrac{P_t(Y=j|X=x)}{\sum_{j'=1}^K P_t(Y=j'|X=x)} \\
+&=\arg\max_{j}P_t(Y=j|X=x) \\
+&=y_{\OTTER},
+\end{align*}
+which implies $r^*$ is an optimal parameter.
+\end{proof}
+
+\newpage

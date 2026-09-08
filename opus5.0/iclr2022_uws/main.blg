@@ -1,0 +1,55 @@
+This is BibTeX, Version 0.99d (TeX Live 2022)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: iclr2022_conference.bst
+Database file #1: iclr2022_conference.bib
+Warning--to sort, need author or key in boardgamedata
+Warning--to sort, need author or key in imdbdata
+Warning--to sort, need author or key in tmdbdata
+Warning--to sort, need author or key in mslrweb10k
+Warning--empty year in imdbdata
+Warning--empty year in mslrweb10k
+Warning--empty year in tmdbdata
+Warning--empty publisher in matrIneq
+You've used 47 entries,
+            2773 wiz_defined-function locations,
+            868 strings with 14375 characters,
+and the built_in function-call counts, 24697 in all, are:
+= -- 2166
+> -- 1511
+< -- 36
++ -- 514
+- -- 467
+* -- 1912
+:= -- 3598
+add.period$ -- 149
+call.type$ -- 47
+change.case$ -- 293
+chr.to.int$ -- 47
+cite$ -- 106
+duplicate$ -- 1185
+empty$ -- 2031
+format.name$ -- 528
+if$ -- 5351
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 45
+newline$ -- 247
+num.names$ -- 174
+pop$ -- 704
+preamble$ -- 1
+purify$ -- 248
+quote$ -- 0
+skip$ -- 952
+stack$ -- 0
+substring$ -- 816
+swap$ -- 235
+text.length$ -- 17
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 507
+warning$ -- 8
+while$ -- 191
+width$ -- 0
+write$ -- 609
+(There were 8 warnings)

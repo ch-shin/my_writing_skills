@@ -1,0 +1,69 @@
+%%%%%%% Previous version of table ---- Uncomment for shades of gray %%%%%%%
+% \begin{table}[]
+% \caption{Performance on different datasets using both LLM and program judges. MAE 
+% %(lower is better) 
+% and Kendall’s $\tau$ 
+% %(higher is better) 
+% are reported. Program judges are beneficial in FeedbackQA but may introduce noise in HelpSteer2 and UltraFeedback. In both cases, $\SYSNAME$ consistently outperforms other baselines.}\label{tab:results_program_judges}
+% \centering
+% \resizebox{0.6\textwidth}{!}{%
+% \begin{tabular}{@{}c|cc|cc|cc@{}}
+% \toprule
+%  & \multicolumn{2}{c|}{\textbf{FeedbackQA}} & \multicolumn{2}{c|}{\textbf{HelpSteer2}} & \multicolumn{2}{c}{\textbf{UltraFeedback}} \\ \cmidrule(l){2-7} 
+%  & \multicolumn{1}{c|}{MAE ($\downarrow$)} & $\tau$ ($\uparrow$) & \multicolumn{1}{c|}{MAE ($\downarrow$)} & $\tau$ ($\uparrow$) & \multicolumn{1}{c|}{MAE ($\downarrow$)} & $\tau$ ($\uparrow$) \\ \midrule
+% \rowcolor[HTML]{EFEFEF} 
+% MV & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}0.8607} & 0.3815 & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}1.0244} & \textbf{0.1465} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}0.8751} & 0.3179 \\
+% AVG & \multicolumn{1}{c|}{0.8128} & 0.4671 & \multicolumn{1}{c|}{1.1012} & 0.1268 & \multicolumn{1}{c|}{1.0371} & \textbf{0.3733} \\
+% \rowcolor[HTML]{EFEFEF} 
+% UWS & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}0.8179} & \textbf{0.4816} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}0.9992} & 0.1040 & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}0.9534} & 0.3047 \\
+% CARE & \multicolumn{1}{c|}{\textbf{0.7582}} & 0.4796 & \multicolumn{1}{c|}{\textbf{0.9800}} & 0.1398 & \multicolumn{1}{c|}{\textbf{0.7351}} & 0.3520 \\ \bottomrule
+% \end{tabular}%
+% }
+% \end{table}
+
+
+%%%%%%% Playing with colors, MAE is error - so reddish color %%%%%%%
+% \begin{table}[]
+% \caption{Performance on different datasets using both LLM and program judges. Program judges are beneficial in FeedbackQA but may introduce noise in HelpSteer2 and UltraFeedback. In both cases, $\SYSNAME$ consistently outperforms other baselines.}\label{tab:results_program_judges}
+% \centering
+% \resizebox{0.6\textwidth}{!}{%
+% \begin{tabular}{@{}c|cc|cc|cc@{}}
+% \toprule
+ % & \multicolumn{2}{c|}{\textbf{FeedbackQA}} & \multicolumn{2}{c|}{\textbf{HelpSteer2}} & \multicolumn{2}{c}{\textbf{UltraFeedback}} \\ \cmidrule(l){2-7} 
+ % & \multicolumn{1}{c|}{\cellcolor{red!30}MAE ($\downarrow$)} & \cellcolor{green!30}$\tau$ ($\uparrow$) & \multicolumn{1}{c|}{\cellcolor{red!30}MAE ($\downarrow$)} & \cellcolor{green!30}$\tau$ ($\uparrow$) & \multicolumn{1}{c|}{\cellcolor{red!30}MAE ($\downarrow$)} & \cellcolor{green!30}$\tau$ ($\uparrow$) \\ \midrule
+
+% MV & \multicolumn{1}{c|}{\cellcolor{red!20}0.8607} & \cellcolor{green!20}0.3815 & \multicolumn{1}{c|}{\cellcolor{red!20}1.0244} & \textbf{\cellcolor{green!20}0.1465} & \multicolumn{1}{c|}{\cellcolor{red!20}0.8751} & \cellcolor{green!20}0.3179 \\
+% AVG & \multicolumn{1}{c|}{\cellcolor{red!10}0.8128} & \cellcolor{green!10}0.4671 & \multicolumn{1}{c|}{\cellcolor{red!10}1.1012} & \cellcolor{green!10}0.1268 & \multicolumn{1}{c|}{\cellcolor{red!10}1.0371} & \textbf{\cellcolor{green!10}0.3733} \\ 
+% UWS & \multicolumn{1}{c|}{\cellcolor{red!20}0.8179} & \textbf{\cellcolor{green!20}0.4816} & \multicolumn{1}{c|}{\cellcolor{red!20}0.9992} & \cellcolor{green!20}0.1040 & \multicolumn{1}{c|}{\cellcolor{red!20}0.9534} & \cellcolor{green!20}0.3047 \\
+% CARE & \multicolumn{1}{c|}{\textbf{\cellcolor{red!10}0.7582}} & \cellcolor{green!10}0.4796 & \multicolumn{1}{c|}{\textbf{\cellcolor{red!10}0.9800}} & \cellcolor{green!10}0.1398 & \multicolumn{1}{c|}{\textbf{\cellcolor{red!10}0.7351}} & \cellcolor{green!10}0.3520 \\ \bottomrule
+% \end{tabular}%
+% }
+% \vspace{-1mm}
+% \end{table}
+
+
+\begin{table*}[t!]
+\caption{Performance on different datasets using both LLM and program judges. Program judges are beneficial in FeedbackQA but may introduce noise in HelpSteer2 and UltraFeedback. In both cases, $\SYSNAME$ consistently outperforms other baselines.}
+\label{tab:results_program_judges}
+\centering
+\sisetup{
+  round-mode=places,
+  round-precision=4,
+  table-format=1.4,
+  table-number-alignment=center
+}
+\small
+\begin{tabularx}{0.69\textwidth}{@{}l *{6}{S}@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{FeedbackQA}} & \multicolumn{2}{c}{\textbf{HelpSteer2}} & \multicolumn{2}{c}{\textbf{UltraFeedback}} \\ 
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+ & {\cellcolor{blue!10}MAE ($\downarrow$)} & {\cellcolor{teal!10}$\tau$ ($\uparrow$)} & {\cellcolor{blue!10}MAE ($\downarrow$)} & {\cellcolor{teal!10}$\tau$ ($\uparrow$)} & {\cellcolor{blue!10}MAE ($\downarrow$)} & {\cellcolor{teal!10}$\tau$ ($\uparrow$)} \\ 
+\midrule
+MV   & {\cellcolor{blue!10}0.8607} & {\cellcolor{teal!10}0.3815} & {\cellcolor{blue!10}1.0244} & {\cellcolor{teal!10}\textbf{0.1465}} & {\cellcolor{blue!10}0.8751} & {\cellcolor{teal!10}0.3179} \\
+AVG  & {\cellcolor{blue!10}0.8128} & {\cellcolor{teal!10}0.4671} & {\cellcolor{blue!10}1.1012} & {\cellcolor{teal!10}0.1268} & {\cellcolor{blue!10}1.0371} & {\cellcolor{teal!10}\textbf{0.3733}} \\
+UWS  & {\cellcolor{blue!10}0.8179} & {\cellcolor{teal!10}\textbf{0.4816}} & {\cellcolor{blue!10}0.9992} & {\cellcolor{teal!10}0.1040} & {\cellcolor{blue!10}0.9534} & {\cellcolor{teal!10}0.3047} \\
+CARE & {\cellcolor{blue!10}\textbf{0.7582}} & {\cellcolor{teal!10}0.4796} & {\cellcolor{blue!10}\textbf{0.9800}} & {\cellcolor{teal!10}0.1398} & {\cellcolor{blue!10}\textbf{0.7351}} & {\cellcolor{teal!10}0.3520} \\ 
+\bottomrule
+\end{tabularx}
+\vspace{-5mm}
+\end{table*}

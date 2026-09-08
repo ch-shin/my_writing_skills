@@ -1,0 +1,13 @@
+\section{Extension to mixed label types} \label{appendix:mixed-label-types}
+
+
+The main text considers tasks with one label type. A simple extension supports multiple label types. For example, this might include a classification task in which weak sources output both class labels and confidence values, combining discrete and continuous label types. The main idea is to construct a finite product space with individual label types. Suppose there are $k$ possible label types, i.e. $\mathcal{Y}_{1}, \mathcal{Y}_{2}, \cdots, \mathcal{Y}_{k}$. We construct the label space by the Cartesian product $$\mathcal Y=\mathcal{Y}_{1} \times \mathcal{Y}_{2} \times \cdots \times \mathcal{Y}_{k}.$$ All that is left is to define the distance: \[d^2_{\mathcal{Y}}(y_{1}, y_{2}) = \sum_{i=1}^{k} d^2_{\mathcal{Y}_{i}}(\text{proj}_{i}(y_{1}), \text{proj}_{i}(y_{2})),\] where $\text{proj}_{i}$ is projection onto the $i$-th factor space. Then, using this combination, we extend the exponential family model \eqref{eq:expmodelnat}, yielding
+\begin{align*}
+p(\lambda^1, \ldots, \lambda^m | y)
+&= \frac{1}{Z} \exp\big(\sum_{a=1}^{m} \sum_{i=1}^{k} - \theta^{(i)}_{a} d_{\mathcal{Y}_{i}}(\text{proj}_{i}(\lambda^a), \text{proj}_{i}(y)) 
+\\ & \qquad \qquad + \sum_{(a,b) \in E} \sum_{i=1}^{k} -\theta^{(i)}_{a,b} d_{\mathcal{Y}_{i}}(\text{proj}_{i}(\lambda^a), \text{proj}_{i}(\lambda^b))  \big).
+\end{align*}
+
+We can learn the parameters $\theta^{(i)}_{a}, \theta^{(i)}_{a, b}$ by Algorithm \ref{alg:overall} using the same approach. Similarly, the inference procedure \eqref{eq:weightedkem} can be extended to $$\hat{y}_{j} = \argmin_{z \in \mathcal{Y}} \sum_{a=1}^{m} \sum_{i=1}^{k} d_{\hat{\theta}^{(i)}_a}(\text{proj}_{i}(\lambda^a(j)), \text{proj}_{i}(z)).$$
+
+Two additional considerations arise. First, the user may wish to consider the scale of distances in each label space, since the scale of one of the factor spaces' distance might be dominant. To weight each label space properly, we can normalize each label space's distance. Second, we may wish to consider the abstention symbol as an additional element in each space. This permits LFs to output one or another type of label without necessarily emitting a full vector. This can also be handled; the underlying algorithm is simply modified to permit abstentions as in \cite{fu2020fast}.

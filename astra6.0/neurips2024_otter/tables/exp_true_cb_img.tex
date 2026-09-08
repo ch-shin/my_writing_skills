@@ -1,0 +1,235 @@
+% \setlength{\tabcolsep}{0.2em}
+% \begin{table*}[t!]
+% % \small
+% \tablefontsize
+%    \centering
+%    % \small
+%    \tablefontsize
+%    \begin{tabular}{llccc ccccc}
+%    ~ & ~ & \rotatebox{90}{CIFAR10} & \rotatebox{90}{CIFAR100} & \rotatebox{90}{Caltech101} & \rotatebox{90}{Caltech256} & \rotatebox{90}{Food101} & \rotatebox{90}{STL} & \rotatebox{90}{SUN397} & \rotatebox{90}{Flower102}\\
+%    \toprule
+%     \multirow{3}{*}{RN50} & Zero-shot & 66.5 & 38.70 & 74.7 & 74.1 & 76.3 & 93.1 & 57.8 & 57.3\\
+%     \cmidrule(lr){2-10}
+%     ~ & \multirow{1}{*}{Prior Matching} & 76.4$(\pm 0)$&41.1$(\pm 2.5)$& 44.3$(\pm 9.7)$ & 9.8$(\pm 1.6)$ & 77.5$(\pm 1.4)$ & 94.7$(\pm 0)$ & 12.3$(\pm 3.9)$ & 50.0$(\pm 2.8)$ \\
+%     % ~ & ~ & (+8.5) & (+5.8) & (+5.9) & \hl{(+6.2)} & (+4.6) & (+0.8) &  (+6.0) & (+4.2) & (+7.2) & (+1.9) & (+3.2) \\
+%     \cmidrule(lr){2-10}
+%     ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \highlight{76.8} & \highlight{44.6} & \highlight{83.6} & \highlight{80.2} & \highlight{81.1} & \highlight{95.5} & \highlight{63.8} & \highlight{64.3 } \\
+%     \midrule
+%     \multirow{3}{*}{RN101} & Zero-shot & 79.1 & 46.3 & 81.6 & 77.7 & 80.9 & 96.5 & 55.6 & 61.1  \\
+%     \cmidrule(lr){2-10}
+%     ~ & \multirow{1}{*}{Prior Matching} & 80.3$(\pm 0.1)$ & 46.7$(\pm 1.3)$& 57.6$(\pm 14.2)$ &9.6$(\pm 2.4)$& 80.8$(\pm 3.7)$& 96.7$(\pm 6)$ & 17.6$(\pm 5)$ & 49.0$(\pm 20.9)$  \\
+%     \cmidrule(lr){2-10}
+%     ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \hl{81.1} & \hl{50.9} & \hl{88.8} & \hl{83.6} & \hl{84.4} & \hl{97.2} & \hl{63.8} & \hl{67.7} \\
+%     \midrule
+%      \multirow{3}{*}{ViT-B/32} & Zero-shot & 88.9 & 58.5 & 81.3 & 79.5 & 80.2 & 97.1 & 61.1 & 59.3  \\
+%      \cmidrule(lr){2-10}
+%      ~ & \multirow{1}{*}{Prior Matching} & \ghl{89.7$(\pm 0)$} & 58.1$(\pm 1.2)$ &54.7$(\pm 14.1)$ & 9.5$(\pm 1.6)$ &80.0$(\pm 4.4)$ & 97.4$(\pm 0)$&11.3$(\pm 3.1)$& 51.5$(\pm 3.2)$  \\
+%      \cmidrule(lr){2-10}
+%      ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \hl{89.7} & \hl{64.4} & \hl{88.1} & \hl{84.9} & \hl{85.0} & \hl{97.8} & \hl{68.0} & \hl{68.1}  \\
+%     \midrule
+%     \multirow{3}{*}{ViT-B/16} & Zero-shot & 88.3 & 63.9 & 81.0 & 81.1 & 85.6 & 98.0 & 62.8 & 63.9 \\
+%     \cmidrule(lr){2-10}
+%     ~ & \multirow{1}{*}{Prior Matching} &91.3$(\pm 0)$ & 64.1$(\pm 2.7)$& 59.3$(\pm 15.4)$ & 9.5$(\pm 1.5)$ & 86.8$(\pm 3.1)$& 98.4$(\pm 0)$ & 6.7$(\pm 1.6)$ &54.0$(\pm 14.1)$  \\
+%     % ~ & ~ & (+2.0) & \hl{(+4.1)} & (+7.0) & \hl{(+5.9)} & (+4.1) & (+0.1) & \hl{(+7.6)} & (+3.4) & (+7.6) & (+2.2) & (+3.4) \\
+%     \cmidrule(lr){2-10}
+%     ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \hl{91.7} & \hl{67.9} & \hl{88.7} & \hl{87.0} & \hl{89.9} & \hl{98.6} & \hl{70.4} & \hl{70.8}  \\
+%     % ~ & ~ & \hl{(+3.4)} & \hl{(+4.1)} & \hl{(+7.7)} & \hl{(+5.9)} & \hl{(+4.3)} & \hl{(+0.6)} & \hl{(+7.6)} & \hl{(+6.8)} & \hl{(+9.4)} & \hl{(+5.0)} & \hl{(+4.4)} \\
+%     \midrule
+
+%     \multirow{3}{*}{ViT-L/14} & Zero-shot & 95.0 & 72.3 & 80.3 & 85.0 & 89.8 & 99.2 & 64.9 & 72.3 \\
+%     \cmidrule(lr){2-10}
+%     ~ & \multirow{1}{*}{Prior Matching} & 95.2$(\pm 0)$&73.5$(\pm 2.5)$&68.5$(\pm 19.7)$&
+% 9.4$(\pm 1.2)$ & 90.4$(\pm 3.8)$ &99.3$(\pm 0)$ &26.5$(\pm 1.1)$ & 66.5$(\pm 17.9)$\\
+%     % ~ & ~ & (+0.3) & (+5.3) & (+9.5) & (+5.8) & (+3.4) & (0.0) & \hl{(+6.6)} & (+6.7) & (+20.1) & (+0.5) & (+5.1) \\
+%     \cmidrule(lr){2-10}
+%     ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \hl{96.0} & \hl{77.7} & \hl{92.0} & \hl{90.9} & \hl{93.6} & \hl{99.4} & \hl{71.5} & \hl{81.3} \\
+%     % ~ & ~ & \hl{(+1.0)} & \hl{(+5.3)} & \hl{(+11.8)} & \hl{(+5.8)} & \hl{(+3.8)} & \hl{(+0.2)} & \hl{(+6.6)} & \hl{(+9.0)} & \hl{(+31.8)} & \hl{(+3.1)} & \hl{(+5.9)} \\
+    
+%     \bottomrule
+    
+%    \end{tabular}
+%    \caption{CLIP Zero-shot image classification accuracy (\%)}\label{tab:exp_true_cb_img}
+%  \end{table*}
+
+
+% \setlength{\tabcolsep}{0.2em}
+% \begin{table*}[t!]\label{tab:exp_true_cb_img2}
+% \tablefontsize
+%    \centering
+%    \tablefontsize
+%    \begin{tabular}{llccc cccccc}
+%    ~ & ~ & \rotatebox{90}{EUROSAT} & \rotatebox{90}{Pet} & \rotatebox{90}{CUB}&\rotatebox{90}{Stanford} & \rotatebox{90}{Country211} & \rotatebox{90}{CUB} & \rotatebox{90}{ImageNet} & \rotatebox{90}{ImageNet-r} & \rotatebox{90}{Imagenet-Sketch} \\
+%    \toprule
+%     \multirow{3}{*}{RN50} & Zero-shot & 18.2 & 80.5 & 45.6 & 13.3 & 37.3 & 47.1 & 51.5 & 34.9 & 5.3 \\
+%     \cmidrule(lr){2-11}
+%     ~ & \multirow{1}{*}{Prior Matching} & \ghl{31.5}$(\pm 6)$ & 77.4$(\pm 0.3)$ & 27.5$(\pm 1.9)$ & 13.1$(\pm 0.6)$ & 41.6$(\pm 0.2)$ & 36.$(\pm 0.1)$ & 44.6$(\pm 0.1)$ &7.8$(\pm 1.8)$ & 5.$(\pm 0)$ \\
+%     \cmidrule(lr){2-11}
+%     ~ & \multirow{1}{*}{\SYSNAME (Ours)} & 26.8 & \hl{83.0} & \hl{49.2} & \hl{14.1} & \hl{42.2} & \hl{51.7} & \hl{54.1} & \hl{37.1} & \hl{5.7} \\
+
+%     \midrule
+    
+%     \multirow{3}{*}{RN101} & Zero-shot & 33.8 & 80.2 & 52.8 & 14.8 & 37.3 & 50.1 & 53.4 & 41.4 & 6.5 \\
+%     \cmidrule(lr){2-11}
+%     ~ & \multirow{1}{*}{Prior Matching} & \hl{34.0$(\pm 5.9)$} & 77.2$(\pm 0.4)$ & 34.8$(\pm 2.9)$ & 15.1$(\pm 0.7)$ & 39.4$(\pm 0.1)$ &33.6$(\pm 0.1)$ &46.7$(\pm 0.1)$ &  9.5$(\pm 3.1)$ & 6.5$(\pm 0.1)$ \ \\
+%     \cmidrule(lr){2-11}
+%     ~ & \multirow{1}{*}{\SYSNAME (Ours)} & 33.0 & \hl{84.2} & \hl{55.2} & \hl{16.0} & \hl{40.7} & \hl{52.7} & \hl{56.0} & \hl{43.7} & \hl{7.4} \\
+%     \midrule
+
+%     \multirow{3}{*}{ViT-B/32} & Zero-shot & 29.7 & 81.7 & 49.0 & 15.5 & 40.7 & 51.4 & 55.6 & 60.7 & 34.3 \\
+%     \cmidrule(lr){2-11}
+%     ~ & \multirow{1}{*}{Prior Matching} & 41.2$(\pm 0.7)$ & 77.5$(\pm 0.6)$ & 31.5$(\pm 1.1)$ & 14.8$(\pm 0.1)$ & 42.9$(\pm 0.1)$ & 36.3$(\pm 0.9)$ & 48.3$(\pm 0.1)$&11.7$(\pm 0.8)$ & 30.4$(\pm 0.3)$ \\
+
+%     \cmidrule(lr){2-11}
+%     ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \hl{44.9} & \hl{86.2} & \hl{52.10} & \hl{15.9} & \hl{45.1} & \hl{54.7} & \hl{57.7} & \hl{64.2} & \hl{39.4} \\
+%     \midrule
+
+%     \multirow{3}{*}{ViT-B/16} & Zero-shot &32.9 & 83.8 & 55.7 & 19.8 & 39.0 & 55.3 & 60.3 & 68.4 & 39.9 \\
+%     \cmidrule(lr){2-11}
+%     ~ & \multirow{1}{*}{Prior Matching} & 41.6$(\pm 0.8)$ & 82.$(\pm 0.3)$ & 39.8$(\pm 2.6)$ &  19.$(\pm 0.1)$ & 42.1$(\pm 0.1)$ & 40.4$(\pm 0)$ &53.6$(\pm 0.1)$& 16.6$(\pm 3.5)$ & 36.5$(\pm 0.4)$  \\
+%      \cmidrule(lr){2-11}
+%     ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \hl{42.0} & \hl{88.8} & \hl{59.7} & \hl{21.2} & \hl{44.4} & \hl{58.4} & \hl{62.9}& \hl{71.8} & \hl{44.7} \\
+%     \midrule
+
+%     \multirow{3}{*}{ViT-L/14} & Zero-shot & 25.75 & 87.93 & 64.12 & 28.2 & 50.8 & 61.8 & 67.6 & 80.6 & 51.9  \\
+%     \cmidrule(lr){2-11}
+    
+%     ~ & \multirow{1}{*}{Prior Matching} & \ghl{59.2$(\pm 0.4)$} & 84.$(\pm 0.5)$& 53.$(\pm 15.6)$ & 27.5$(\pm 0.3)$ & \ghl{51.5}$(\pm 0)$ &43.9$(\pm 0.3)$ & 62.3$(\pm 0.1)$ & 17.6$(\pm 5.1)$ & 47.2$(\pm 0.4)$ \\
+
+%      \cmidrule(lr){2-11}
+%     ~ & \multirow{1}{*}{\SYSNAME (Ours)} & 57.62 & \hl{91.03} & \hl{70.02} & \hl{29.5} & 51.0 &\hl{66.3} & \hl{70.2}& \hl{83.3} & \hl{55.2} \\
+%     \bottomrule
+    
+%    \end{tabular}
+%    \caption{CLIP Zero-shot image classification accuracy (\%) continued.}
+%    \label{tab:exp_true_cb_img2}
+%  \end{table*}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setlength{\tabcolsep}{0.1em}
+\begin{table*}[t!]
+% \small
+\scriptsize
+   \centering
+   % \small
+   % \tablefontsize
+   \begin{tabular}{llccc ccccc}
+   ~ & ~ & \rotatebox{90}{CIFAR10} & \rotatebox{90}{CIFAR100} & \rotatebox{90}{Caltech101} & \rotatebox{90}{Caltech256} & \rotatebox{90}{Country211} & \rotatebox{90}{DTD} & \rotatebox{90}{EUROSAT} & \rotatebox{90}{Flower102}\\
+   \toprule
+    \multirow{3}{*}{RN50} & Zero-shot & 66.5 & 38.7 & 73.5 & 73.0 & 13.3 & 37.5 & 18.2 & 57.4 \\
+    \cmidrule(lr){2-10}
+    ~ & \multirow{1}{*}{CLIPPR} & 69.2 & 20.1 & 59.4 & 67.1 & 8.2 & 13.0 & 19.3 & 30.7 \\
+    % ~ & ~ & (+8.5) & (+5.8) & (+5.9) & \hl{(+6.2)} & (+4.6) & (+0.8) &  (+6.0) & (+4.2) & (+7.2) & (+1.9) & (+3.2) \\
+    \cmidrule(lr){2-10}
+    ~&  \multirow{1}{*}{Prior Matching} & 76.4$(\pm 0)$&41.1$(\pm 2.5)$& 44.3$(\pm 9.7)$ & 9.8$(\pm 1.6)$ & 13.11($\pm$0.6) & 41.6($\pm$0.2) & \ohl{31.5 ($\pm 6.0)$}  & 50.0($\pm$2.8)\\
+    \cmidrule(lr){2-10}
+    ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \hl{76.8} & \hl{44.4} & \hl{83.7} & \hl{80.5} & \hl{14.1} & \hl{42.2} & 26.8 & \hl{64.3} \\
+    \midrule
+    \multirow{3}{*}{RN101} & Zero-shot & 79.1 & 46.3 & 81.0 & 76.6 & 14.8 & 37.3 & 33.8 & 61.3 \\
+    \cmidrule(lr){2-10}
+    ~ & \multirow{1}{*}{CLIPPR} & 80.4 & 24.1 & 52.5 & 65.4 & 7.6 & 5.9 & \ghl{37.1} & 30.5 \\
+    \cmidrule(lr){2-10}
+     ~&  \multirow{1}{*}{Prior Matching} & 80.3 $(\pm 0.1)$ & 46.7 $(\pm 1.3)$ & 57.6 $(\pm 14.2)$ &  9.6 $(\pm 2.4)$ & 15.1 $(\pm 0.7)$ & 39.4 $(\pm 0.1)$ & 34.0 $(\pm 5.9)$ & 49. $(\pm 20.9)$ \\
+     \cmidrule(lr){2-10}
+    ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \hl{81.1} & \hl{50.9} & \hl{89.4} & \hl{83.7} & \hl{16.0} & \hl{40.7} & 33.0 & \hl{67.7} \\
+    \midrule
+     \multirow{3}{*}{ViT-B/32} & Zero-shot & 88.9 & 58.5 & 80.3 & 78.2 & 15.5 & 40.7 & 29.7 & 59.3 \\
+     \cmidrule(lr){2-10}
+     ~ & \multirow{1}{*}{CLIPPR} & \ghl{89.9} & 37.8 & 55.5 & 69.3 & 8.5 & 8.4 & 31.8 & 29.8  \\
+     \cmidrule(lr){2-10}
+     ~&  \multirow{1}{*}{Prior Matching} & 89.7 $(\pm 0)$ & 58.1 $(\pm 1.2)$ & 54.7 $(\pm 14.1)$ & 9.5 $(\pm 1.6)$ & 14.8 $(\pm 0.1)$ &42.9 $(\pm 0.1)$ & 41.2 $(\pm 0.7)$ & 51.5 $(\pm 3.2)$ \\
+     \cmidrule(lr){2-10}
+     ~ & \multirow{1}{*}{\SYSNAME (Ours)} & 89.7 & \hl{64.4} & \hl{88.0} & \hl{85.0} & \hl{15.9} & \hl{45.1} & \hl{44.9} & \hl{68.1} \\
+    \midrule
+    \multirow{3}{*}{ViT-B/16} & Zero-shot & 88.3 & 63.8 & 79.8 & 79.8 & 19.8 & 39.0 & 32.9 & 64.0 \\
+    \cmidrule(lr){2-10}
+    ~ & \multirow{1}{*}{CLIPPR} &90.3 & 41.6 & 60.3 & 75.4 & 12.0 & 9.1 & 36.4 & 36.2  \\
+    % ~ & ~ & (+2.0) & \hl{(+4.1)} & (+7.0) & \hl{(+5.9)} & (+4.1) & (+0.1) & \hl{(+7.6)} & (+3.4) & (+7.6) & (+2.2) & (+3.4) \\
+    \cmidrule(lr){2-10}
+    ~&  \multirow{1}{*}{Prior Matching} & 91.3 $(\pm 0)$ & 64.1 $(\pm 2.7)$ & 59.3 $(\pm 15.4)$ & 9.5 $(\pm 1.5)$ & 19.0 $(\pm 0.1)$ & 42.1 $(\pm 0.1)$ & 41.6 $(\pm 0.8)$ & 54.0 $(\pm 14.1)$ \\
+    \cmidrule(lr){2-10}
+    ~ & \multirow{1}{*}{\SYSNAME (Ours)} & 
+    \hl{91.7} & \hl{67.9} & \hl{88.7} & \hl{87.0} & \hl{21.1} & \hl{44.4} & \hl{42.0} & \hl{70.8} \\
+    % ~ & ~ & \hl{(+3.4)} & \hl{(+4.1)} & \hl{(+7.7)} & \hl{(+5.9)} & \hl{(+4.3)} & \hl{(+0.6)} & \hl{(+7.6)} & \hl{(+6.8)} & \hl{(+9.4)} & \hl{(+5.0)} & \hl{(+4.4)} \\
+    \midrule
+
+    \multirow{3}{*}{ViT-L/14} & Zero-shot & 95.0 & 72.3 & 78.2 & 83.4 & 28.2 & 50.8 & 25.8 & 72.3 \\
+    \cmidrule(lr){2-10}
+    ~ & \multirow{1}{*}{CLIPPR} & \ghl{96.2} & 57.9 & 66.8 & 80.2 & 17.4 & 12.8 & 31.5 & 44.3\\
+    % ~ & ~ & (+0.3) & (+5.3) & (+9.5) & (+5.8) & (+3.4) & (0.0) & \hl{(+6.6)} & (+6.7) & (+20.1) & (+0.5) & (+5.1) \\
+    \cmidrule(lr){2-10}
+    ~&  \multirow{1}{*}{Prior Matching} & 95.2 $(\pm 0)$ & 73.5 $(\pm 2.5)$ & 68.5 $(\pm 19.7)$ & 9.4 $(\pm 1.2)$ & 27.5 $(\pm 0.3)$ & \ohl{51.5} $(\pm 0)$ & \ohl{59.2 $(\pm 0.4)$} & 66.5 $(\pm 17.9)$\\
+    \cmidrule(lr){2-10}
+    ~ & \multirow{1}{*}{\SYSNAME (Ours)} & 96.0 & \hl{77.7} & \hl{91.7} & \hl{90.7} & \hl{29.5} & 51.0 & 57.6 & \hl{81.4}\\
+    
+    % ~ & ~ & \hl{(+1.0)} & \hl{(+5.3)} & \hl{(+11.8)} & \hl{(+5.8)} & \hl{(+3.8)} & \hl{(+0.2)} & \hl{(+6.6)} & \hl{(+9.0)} & \hl{(+31.8)} & \hl{(+3.1)} & \hl{(+5.9)} \\
+    
+    \bottomrule
+    
+   \end{tabular}
+   \caption{CLIP Zero-shot image classification accuracy (\%)}\label{tab:exp_true_cb_img}
+ \end{table*}
+
+
+
+\begin{table*}[t!]
+\setlength{\tabcolsep}{0.1em}
+   \centering
+   \scriptsize
+   \begin{tabular}{llccc cccccc}
+   ~ & ~ & \rotatebox{90}{Food101} & \rotatebox{90}{Pet} &\rotatebox{90}{Stanford} & \rotatebox{90}{STL} & \rotatebox{90}{SUN397} & \rotatebox{90}{CUB} & \rotatebox{90}{ImageNet} & \rotatebox{90}{ImageNet-r} & \rotatebox{90}{Imagenet-Sketch}\\
+   \toprule
+    \multirow{3}{*}{RN50} & Zero-shot & 76.3 & 80.5 & 45.6 & 93.1 & 42.4 & 39.8 & 51.5 & 35.0 & 5.3\\
+    \cmidrule(lr){2-11}
+    ~ & \multirow{1}{*}{CLIPPR} & 69.5 & 61.9 & 32.5 & 94.4 & 45.0 & 19.0 & 31.1 & 23.8 & 0.7\\
+    \cmidrule(lr){2-11}
+    ~&  \multirow{1}{*}{Prior Matching} & 77.5 $(\pm 1.4)$ & 77.4 $(\pm 0.3)$ & 27.5 $(\pm 1.9)$ & 94.7 $(\pm 0)$ & 12.3 $(\pm 3.9)$ & 36. $(\pm 0.1)$ & 44.6 $(\pm 0.1)$ & 7.8 $(\pm 1.8)$ & 5.0 $(\pm 0.0)$ \\ 
+    \cmidrule(lr){2-11}
+    ~ & \multirow{1}{*}{\SYSNAME (Ours)} &\hl{81.1} & \hl{82.9} & \hl{49.2} & \hl{95.5} & \hl{48.1} & \hl{42.7} & \hl{54.0} & \hl{37.6} & \hl{5.8} \\
+    \midrule
+    \multirow{3}{*}{RN101} & Zero-shot &80.9 & 80.2 & 52.8 & 96.5 & 36.9 & 34.9 & 53.4 & 41.9 & 6.5 \\
+    \cmidrule(lr){2-11}
+    ~ & \multirow{1}{*}{CLIPPR} & 72.3 & 57.7 & 31.9 & \ghl{97.2} & 40.2 & 9.6 & 25.7 & 26.9 & 0.8 \\
+    \cmidrule(lr){2-11}
+    ~&  \multirow{1}{*}{Prior Matching} & 80.8 $(\pm 3.7)$ & 77.2 $(\pm 0.4)$ & 34.8 $(\pm 2.9)$ & 96.7 $(\pm 6)$ & 17.6 $(\pm 5)$ & 33.6 $(\pm 0.1)$ & 46.7 $(\pm 0.1)$ & 9.5 $(\pm 3.1)$ & 6.5 $(\pm 0.1)$ \\
+    \cmidrule(lr){2-11}
+    ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \hl{84.4} & \hl{84.2} & \hl{55.2} & \hl{97.2} & \hl{44.6} & \hl{41.0} & \hl{56.0} & \hl{44.5} & \hl{7.3}\\
+    \midrule
+
+    \multirow{3}{*}{ViT-B/32} & Zero-shot & 80.2 & 81.7 & 49.1 & 97.1 & 39.1 & 39.9 & 55.6 & 61.0 & 34.2 \\
+    \cmidrule(lr){2-11}
+    ~ & \multirow{1}{*}{CLIPPR} & 73.9 & 58.0 & 30.6 & 97.5 & 41.6 & 11.9 & 32.6 & 51.7 & 19.9\\
+    \cmidrule(lr){2-11}
+    ~&  \multirow{1}{*}{Prior Matching} & 80.0 $(\pm 4.4)$ & 77.5 $(\pm 0.6)$ & 31.5 $(\pm 1.1)$ & 97.4 $(\pm 0.0)$ & 11.3 $(\pm 3.1)$ & 36.3 $(\pm 0.9)$ & 48.3 $(\pm 0.1)$ & 11.7 $(\pm 0.8)$ & 30.4 $(\pm 0.3)$ \\
+    \cmidrule(lr){2-11}
+    ~ & \multirow{1}{*}{\SYSNAME (Ours)} &\hl{85.0} & \hl{86.2} & \hl{52.1} & \hl{97.8} & \hl{44.7} & \hl{45.4} & \hl{57.7} & \hl{64.7} & \hl{39.3}\\
+    \midrule
+
+    \multirow{3}{*}{ViT-B/16} & Zero-shot &85.6 & 83.8 & 55.7 & 98.0 & 47.1 & 46.0 & 60.2 & 68.9 & 39.8 \\
+    \cmidrule(lr){2-11}
+    ~ & \multirow{1}{*}{CLIPPR} & 80.5 & 64.5 & 40.7 & \ghl{98.6} & 50.4 & 20.5 & 37.7 & 59.8 & 25.6\\
+     \cmidrule(lr){2-11}
+     ~&  \multirow{1}{*}{Prior Matching} & 86.8 $(\pm 3.1)$ & 82.0 $(\pm 0.3)$ & 39.8 $(\pm 2.6)$ & 98.4 $(\pm 0)$ & 6.7 $(\pm 1.6)$ & 40.4 $(\pm 0)$ & 53.6 $(\pm 0.1)$ & 16.6 $(\pm 3.5)$ & 36.5 $(\pm 0.4)$ \\
+     \cmidrule(lr){2-11}
+    ~ & \multirow{1}{*}{\SYSNAME (Ours)} & \hl{89.9} & \hl{88.8} & \hl{59.7} & \hl{98.6} & \hl{54.1} & \hl{50.4} & \hl{62.9} & \hl{72.4} & \hl{44.5} \\
+    \midrule
+
+    \multirow{3}{*}{ViT-L/14} & Zero-shot & 89.8 & 87.9 & 64.1 & 99.2 & 64.9 & 47.3 & 67.5 & 80.9 & 51.9\\
+    \cmidrule(lr){2-11}
+    
+    ~ & \multirow{1}{*}{CLIPPR} & 87.9 & 82.7 & 54.0 & \ghl{99.6} & 68.2 & 27.3 & 45.4 & 74.5 & 35.5\\
+     \cmidrule(lr){2-11}
+    ~&  \multirow{1}{*}{Prior Matching} & 90.4 $(\pm 3.8)$ & 84.0 $(\pm 0.5)$ & 53.0 $(\pm 15.6)$ & 99.3 $(\pm 0)$ & 26.5 $(\pm 1.1)$ & 43.9 $(\pm 0.3)$ & 62.3 $(\pm 0.1)$ & 17.6 $(\pm 5.1)$ &47.2 $(\pm 0.4)$ \\
+     \cmidrule(lr){2-11}
+    ~ & \multirow{1}{*}{\SYSNAME (Ours)} &\hl{93.6} & \hl{91.0} & \hl{70.0} & 99.4 & \hl{71.5} & \hl{55.4} & \hl{70.2} & \hl{83.7} & \hl{55.2} \\
+    \bottomrule
+    
+   \end{tabular}
+   \caption{CLIP Zero-shot image classification accuracy (\%) continued.}
+   \label{tab:exp_true_cb_img2}
+ \end{table*}
+
+
+

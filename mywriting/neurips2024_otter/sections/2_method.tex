@@ -1,0 +1,136 @@
+\section{Background and Problem Formulation}
+Before presenting $\SYSNAME$ and providing our results, we introduce some crucial background and describe the problem setting formally.  
+\subsection{Background}
+We briefly describe zero-shot models, the technical tool we use (optimal transport), along with other techniques that seek to address shifts. We have extended related work, including in-depth characterizations and comparisons with related methods, in Appendix \ref{sec:related_works}.
+% Zero-shot classification model other than CLIP? --- especially text?
+% How about language models & multimodal language models?
+
+\paragraph{Zero-shot Models.}
+Zero-shot classification, popularized by models such as CLIP \cite{CLIP_base}, is a powerful paradigm that enables prediction on downstream tasks without additional fine-tuning. Image, language, and multimodal models have been increasingly employed for zero-shot prediction \cite{wei2021finetuned, liu2023visual}. These models undergo extensive pretraining on massive datasets with concept and label spaces that may be very different from those of downstream applications.
+
+\paragraph{Optimal Transport.}
+Optimal Transport (OT) is a framework for matching two probability distributions \cite{peyre2019computational, santambrogio2015optimal}. We predominantly consider  optimal transport between empirical discrete measures. Suppose that we are given points $x_1, x_2, \ldots, x_n \in \mathcal{X}$ and $y_1, \ldots, y_K \in \mathcal{Y}$, a source measure $\mu$ defined by $\mu =\sum_{i=1}^{n}w_i \delta_{x_i}$, and a target measure given by $\nu =\sum_{j=1}^K p_j\delta_{j}$, where $w_i, p_j$ are positive values such that $\sum_{i=1}^n w_i=1$, $\sum_{j=1}^K p_j=1$. Suppose also that $\delta_{x}$ is a Dirac delta function at $x$, i.e. $\delta_{x}(x')=1$ if $x'=x$, and $\delta_{x}(x')=0$ otherwise. 
+Given a cost matrix $C \in \R^{n \times K}$, 
+the Monge-Kantorovich formulation of optimal transport is to find a minimal cost transport plan $\pi$ such that 
+\[\pi = \argmin_{\gamma \in \Pi(\mu, \nu)} \langle \gamma, C\rangle,\]
+where $\Pi(\mu, \nu) = \{\gamma \in \R^{n \times K}_+ | \gamma \mathbf{1}=\mu, \gamma^T \mathbf{1}=\nu\}$. 
+
+\paragraph{Distribution and Label Shifts.} Distribution shift refers to the discrepancy between a source distribution $P_s$ on which the model is trained, and a target distribution $P_t$ on which the model is deployed. Distribution shift often degrades trained model performance on target tasks. Label shift is a specific type of distribution shift such that $P_s(Y)\neq P_t(Y)$\label{eq:label_shift_1} and the data generation process is fixed --- in other words, the conditional distributions of the inputs are the same: $P_s(X|Y)= P_t(X|Y)$\label{eq:label_shift_2}. 
+% \begin{itemize}[topsep=1pt, partopsep=1pt, itemsep = 0pt]
+%     \item Label distributions shift: $P_s(Y)\neq P_t(Y)$\label{eq:label_shift_1}
+%     \item Data generation process is fixed, i.e. conditional distributions of features are the same: $P_s(X|Y)= P_t(X|Y)$\label{eq:label_shift_2}
+% \end{itemize}
+% \begin{equation*}\label{eq:label_shift_1}
+% \text{Label distributions shift, } P_s(Y)\neq P_t(Y),
+% \end{equation*}
+% \begin{equation*}\label{eq:label_shift_2}
+% \text{Data generation process is fixed, }P_s(X|Y)= P_t(X|Y).
+% \end{equation*}
+Techniques such as importance sampling \cite{lipton2018detectingbbse,azizzadenesheli2019regularizedrlls,garg2020unifiedmlls}, recalibration \cite{alexandari2020maximum} and domain adaptation \cite{tachet2020domain} are commonly used to mitigate the effects of label shift. Unfortunately, these methods assume access to source distribution data, whereas zero-shot models' pretraining data is inaccessible (often proprietary or blocked for privacy reasons). Thus, adapting zero-shot models to new label distributions poses  challenges unmet by these pre-existing methods.
+
+
+% A standard zero-shot classification setup is as follows. Given the input encoder $f: \mathcal{X} \rightarrow \R^{E}$ and the label encoder $g: \mathcal{Y} \rightarrow \R^{E}$, input $x \in \mathcal{X}$ and the class set $\{e_1, e_2, \ldots, e_K\}\subseteq \mathcal{Y}$, where $K$ is the cardinality of class set, the zeroshot scores made by scoring function $h: \R^{E} \times \R^{E} \rightarrow \Delta^{K-1}$, where $\Delta^{K-1}$ is $K$ dimensional probability simplex.
+% %
+% The classification is made by $\hat{y} = \argmax_{j=1}h(f(x), g(e_j))$ given $x$. For example, in CLIP, $f$ is an image encoder, $g$ is a text encoder, and $h(f(x),g(e_j))=\cfrac{\exp(\cos(f(x), g(e_j)))}{\sum_{j'=1}^K\exp(\cos(f(x), g(e_{j'})))}$.
+% \paragraph{Optimal Transport}
+% Optimal Transport (OT) is a theoretically well-grounded framework to compare probability distributions \cite{peyre2019computational, santambrogio2015optimal}. We mainly consider the optimal transport between empirical discrete measures. Given points $x_1, x_2, \ldots, x_n \in \mathcal{X}$ and $y_1, \ldots, y_K \in \mathcal{Y}$, source measure $\mu$ is defined by $\mu =\sum_{i=1}^{n}w_i \delta_{x_i}$, $\nu =\sum_{j=1}^K q_j\delta_{y_j}$, where $w_i, q_j$ are non-negative values such that $\sum_{i=1}^n w_i=1$, $\sum_{j=1}^K q_j=1$, and $\delta_{x}$ is a dirac delta function at $x$, i.e. $\delta_{x}(x')=1$ if $x=x'$, and $\delta_{x}(x')=0$ otherwise. Given a cost matrix $C \in \R^{n \times K}$, Monge-Kantorovich formulation of OT is to find a minimal cost transport plan $\pi$ such that \[\pi = \argmin_{\gamma \in \Pi(\mu, \nu)} \langle \gamma, C\rangle.\]
+% , where $\Pi(\mu, \nu) = \{\gamma \in \R^{n \times K}_+ | \gamma \mathbf{1}=\mu, \gamma^T \mathbf{1}=\nu\}$. 
+
+%This is a linear optimization problem, which allows various optimization solvers. % Cite some solvers
+% Sinkhorn algorithm --> not important in our setup, skip
+% The entropic regularization version of OT, which solves \[\pi = \argmin_{\pi \in \Pi(\mu, \nu)} \langle \pi, C\rangle - \epsilon H(\pi)\], where $\epsilon > 0 $ is a hyperparameter and $H(\pi)=-\sum_{i,j}\pi_{ij} \log \pi_{ij}$, i 
+
+\subsection{Problem Formulation}
+Let $\mathbf{X} =\{x_1, x_2, \ldots, x_n \}$ be an inference dataset with $x_i \in \mathcal{X}$. Furthermore, let $\mathbf{Y}=\{y_1, y_2, \ldots, y_n\}$ be the true labels of the $K$-class classification dataset, such that $y_i\in \mathcal Y = [K]$, are sampled according to the downstream label distribution $\nu=(p_1, p_2, \ldots, p_K)$.
+
+Let $s_{\theta}(x,j):=P_\theta(Y=j|X=x)$ be a pretrained classification model constrained to the downstream label space. During pretraining, $s_\theta$ has been biased to the source label distribution $\nu^s$. We wish to offset such label distribution bias with a label distribution specification $\hat{\nu}$ for the target distribution. $\hat{\nu}$ is expected to be closer to the true label distribution of the downstream task. Given a label distribution specification, our goal is to rebalance predictions so that the predicted label distribution follows the label distribution specification.
+
+% During pretraining, $s_\theta $ has been biased to the source label distribution $\mu=(w_1, w_2, \ldots, w_K)$. We wish to learn a transport map $\pi \in \mathbb R_+^{n\times K}$ 
+% which, when applied to the classification scores of $s_\theta(x_i,j), \forall x_i\in X, j \in \mathcal{Y}$, ensures that the predicted labels $\hat Y=\{\hat y_i | \hat y_i=\arg \max_{j\in [K]} \pi_{i,j}, \forall i\in [n]\}$ are aligned with the downstream task label distribution $\nu$.
+
+% We provide a formal definition of the zero-shot label shift problem. Let $X =\{x_1, x_2, \ldots, x_n \}$ be an inference dataset with $x_i \in \mathcal{X}$, for all $i\in [n]$. Furthermore, let $Y=\{y_1, y_2, \ldots, y_n\}$ be true labels of the $K$-class dataset (so that $y_j\in \mathcal Y = [K], \forall j\in [n]$), sampled according to the downstream label distribution $\nu=(p_1, p_2, \ldots, p_K)$.
+
+% Let $s_{\theta}(x,j):=P_\theta(Y=j|X=x)$ be a pretrained classification model constrained to the downstream label space. During pretraining, $s_\theta $ has been biased to the source label distribution $\nu^s$. 
+
+% During pretraining, $s_\theta $ has been biased to the source label distribution $\mu=(w_1, w_2, \ldots, w_K)$. We wish to learn a transport map $\pi \in \mathbb R_+^{n\times K}$ 
+% which, when applied to the classification scores of $s_\theta(x_i,j), \forall x_i\in X, j \in \mathcal{Y}$, ensures that the predicted labels $\hat Y=\{\hat y_i | \hat y_i=\arg \max_{j\in [K]} \pi_{i,j}, \forall i\in [n]\}$ are aligned with the downstream task label distribution $\nu$.
+
+\section{Proposed Framework} \label{sec:method}
+% \begin{wrapfigure}{L}{0.5\textwidth}
+% \vspace{-8mm}
+% \begin{minipage}{\textwidth}
+
+\begin{algorithm}[t!]
+%\small
+	\caption{\SYSNAME}\label{alg:main}
+	\begin{algorithmic}[1]
+		\State \textbf{Input:}
+		  Input $\mathbf{X}=\{x_1, \ldots, x_n\}$, label distribution specification $(p_1, \ldots, p_K)$, cost matrix $C \in \R^{n \times K}$
+            \State Define input marginal $\mu=\mathbf{1}\frac{1}{n}$, prediction marginal $\nu=(p_1, \ldots, p_K)$
+            \State Run optimal transport and obtain transport plan $\pi$ s.t. $\pi = \argmin_{\gamma \in \Pi(\mu, \nu)} \langle \gamma, C\rangle $.
+            \State Get modified classification outputs $\hat{y}_i = \arg\max_{j \in [K]} \pi_{i,j}$.
+		\RETURN \{$\hat{y}_i\}_{i\in [n]}$
+	\end{algorithmic}
+\end{algorithm}
+% \end{minipage}
+% % \vspace{-4mm}
+% \end{wrapfigure}
+We propose OTTER (Optimal TransporT adaptER), an optimal transport-based label distribution adaptation approach. 
+%Here we interpret classification as an optimal transport problem where 
+Our goal is to have the $n$ input data points allocated to $K$ classes match a given label distribution $\hat{\nu}$, where $\sum_{j=1}^K\hat{\nu}_j=1, \hat{\nu}_j \geq 0$. Specifically, we want to classify $n \hat{\nu}_1$ points as the first class, $n \hat{\nu}_2$ points as the second, and so on. However, there are many such allocations, and it is not a priori clear which one should be selected. We propose formulating an optimal transport problem that selects the allocation minimizing a particular cost: 
+\[\pi = \argmin_{\gamma \in \Pi(\mu, \hat{\nu})} \langle \gamma, C\rangle,\]
+where $\Pi(\mu, \hat{\nu}) = \{\gamma \in \R^{n \times K}_+ | \gamma \mathbf{1}=\mu, \gamma^T \mathbf{1}=\hat{\nu}\}$, $\mu=\frac{1}{n}\mathbf{1}$ and $C$ is the cost (loss) matrix such that $C_{ij}$ represents a loss when we classify $x_i$ as class $j$. This procedure is described in Algorithm \ref{alg:main}. Note that this procedure naturally matches the given label distribution specification $\hat{\nu}$.
+
+We wish to use Algorithm 1 for zero-shot classification  given the pretrained model $s_\theta$. To do so, we must select a cost function and produce $C_{ij}$. An ideal choice of such a function is $C_{ij}=-\log P_t(Y=j|X=i)$ such that optimal transport minimizes the negative log posterior under constraints. However, the target distribution $P_t$ is unknown. Instead, we replace the posterior with the classifier scores $s_\theta(x_i,j)$. We highlight that this choice of cost matrix is an natural extension of zero-shot classification under the label distribution constraint. We prove this claim in the next section. First, we show a toy example that shows how $\SYSNAME$ improves zero-shot accuracy.
+
+% \paragraph{Classification as optimal transport}
+% Prior to delving into the main theoretical results, we demonstrate that standard classification—expressed as $\hat{y}_i = \arg \max_{j \in [K]} P_\theta(Y=j|X=x_i)$—can be interpreted as a solution derived from optimal transport.
+
+% \begin{theorem}\label{thm:classification_as_ot}
+% Suppose \[\mu_i=\frac{1}{n} \quad \textit{for } i \in [n],\]\[\nu^{ZS}_j=\frac{1}{n}\sum_{i=1}^n\mathbbm{1}[\hat{y}^{ZS}_i=j],\]
+
+% where $\hat{y}^{ZS}_{i} = \arg \max_{j' \in [K]} P_\theta(Y=j'|X=x_i)$. Then, given $C_{ij} = -\log P_\theta(Y=j|X=x_i)$,
+% \[ \pi = \arg \min_{\gamma \in \Pi(\mu, \nu^{ZS})} \ip{\gamma}{C},\]
+% \[\hat{y}^{OT}_i = \arg \max_{j \in [K]}\pi_{ij}.\]
+% Assuming there is no tie score, i.e. $P(Y=j|X=x_i) \neq P(Y=j'|X=x_i), \forall j \neq j'$, the predictions are equivalent, i.e. $\hat{y}^{OT}_i = \hat{y}^{ZS}_i$ for all $i \in [n]$.
+% \end{theorem}
+
+
+% This theorem has the following implications. First, it suggests that the predictions will remain unchanged if we set $\nu=\nu^{ZS}$. Secondly, Bayes classifiers can be derived through optimal transport, using a (true) cost matrix defined as $C^*_{ij} = -\log P_t(Y=j|X=x_i)$, coupled with the true label distribution $\nu^*$. 
+
+
+% We now provide a high-level description of our proposed algorithm. To perform optimal transport, two primary items are required beyond the downstream task dataset $X$ and the pretrained classifier $s_\theta$: the label distribution specification for the target downstream distribution $\nu$, as well as a cost matrix $C$ where $C_{i,j}$ represents the cost of transporting the prediction of $s_\theta$ for $x_i\in X$ to class $j$.
+
+% While we do not assume knowledge of the ground-truth target distribution label distribution $\nu$, we explore multiple techniques to derive an estimation $\hat \nu$ via the few-shot setting in Section~\ref{subsubsec:exp2_fewshot} and provide theoretical results relating the sensitivity of $\SYSNAME$ to estimation error in $\hat \nu$ within Section~\ref{sec:theoretical_results}.
+% The cost matrix of prediction is defined as $C\in \mathbb R^{n\times K}$, with $C_{ij} =-\log S_{ij}$ for the prediction score matrix defined by $S_{ij}=s_\theta(x_i,j)=P_{\theta}(Y=j|X=x_i)$. 
+
+% Performing optimal transport results in transport map $\pi\in \mathbb R^{n\times K}$, allowing predictions to be obtained as $\hat Y=\{\hat y_i | \hat y_i=\arg \max_{j\in [K]} \pi_{i,j}, \forall i\in [n]\}$. This serves as a post-hoc adjustment of predictions, with the procedure described in further detail in Algorithm \ref{alg:main}.
+
+
+\paragraph{Example.} % TODO: this paragraph is possibly removed.
+To illustrate the benefits of $\SYSNAME$, consider the following example for binary classification. We have two data points, $X=\{x_1,x_2\}$ with $Y=\{1,2\}$, and true label distribution $\nu=(\frac{1}{2},\frac{1}{2})$.
+Suppose that the zero-shot model's prediction scores are $s_1 = (0.4, 0.6) $ and $s_2 = (0.1, 0.9)$. 
+
+Traditional classification yields $\hat{y}_1=2, \hat{y}_2=2$, producing a 50\% error rate. However, given the cost matrix $C$ derived from the prediction score matrix \[S= \begin{bmatrix}
+0.4 & 0.6 \\
+0.1 & 0.9 
+\end{bmatrix},C= \begin{bmatrix}
+-\log 0.4 & -\log 0.6 \\
+-\log 0.1 & -\log 0.9 
+\end{bmatrix},\] along with $\mu=(0.5, 0.5)$ and $\nu=(0.5, 0.5)$, the optimal transport procedure discovers the transport map $\pi =  \begin{bmatrix}
+0.5 & 0.0 \\
+0.0 & 0.5 
+\end{bmatrix}$,
+yielding $\hat{y}_1=1, \hat{y}_2=2$. This corrects the original zero-shot prediction error. 
+
+% \paragraph{Extension to Online Predictions} While \SYSNAME \ offers lightweight label distribution adaptation, it requires a set of inference data points, making online predictions not plausible. To deal with this requirement, we introduce \ROTTER \ (Reweighting \SYSNAME). \ROTTER \ involves learning a reweighting factor (an estimate of $P_t(Y)/P_s(Y)$) using OTTER's predictions $y_{\text{\SYSNAME}}$ in validation set. Once reweighting parameters are learned, this reweighting can then be applied to adjust probability scores logits without relying on the entire test dataset. For simplicity, we use a reweighting formulation equivalent to logit adjustment in \cite{zhu2024generalized}. The reweighted probability scores of $P_\theta$ with a reweighting parameter vector $r \in \real^K$ defined as $P_{\theta, r}(Y=j|X=x)=\cfrac{r_j P_{\theta}(Y=j|X=x)}{\sum_{j'=1}^K r_{j'} P_\theta(Y=j'|X=x)}$. We learn $r$ with $y_{\SYSNAME}$ using a cross entropy loss. We expect \ROTTER to perform comparably to OTTER (but with the desired benefit of not requiring running $\SYSNAME$ over the entire dataset) by learning the reweighting factor accurately. In the following section, we also provide a theoretical result showing that $r^*=P_t(Y)/P_s(Y)$ is an optimal parameter when learning with $y_{\SYSNAME}$ as pseudolabels.
+
+
+\paragraph{Extension to Online Predictions} 
+While \SYSNAME\ offers efficient label distribution adaptation, it requires a batched set of inference data points, making online predictions challenging. To address this, we introduce \ROTTER\ (Reweighting \SYSNAME), which learns a reweighting factor---an estimate of $P_t(Y)/P_s(Y)$---using \SYSNAME's predictions $y_{\text{\SYSNAME}}$ on a validation set. Once learned, these reweighting parameters can be applied to online predictions by adjusting logit probability scores. We use a reweighting formulation equivalent to logit adjustment in \cite{zhu2024generalized}. The reweighted probability scores of $P_\theta$, with a reweighting vector $r \in \mathbb{R}^K$, are defined as:
+
+\[
+P_{\theta, r}(Y=j|X=x) = \cfrac{r_j P_{\theta}(Y=j|X=x)}{\sum_{j'=1}^K r_{j'} P_\theta(Y=j'|X=x)}.
+\]
+
+The parameter $r$ is learned using cross-entropy loss on $y_{\SYSNAME}$. We expect \ROTTER\ to perform comparably to OTTER, with the additional advantage of not requiring \SYSNAME\ to be run over the entire dataset. In the following section, we provide a theoretical result showing that $r^* = P_t(Y)/P_s(Y)$ is an optimal reweighting parameter when learned from $y_{\SYSNAME}$ as pseudolabels, effectively addressing label shift.

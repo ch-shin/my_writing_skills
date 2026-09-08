@@ -1,0 +1,28 @@
+\section{TODOs}
+\subsection{Theory}
+	\subsubsection{Full Ranking}
+	\begin{enumerate}
+		\item Write details of accuracy estimation using expected distance.
+		\item How does this error $||\theta -\hat{\theta}||$ relate with final error $\mathbb{E}[ K(\pi^*,\hat{\pi})]$
+		\item Get sample complexity bounds for kemeny and weighted kemeny to get $\mathbb{E}[ K(\pi^*,\hat{\pi})]\le \epsilon$
+		Results from \cite{caragiannis2016,optimalMallows2019} can be used here however, in our setting we don't have samples coming from identical distributions i.e. we are aggregating samples generated with same center $\pi^*$ but different $\theta$
+	\end{enumerate}
+	\subsubsection{Partial Ranking}
+	\begin{enumerate}
+		\item Work with Top-k Mallows model from \cite{flavioTopK2018} and try same stuff as we did for full rankings.
+		\item See different options for aggregation and distance notion.
+	\end{enumerate}
+
+\subsection{Experiments}
+\subsubsection{Synthetic Data}
+\begin{enumerate}
+	\item One synthetic experiment to validate the theoretical claims for full rankings. Show parameter errors and Kendall distance between estimated centers and true centers. Emphasis is on non-homogeneous setup (LFs have varying accuracies). 
+	\item One synthetic experiment to validate the theoretical claims for partial rankings. 
+\end{enumerate}
+\subsubsection{Real Data}
+   \begin{enumerate}
+   	\item Find some good applications and datasets, least 1 max 2.
+   	\item Options to try out, movielens, passage-ranking for qa, 
+   \end{enumerate}
+
+\pagebreak

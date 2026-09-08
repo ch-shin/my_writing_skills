@@ -1,0 +1,32 @@
+
+\section{Algorithm details}\label{appsec:algorithm_details}
+
+\paragraph{Prior matching} \cite{liusie2023mitigating} proposed prior matching as a reweighting method for prompt-based classifiers to mitigate word bias --- the distribution shift between pretrained language models' word prior and the class priors in the downstream task. We use it as a zero-shot model adaptation method given a class balance estimation.
+
+Define reweighted probability scores of $P_\theta$ with $r$ as $P_{\theta, r}(Y=j|X=x_i) = \cfrac{r_j P_\theta(Y=j|X=x_i)}{\sum_{j'=1}^K r_{j'} P_\theta(Y=j'|X=x_i)}$.
+Ideally, we hope to estimate the weight vector $r^* \in \mathbb{R}^n$ such that reweighted scores $P_{\theta, r^*}(Y=j|X=x_i)$
+maximizes the accuracy in the target distribution. Since the labels are not given, this is impossible. Instead, prior matching matches the label distribution of predicted classes with the class balance estimate $\hat{\nu}$, i.e.
+\[\hat{r}_j = \argmin_{r_j \in \mathbb{R}}\left|\sum_{i=1}^n 
+P_{\theta, r}(Y=j|X=x_i)-\nu_j \right|.\]
+It can be solved using the standard optimization techniques --- we used \cite{loshchilov2018adamw}. While this is equivalently effective with $\SYSNAME$ when properly optimized, we found that the temperature parameter and learning rate crucially affect the final accuracy, making it less ideal for the zeroshot adaptation. We used the grid search with the small validation set (10 samples per class) in each task to select hyperparameters. The hyperparameter ranges are as follows.
+\begin{itemize}
+    \item Temperature: [1e-3, 1e-4, 1e-5, 1e-6, 1e-7]
+    \item Learning rate: [1e-3, 1e-4, 1e-5, 1e-6, 1e-7]
+\end{itemize}
+
+\paragraph{Black Box Shift Estimation (BBSE)} Label shift adaptation methods \cite{lipton2018detectingbbse,azizzadenesheli2019regularizedrlls,garg2020unifiedmlls} aims to estimate the class balance in the target distribution using the labeled source distribution data and the unlabeled target distribution data. We use Black Box Shift Estimation (BBSE) to estimate the class balance in the downstream task. Algorithm \ref{alg:bbse} describes the procedure. Note that the derivation of this algorithm depends on the label shift assumptions, thus the label distribution estimation with real-world data can be heavily biased.
+
+\begin{algorithm}[t]
+\small
+	\caption{Black Box Shift Estimator (BBSE)}\label{alg:bbse}
+	\begin{algorithmic}
+		\State \textbf{Input:}
+		  Source input data $\mathbf{X^s}=\{x^s_1, \ldots, x^s_m\}$, Source labels $\mathbf{Y^s}=\{y^s_1, \ldots, y^s_m\}$, Target input data $\mathbf{X^t}=\{x^t_1, \ldots, x^t_n\}$, model prediction distribution $P_\theta$
+            \State Estimate the source class balance $\nu^s$ such that $\nu^s_j = \cfrac{\sum_{i=1}^{n} P_{\theta}(Y=j|X=x^s_i)}{m}$
+            \State Compute the naive target class balance $\tilde{\nu}^t$ such that $\tilde{\nu}^t_j = \cfrac{\sum_{i=1}^{n} P_{\theta}(Y=j|X=x^t_i)}{n}$
+            \State Estimate confusion matrix $V$ such that $A_{jk}=\cfrac{1}{m}\sum_{i=1}^m P_\theta(Y=k|X=x^s_i)$
+            \State Estimate the refined target class balance $\hat{\nu}^t=A\tilde{\nu}^t$
+		\RETURN $\hat{\nu}$
+	\end{algorithmic}
+	
+\end{algorithm}

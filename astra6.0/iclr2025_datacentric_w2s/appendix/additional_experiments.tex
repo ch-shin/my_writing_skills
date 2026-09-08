@@ -1,0 +1,175 @@
+\clearpage
+\section{Additional Experimental Results}\label{appsec:additional-experiments}
+
+
+\subsection{Complete Results from Section \ref{subsec:exp_overlap_density_mechanism}}\label{appsubsec:exp_overlap_density_mechanism_full}
+Figure \ref{fig:llm_overlap_exp_full} presents the full experimental results for the 19 LLM datasets and Figure \ref{fig:ws_overlap_exp_full} presents the full experimental results for 9 weak supervision datasets in Section \ref{subsec:data_selection}.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=.85\textwidth]{figures/llm_overlap_exp_full.pdf}
+    \caption{Overlap density versus performance in weak-to-hard generalization with large language models. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled overlap proportion. In general, the strong model's improvement over the weak model tracks the overlap proportion, suggesting that the \sysx\ is indeed an important mechanism for generalization.}
+    \label{fig:llm_overlap_exp_full}
+\end{figure*}
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=.98\textwidth]{figures/weak_supervision_results.pdf}
+    \caption{\small Overlap density mechanism in weak supervision. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled overlap proportion. In many tasks, the strong model (a 4-layer MLP) surpasses the accuracy of the weak model (the label model) as the overlap density ratio increases. Notably, the Controlled W2S model uses less data than the Full WS setting to manage the overlap density proportion.}
+    \label{fig:ws_overlap_exp_full}
+\end{figure*}
+
+
+\newpage
+
+\subsection{Complete Results from Section \ref{subsec:data_selection}}\label{appsubsec:exp_data_selection_full}
+Figures \ref{fig:llm_data_selection_full_group1}, \ref{fig:llm_data_selection_full_group2}, \ref{fig:llm_data_selection_full_group3}, and \ref{fig:llm_data_selection_full_group4} present the full experimental results for the 19 datasets discussed in Section \ref{subsec:data_selection}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/llm_data_selection_linear_probing_full_group1.pdf}
+\caption{Data selection experiments with Algorithm \ref{alg:data_selection}.}
+    \label{fig:llm_data_selection_full_group1}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/llm_data_selection_linear_probing_full_group2.pdf}
+\caption{Data selection experiments with Algorithm \ref{alg:data_selection} (Continued).}
+    \label{fig:llm_data_selection_full_group2}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/llm_data_selection_linear_probing_full_group3.pdf}
+\caption{Data selection experiments with Algorithm \ref{alg:data_selection} (Continued).}
+    \label{fig:llm_data_selection_full_group3}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/llm_data_selection_linear_probing_full_group4.pdf}
+\caption{Data selection experiments with Algorithm \ref{alg:data_selection} (Continued).}
+    \label{fig:llm_data_selection_full_group4}
+\end{figure}
+\newpage
+
+
+\clearpage
+\subsection{Synthetic experiment on easy-only and hard-only density}\label{appsubsec:synthetic-easy-only-and-hard-only} 
+
+
+\begin{figure*}[!t]
+	\centering
+	\subfigure [Easy-only Density]{
+\includegraphics[width=0.35\textwidth]{figures/synthetic_exp_easy_ratio_analysis_overall_acc.pdf}}
+\subfigure [Hard-only Density]{
+\includegraphics[width=0.35\textwidth]{figures/synthetic_exp_hard_ratio_analysis_overall_acc.pdf}}
+\caption{Ablation on the easy-only and hard-only density. Note that the y-axis represents the average accuracy across the easy, hard, and overlap data points. As expected, increasing easy-only and hard-only data points does not lead to weak-to-strong generalization.}
+\label{fig:ablation_easy_hard}
+\end{figure*}
+
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/synthetic_exp_easy_ratio_analysis.pdf}
+    \caption{ Accuracy in each data region in easy-only data controlled synthetic experiments. As expected, increasing the number of easy-only data points does not improve the accuracy of W2S model in hard-only data points (middle).}
+\label{fig:ablation_easy_decomposed}
+\end{figure*}
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/synthetic_exp_hard_ratio_analysis.pdf}
+    \caption{ Accuracy in each data region in hard-only data controlled synthetic experiments. As expected, increasing the number of hard-only data points does not improve the performance of the W2S model due to the high error rate of pseudolabels in hard-only data points.}
+\label{fig:ablation_hard_decomposed}
+\end{figure*}
+
+
+To demonstrate that overlap density is essential for weak-to-strong generalization, we perform an ablation study focusing on easy-only and hard-only densities. We hypothesize that easy-only and hard-only points do not lead to weak-to-strong generalization.
+
+\paragraph{Setup.} We follow the experimental setup described in Section \ref{subsubsec:exp_synthetic_overlap_mechanism}, with modifications to the number of easy-only, hard-only, and overlap data points. In the easy-only ratio ablation, we train the weak-to-strong model exclusively on easy-only points. We fix the number of hard-only points at 100 and overlap points at 10, then incrementally add 5 easy-only points at each step. Similarly, in the hard-only ratio ablation, we train the model exclusively on hard-only points, with the number of easy-only points fixed at 100 and overlap points at 10, while adding 5 hard-only points at each step.
+
+
+\paragraph{Results.} Figure \ref{fig:ablation_easy_hard} presents the average accuracy results in ablation experiments, and Figure \ref{fig:ablation_easy_decomposed}, \ref{fig:ablation_hard_decomposed} show the decomposed views of the accuracy.  The results indicate that increasing the number of easy-only points fails to achieve weak-to-strong generalization, as these points do not contribute information to the hard-only data region, as shown in Figure \ref{fig:ablation_easy_decomposed} (middle). Meanwhile, increasing the number of hard-only points also fails, as the severe label noise impairs the learning of the weak-to-strong model.
+
+\newpage
+
+
+\begin{figure}[t!]
+\includegraphics[width=\textwidth]{figures/synthetic_exp_noise_analysis.pdf}
+    \caption{ Average accuracy for each noise type.}
+\label{fig:synthetic_noise_overall}
+\end{figure}
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=\textwidth]{figures/synthetic_exp_noise_analysis_w2s_easy_noise_decomposed.pdf}
+    \caption{ Accuracy in each data region for the easy noise type (N1).}
+\label{fig:synthetic_noise_easy}
+\end{figure*}
+
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=\textwidth]{figures/synthetic_exp_noise_analysis_w2s_hard_noise_decomposed.pdf}
+    \caption{ Accuracy in each data region for the hard noise type (N2).}
+\label{fig:synthetic_noise_hard}
+\end{figure*}
+
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=\textwidth]{figures/synthetic_exp_noise_analysis_w2s_mixed_noise_decomposed.pdf}
+    \caption{ Accuracy in each data region for the hard noise type (N3).}
+\label{fig:synthetic_noise_overlap}
+\end{figure*}
+
+\subsection{Synthetic experiment on the noise in overlap detection}\label{appsubsec:synthetic-noise-in-overlap-detection}
+In the main synthetic experiment in Section \ref{subsec:exp_synthetic}, we trained a weak-to-strong model exclusively on overlap data points, under the assumption that our overlap detection algorithm is perfect. However, in practice, the overlap detection algorithm may introduce noise. In this section, we investigate the impact of noisy overlap detection on model performance in a fully controlled experimental setup.
+
+\paragraph{Setup.} The experimental setup follows the description in Section \ref{subsubsec:exp_synthetic_overlap_mechanism}
+, with specific modifications to the weak-to-strong model’s training data points. We examine three noise scenarios characterized by the overlap detection error rate $\epsilon$. These scenarios are as follows: (1) Mixed noise: Half of the errors select easy-only points, and the other half select hard-only points; (2) Easy noise: All errors select easy-only points; (3) Hard noise: All errors select hard-only points. The number of data points in the weak-to-strong model training set is similarly distributed as before. Starting with $n_{\text{easy}}=100, n_{\text{hard}}=500, n_{\text{overlap}}=10$, we increment $n_{\text{overlap}}$ by 10 each time. Accordingly, the weak-to-strong model’s training data is derived from the following distributions:
+
+\begin{itemize}
+    \item (N1) Easy noise: $\epsilon n_{\text{overlap}}  \text{ easy points }+ (1-\epsilon)n_{\text{overlap}} \text{ overlap points}$
+    \item (N2) Hard noise: $\epsilon n_{\text{overlap}} \text{ hard points } + (1-\epsilon)n_{\text{overlap}} \text{ overlap points}$
+    \item (N3) Mixed noise: $\cfrac{\epsilon n_{\text{overlap} }}{2}\text{ easy points } + \cfrac{\epsilon n_{\text{overlap}}}{2} \text{ hard points }+ (1-\epsilon) \text{ overlap points}$
+\end{itemize}
+
+
+\paragraph{Results.} Figure \ref{fig:synthetic_noise_overall} presents the overall accuracy for each noise type, while Figure \ref{fig:synthetic_noise_easy}, \ref{fig:synthetic_noise_hard}, \ref{fig:synthetic_noise_overlap} show the decomposed accuracy for each noise type. As expected, mixed noise and hard noise reduce the data efficiency of overlap points. Hard noise, purely adding randomly labeled hard points, significantly reduces the data efficiency of overlap data points. Interestingly, while easy noise has minimal impact at low error rates, it significantly degrades performance when the error rate is high ($\epsilon \geq 0.3$). This degradation is due to the model assigning higher weights to easy features under high easy noise conditions, leading the weak-to-strong model to over-rely on these features at high error rates.
+
+\newpage
+
+\subsection{Overlap Density Mechanism Without Neural Networks}\label{appsubsec:ws_other_architecture}
+One might assume that the overlap density mechanism is primarily a feature of deep neural network architectures, given that our experiments mainly use deep neural networks as strong models. While deep neural networks offer useful representations, we demonstrate that the overlap density mechanism also appears without neural networks. 
+
+\paragraph{Setup.} We adopt the same weak supervision experiment setup as in Section \ref{subsec:exp_overlap_density_mechanism}, except that we use raw inputs for the overlap detection algorithm and XGBoost \citep{chen2016xgboost} as the strong model.
+
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=.98\textwidth]{figures/weak_supervision_xgb_raw_results.pdf}
+    \caption{\small Overlap density mechanism in weak supervision with XGBoost as the weak-to-strong model. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled overlap proportion.}
+    \label{fig:ws_overlap_exp_raw_xgb}
+\end{figure*}
+
+\paragraph{Results.} Figure \ref{fig:ws_overlap_exp_raw_xgb} presents the experimental results. Although the outcomes appear noisier due to the less powerful representations, which lead to a noisier overlap detection algorithm, we can still observe that the overlap density mechanism is effective—improvements in the weak-to-strong model correspond with increases in overlap density.
+
+\newpage
+
+
+\subsection{Transferability of Detected Overlap Density}\label{appsubsec:ws_transferrability}
+Since overlap detection relies on the model's representation, one might assume that overlap points are model-dependent --- different weak models and weak-to-strong models would have different overlap points. However, we hypothesize that the overlap property is a latent property of data and therefore the detected overlap points are transferable across models.
+
+\paragraph{Setup.} We use the same setup as in Section \ref{subsec:exp_overlap_density_mechanism}, except that overlap/non-overlap points are detected using a 4-layer DNN trained on pseudolabels in $\Dw2s$. We then evaluate XGBoost as the weak-to-strong model after training it on $\Dw2s$.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=.98\textwidth]{figures/weak_supervision_xgb_transferred_results.pdf}
+    \caption{\small Overlap density mechanism in weak supervision with XGBoost as the weak-to-strong model and transferred overlap points from 4-layer ReLU networks. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled overlap proportion.}
+    \label{fig:ws_overlap_exp_trasnferred_xgb}
+\end{figure*}
+
+\paragraph{Results.} Figure \ref{fig:ws_overlap_exp_trasnferred_xgb} shows the experimental results. We can observe a similar trend to that in Section \ref{subsec:exp_overlap_density_mechanism}, supporting our hypothesis.
+\newpage

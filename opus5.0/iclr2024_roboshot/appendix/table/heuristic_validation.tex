@@ -1,0 +1,35 @@
+\renewcommand{\arraystretch}{0.9}
+
+% in preamble if not already:
+% \usepackage{booktabs}
+% \usepackage[table]{xcolor}
+
+\begin{table*}[t!]
+\caption{Aggregation performance across different scoring datasets, measured by MAE ($\downarrow$; mean $\pm$ std).}
+\vspace{-8pt}
+\label{tab:results_scoring_heuristic_best}
+\centering
+\small
+\begin{tabular*}{0.98\textwidth}{@{\extracolsep{\fill}}lccccccc}
+\toprule
+& \textbf{ASSET} & \textbf{FeedbackQA} & \textbf{HelpSteer2} & \textbf{Review-5K} & \textbf{Summarize} & \textbf{UltraFeedback} & \textbf{Yelp} \\
+\midrule
+Heuristic &
+\cellcolor{green!20}$27.148 \pm 0.133$ &
+\cellcolor{green!20}$0.753 \pm 0.002$ &
+\cellcolor{green!20}$0.991 \pm 0.019$ &
+\cellcolor{green!20}$1.950 \pm 0.006$ &
+\cellcolor{green!20}$1.325 \pm 0.003$ &
+\cellcolor{green!20}$0.622 \pm 0.006$ &
+\cellcolor{green!20}$0.694 \pm 0.005$ \\
+Best &
+\cellcolor{green!20}$27.148 \pm 0.133$ &
+\cellcolor{green!20}$0.753 \pm 0.002$ &
+$0.981 \pm 0.013$ &
+\cellcolor{green!20}$1.950 \pm 0.006$ &
+\cellcolor{green!20}$1.325 \pm 0.003$ &
+\cellcolor{green!20}$0.622 \pm 0.006$ &
+\cellcolor{green!20}$0.694 \pm 0.005$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

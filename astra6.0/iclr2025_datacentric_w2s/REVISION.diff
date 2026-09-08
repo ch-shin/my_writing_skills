@@ -1,0 +1,486 @@
+--- mywriting/iclr2025_datacentric_w2s/appendix/experiment_details.tex
++++ astra6.0/iclr2025_datacentric_w2s/appendix/experiment_details.tex
+@@ -5,7 +5,7 @@
+ 
+ In Wrench experiments, we used a subset of Wrench benchmark\citep{zhang2021wrench}, which includes CDR, Census, Commercial, iMDb, Mushroom, SMS, Spambase, Tennis, Yelp, and Youtube datasets.
+ 
+-\paragraph{Dataset sizes} Table \ref{tab:llm_dataset_size}, \ref{tab:ws_dataset_size} show dataset sizes, the sizes of detected easy-only, hard-only, and overlap sizes, and $\nctrl$ that is used for overlap mechanism experiments in Section \ref{subsec:exp_overlap_density_mechanism}.
++\paragraph{Dataset sizes} Table \ref{tab:llm_dataset_size}, \ref{tab:ws_dataset_size} show dataset sizes, the numbers of detected easy-only, hard-only, and overlap points, and $\nctrl$ that is used for overlap mechanism experiments in Section \ref{subsec:exp_overlap_density_mechanism}.
+ 
+ \begin{table}[!htp]\centering
+ \caption{Summary of data statistics from Section  \ref{subsubsec:exp_synthetic_overlap_mechanism}. The mean and standard deviation are calculated from 20 repeated experiments, each using different random seeds.}\scriptsize\label{tab:llm_dataset_size}
+@@ -53,10 +53,10 @@
+ 
+ \newpage
+ 
+-\paragraph{Synthetic datasets.} Synthetic datasets in Section \ref{subsec:exp_synthetic} are genarated with Gaussian mixture distribution. We first sample mean parameters $\muo = \begin{bmatrix}
++\paragraph{Synthetic datasets.} Synthetic datasets in Section \ref{subsec:exp_synthetic} are generated from a Gaussian mixture distribution. We first sample mean parameters $\muo = \begin{bmatrix}
+ \tmue \\
+ \tmuh
+-\end{bmatrix}$ from uniform distribution, where $\tmue \in \real ^{d_{\text{easy}}}$ and $\tmuh \in \real ^{d_{\text{hard}}}$. We set $\mue = \begin{bmatrix}
++\end{bmatrix}$ from a uniform distribution, where $\tmue \in \real ^{d_{\text{easy}}}$ and $\tmuh \in \real ^{d_{\text{hard}}}$. We set $\mue = \begin{bmatrix}
+ \tmue \\
+ 0
+ \end{bmatrix}$, $\muh = \begin{bmatrix}
+@@ -70,6 +70,6 @@
+ \[P(X|Y=1) \sim \pie \mathbf{N}(\mue, \Sigma_{\text{easy}})+ \pih \mathbf{N}(\muh, \Sigma_{\text{hard}}) + \pio \mathbf{N}(\muo, \Sigma_{\text{overlap}})\]
+ \[P(X|Y=-1) \sim \pie \mathbf{N}(-\mue, \Sigma_{\text{easy}})+ \pih \mathbf{N}(-\muh, \Sigma_{\text{hard}}) + \pio \mathbf{N}(-\muo, \Sigma_{\text{overlap}}),\] where $\pie \geq 0, \pih \geq 0, \pio \geq 0$,  $\pie+\pih+\pio=1$. We control parameters $\pie, \pih, \pio$ to see how they affect the weak to strong generalization.
+ 
+-We fixed $n_{\text{easy}}=n_{\text{hard}}=100$ and increase 5 overlap data points each time. We trained weak-to-strong model on overlap data points only.
++We fixed $n_{\text{easy}}=n_{\text{hard}}=100$ and added 5 overlap points at each step. We trained the weak-to-strong model only on overlap points.
+ 
+ \paragraph{Computing resources} We used a GPU cluster with 8 NVIDIA A100 SXM2 40GB HBM2 NV-LINK, 2x Intel® Xeon Cascade Lake 5218 (2.3GHz) Processor (24-Core), 16x 32 GB ECC REG DDR4-2933 RAM.
+--- mywriting/iclr2025_datacentric_w2s/appendix/extended_related_works.tex
++++ astra6.0/iclr2025_datacentric_w2s/appendix/extended_related_works.tex
+@@ -1,5 +1,5 @@
+ \section{Extended Related Work}\label{appsec:extended-related-work}
+-\paragraph{Theory of Weak-To-Strong Generalization.} Several theoretical approaches have been proposed to explain weak-to-strong generalization, reflecting growing interest in this area of research. \cite{somerstep2024statisticalw2s} frame weak-to-strong generalization as a transfer learning problem, where latent knowledge from weak models is transferred to strong models. They propose label refinement to address the limitations of naive fine-tuning on pseudolabels, i.e. naive fine-tuning often leads to the strong model replicating the errors of the weak models. \cite{charikar2024quantifyingw2s} present a theoretical framework rooted in convex analysis to explain weak-to-strong generalization. They suggest that the disagreements between strong models and weak models’ pseudolabels predicts weak-to-strong generalization performance. This aligns with our theory, where a strong model trained on overlap density corrects pseudolabels on hard data points. Finally, \cite{lang2024theory} introduce a framework that explains pseudolabel correction and coverage expansion based on the expansion property and model robustness. We specifically characterize where such expansions occur and provide both theoretical and empirical validation of how they lead to weak-to-strong generalization.
++\paragraph{Theory of Weak-To-Strong Generalization.} Several theoretical approaches explain weak-to-strong generalization. \cite{somerstep2024statisticalw2s} frame weak-to-strong generalization as a transfer learning problem, where latent knowledge from weak models is transferred to strong models. They propose label refinement to address the limitations of naive fine-tuning on pseudolabels, i.e. naive fine-tuning often leads to the strong model replicating the errors of the weak models. \cite{charikar2024quantifyingw2s} present a theoretical framework rooted in convex analysis to explain weak-to-strong generalization. They suggest that the disagreements between strong models and weak models’ pseudolabels predict weak-to-strong generalization performance. This aligns with our theory, where a strong model trained on overlap density corrects pseudolabels on hard data points. Finally, \cite{lang2024theory} introduce a framework that explains pseudolabel correction and coverage expansion based on the expansion property and model robustness. We specifically characterize where such expansions occur and provide both theoretical and empirical validation of how they lead to weak-to-strong generalization.
+ 
+ \paragraph{Evaluating the Difficulty of Data Points.} 
+ The idea that certain points are more difficult than others has a long history. There are several ways to define hardness in supervised learning alone. These include closeness to the decision boundary, as in active learning \citep{dasgupta2005analysis, Hanneke2014Book}, low-confidence points, as in selective classification \citep{Yaniv2010Selective, Yaniv2017Selective}, points (or sets of points) with high values of the loss function, and heuristic rules applied to the data \citep{sun2024easy}.
+@@ -12,8 +12,8 @@
+ %
+ The main difference between these works and ours is that we are less concerned with any single point and model training in general, but with an \emph{overall data mechanism} that is relevant to the weak-to-strong generalization setting. 
+ 
+-\paragraph{\rebuttal{Data Curation and Selection}} \rebuttal{Selecting subsets of data to achieve better performance with less data has been extensively studied, particularly in the context of foundation model training. \cite{xie2023importanceresample} introduce Data Selection with Importance Resampling (DSIR), which selects pretraining data for language models by estimating importance weights in a reduced feature space, aligning the selected data distribution with a desired target distribution. Similarly, \cite{ankner2024perplexed} use the perplexity of smaller models to curate pretraining datasets, while \cite{wettig2024qurating} employ quality qualifiers to assign scores and steer data curation process. \cite{xialess} use influence functions to curate instruction-tuning datasets. Finally, \cite{li2024datacomp} present DataComp for Language Models (DCLM), a benchmark designed to evaluate dataset curation strategies within a general data curation pipeline for pretraining large language models. Our overlap detection process aligns with the broader theme of data curation but is specifically tailored to the context of weak-to-strong generalization.}
++\paragraph{\rebuttal{Data Curation and Selection}} \rebuttal{Selecting subsets of data to achieve better performance with less data has been extensively studied, particularly in the context of foundation model training. \cite{xie2023importanceresample} introduce Data Selection with Importance Resampling (DSIR), which selects pretraining data for language models by estimating importance weights in a reduced feature space, aligning the selected data distribution with a desired target distribution. Similarly, \cite{ankner2024perplexed} use the perplexity of smaller models to curate pretraining datasets, while \cite{wettig2024qurating} employ quality qualifiers to assign scores and guide the data curation process. \cite{xialess} use influence functions to curate instruction-tuning datasets. Finally, \cite{li2024datacomp} present DataComp for Language Models (DCLM), a benchmark designed to evaluate dataset curation strategies within a general data curation pipeline for pretraining large language models. Our overlap detection process aligns with the broader theme of data curation but is specifically tailored to the context of weak-to-strong generalization.}
+ 
+-\rebuttal{In a more general context, \cite{campi2023compression} introduce a theoretical framework for compression functions in learning, laying the foundation for data selection methods. Building on this framework, \cite{paccagnan2024p2l} propose Pick2Learn (P2L) meta-algorithmic framework, which iteratively selects data subsets until a specified appropriateness criterion is satisfied, producing a compressed dataset that preserves most of the relevant information. While the concept of overlap density bears a conceptual resemblance to the output of the P2L algorithm—both aim to identify data subsets that generalize effectively, overlap density explicitly addresses the noise inherent in pseudolabels generated by weak supervisors, making it particularly suited for weak-to-strong generalization. Nonetheless, P2L algorithm could potentially be adapted for overlap detection, provided an appropriate criterion for overlap identification is defined within its framework.}
++\rebuttal{In a more general context, \cite{campi2023compression} introduce a theoretical framework for compression functions in learning, laying the foundation for data selection methods. Building on this framework, \cite{paccagnan2024p2l} propose Pick2Learn (P2L) meta-algorithmic framework, which iteratively selects data subsets until a specified appropriateness criterion is satisfied, producing a compressed dataset that preserves most of the relevant information. While the concept of overlap density bears a conceptual resemblance to the output of the P2L algorithm—both aim to identify data subsets that generalize effectively, overlap density explicitly addresses the noise inherent in pseudolabels generated by weak supervisors, making it particularly suited for weak-to-strong generalization. Nonetheless, the P2L algorithm could be adapted for overlap detection, provided an appropriate criterion for overlap identification is defined within its framework.}
+ 
+ % , with some recent breakthroughs in the context of foundation model training. This includes studies into the order and scheduling of training data to use the various properties of the data present from different sources \cite{chen2023skillitdatadrivenskillsframework}. Recent approaches focus on compression theory and reducing the size of the necessary training data  \cite{campi2024compressiongeneralizationlearning}, and selecting data points with guarantees on the resulting statistical risk \cite{paccagnan2024p2l}. In contrast, our work focuses on selecting the best data source to continue sampling from, without having access to new samples without including them.}--- mywriting/iclr2025_datacentric_w2s/appendix/additional_experiments.tex
++++ astra6.0/iclr2025_datacentric_w2s/appendix/additional_experiments.tex
+@@ -8,14 +8,14 @@
+ \begin{figure*}
+     \centering
+     \includegraphics[width=.85\textwidth]{figures/llm_overlap_exp_full.pdf}
+-    \caption{Overlap density versus performance in weak-to-hard generalization with large language models. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled proportion of overlap density. In general, the strong model's improvement over the weak model tracks the overlap proportion, suggesting that the \sysx\ is indeed an important mechanism for generalization.}
++    \caption{Overlap density versus performance in weak-to-hard generalization with large language models. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled overlap proportion. In general, the strong model's improvement over the weak model tracks the overlap proportion, suggesting that the \sysx\ is indeed an important mechanism for generalization.}
+     \label{fig:llm_overlap_exp_full}
+ \end{figure*}
+ 
+ \begin{figure*}
+     \centering
+     \includegraphics[width=.98\textwidth]{figures/weak_supervision_results.pdf}
+-    \caption{\small Overlap density mechanism in weak supervision. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled proportion of overlap density. In many tasks, the strong model (a 4-layer MLP) surpasses the accuracy of the weak model (the label model) as the overlap density ratio increases. Notably, the Controlled W2S model uses less data compared to the Full WS setting to manage the overlap density proportion.}
++    \caption{\small Overlap density mechanism in weak supervision. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled overlap proportion. In many tasks, the strong model (a 4-layer MLP) surpasses the accuracy of the weak model (the label model) as the overlap density ratio increases. Notably, the Controlled W2S model uses less data than the Full WS setting to manage the overlap density proportion.}
+     \label{fig:ws_overlap_exp_full}
+ \end{figure*}
+ 
+@@ -80,7 +80,7 @@
+ \begin{figure*}[t!]
+     \centering
+     \includegraphics[width=0.7\textwidth]{figures/synthetic_exp_hard_ratio_analysis.pdf}
+-    \caption{ Accuracy in each data region in hard-onlydata controlled synthetic experiments. As expected, increasing the number of hard-only data points does not improve the performance of the W2S model due to the high error rate of pseudolabels in hard-only data points.}
++    \caption{ Accuracy in each data region in hard-only data controlled synthetic experiments. As expected, increasing the number of hard-only data points does not improve the performance of the W2S model due to the high error rate of pseudolabels in hard-only data points.}
+ \label{fig:ablation_hard_decomposed}
+ \end{figure*}
+ 
+@@ -125,7 +125,7 @@
+ \end{figure*}
+ 
+ \subsection{Synthetic experiment on the noise in overlap detection}\label{appsubsec:synthetic-noise-in-overlap-detection}
+-In the main synthetic experiment in Section \ref{subsec:exp_synthetic}, we trained a weak-to-strong model exclusively on overlap data points, under the assumption that our overlap detection algorithm is perfect. However, in practice, the overlap detection algorithm may introduce noise. In this section, we investigate the impact of noisy overlap detection on model performance in a fully controllabel experiment setup.
++In the main synthetic experiment in Section \ref{subsec:exp_synthetic}, we trained a weak-to-strong model exclusively on overlap data points, under the assumption that our overlap detection algorithm is perfect. However, in practice, the overlap detection algorithm may introduce noise. In this section, we investigate the impact of noisy overlap detection on model performance in a fully controlled experimental setup.
+ 
+ \paragraph{Setup.} The experimental setup follows the description in Section \ref{subsubsec:exp_synthetic_overlap_mechanism}
+ , with specific modifications to the weak-to-strong model’s training data points. We examine three noise scenarios characterized by the overlap detection error rate $\epsilon$. These scenarios are as follows: (1) Mixed noise: Half of the errors select easy-only points, and the other half select hard-only points; (2) Easy noise: All errors select easy-only points; (3) Hard noise: All errors select hard-only points. The number of data points in the weak-to-strong model training set is similarly distributed as before. Starting with $n_{\text{easy}}=100, n_{\text{hard}}=500, n_{\text{overlap}}=10$, we increment $n_{\text{overlap}}$ by 10 each time. Accordingly, the weak-to-strong model’s training data is derived from the following distributions:
+@@ -137,12 +137,12 @@
+ \end{itemize}
+ 
+ 
+-\paragraph{Results.} Figure \ref{fig:synthetic_noise_overall} presents the overall accuracy for each noise type, while Figure \ref{fig:synthetic_noise_easy}, \ref{fig:synthetic_noise_hard}, \ref{fig:synthetic_noise_overlap} show the decomposed accuracy for each noise type. We can observe Mixed noise and hard noise deteriorates data efficiency on overlap ratio as expected. Hard noise, purely adding randomly labeled hard points, significantly drops data efficiency of overlap data points. Interestingly, while easy noise has minimal impact at low error rates, it significantly degrades performance when the error rate is high ($\epsilon \geq 0.3$). This degradation is due to the model assigning higher weights to easy features under high easy noise conditions, leading the weak-to-strong model to over-rely on these features at high error rates.
++\paragraph{Results.} Figure \ref{fig:synthetic_noise_overall} presents the overall accuracy for each noise type, while Figure \ref{fig:synthetic_noise_easy}, \ref{fig:synthetic_noise_hard}, \ref{fig:synthetic_noise_overlap} show the decomposed accuracy for each noise type. As expected, mixed noise and hard noise reduce the data efficiency of overlap points. Hard noise, purely adding randomly labeled hard points, significantly reduces the data efficiency of overlap data points. Interestingly, while easy noise has minimal impact at low error rates, it significantly degrades performance when the error rate is high ($\epsilon \geq 0.3$). This degradation is due to the model assigning higher weights to easy features under high easy noise conditions, leading the weak-to-strong model to over-rely on these features at high error rates.
+ 
+ \newpage
+ 
+ \subsection{Overlap Density Mechanism Without Neural Networks}\label{appsubsec:ws_other_architecture}
+-One might assume that the overlap density mechanism is primarily a feature of deep neural network architectures, given that our experiments mainly use deep neural networks as strong models. While deep neural networks offer useful representations, we demonstrate that the overlap density mechanism can also be shown even without the use of neural networks. 
++One might assume that the overlap density mechanism is primarily a feature of deep neural network architectures, given that our experiments mainly use deep neural networks as strong models. While deep neural networks offer useful representations, we demonstrate that the overlap density mechanism also appears without neural networks. 
+ 
+ \paragraph{Setup.} We adopt the same weak supervision experiment setup as in Section \ref{subsec:exp_overlap_density_mechanism}, except that we use raw inputs for the overlap detection algorithm and XGBoost \citep{chen2016xgboost} as the strong model.
+ 
+@@ -150,7 +150,7 @@
+ \begin{figure*}
+     \centering
+     \includegraphics[width=.98\textwidth]{figures/weak_supervision_xgb_raw_results.pdf}
+-    \caption{\small Overlap density mechanism in weak supervision with XGBoost as the weak-to-strong model. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled proportion of overlap density.}
++    \caption{\small Overlap density mechanism in weak supervision with XGBoost as the weak-to-strong model. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled overlap proportion.}
+     \label{fig:ws_overlap_exp_raw_xgb}
+ \end{figure*}
+ 
+@@ -162,12 +162,12 @@
+ \subsection{Transferability of Detected Overlap Density}\label{appsubsec:ws_transferrability}
+ Since overlap detection relies on the model's representation, one might assume that overlap points are model-dependent --- different weak models and weak-to-strong models would have different overlap points. However, we hypothesize that the overlap property is a latent property of data and therefore the detected overlap points are transferable across models.
+ 
+-\paragraph{Setup.} We use the same setup as in Section \ref{subsec:exp_overlap_density_mechanism}, except that overlap/non-overlap points are detected using a 4-layer DNN trained on pseudolabels in $\Dw2s$. and then the weak-to-strong model evaluation is performed with XGBoost after training it on $\Dw2s$.
++\paragraph{Setup.} We use the same setup as in Section \ref{subsec:exp_overlap_density_mechanism}, except that overlap/non-overlap points are detected using a 4-layer DNN trained on pseudolabels in $\Dw2s$. We then evaluate XGBoost as the weak-to-strong model after training it on $\Dw2s$.
+ 
+ \begin{figure*}
+     \centering
+     \includegraphics[width=.98\textwidth]{figures/weak_supervision_xgb_transferred_results.pdf}
+-    \caption{\small Overlap density mechanism in weak supervision with XGBoost as the weak-to-strong model and transferred overlap points from 4-layer ReLU networks. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled proportion of overlap density.}
++    \caption{\small Overlap density mechanism in weak supervision with XGBoost as the weak-to-strong model and transferred overlap points from 4-layer ReLU networks. The red lines represent the accuracies of strong models trained on true labels, while the blue dashed lines indicate the accuracies of weak models on the test set. The green dashed lines (Full W2S) show the accuracies of weak-to-strong models trained on the entire pseudolabeled dataset. Lastly, the Controlled W2S lines represent the accuracies of strong models trained on data with a controlled overlap proportion.}
+     \label{fig:ws_overlap_exp_trasnferred_xgb}
+ \end{figure*}
+ 
+--- mywriting/iclr2025_datacentric_w2s/appendix/algorithm_details.tex
++++ astra6.0/iclr2025_datacentric_w2s/appendix/algorithm_details.tex
+@@ -37,4 +37,4 @@
+ 
+ \paragraph{Threshold selection.} For the thresholds in Algorithm \ref{alg:overlap_detection}, we used a change point detection algorithm, specifically the binary segmentation method \citep{sen1975binseg}, applied to the sorted confidence and overlap scores. \rebuttal{The implementation used the ruptures Python package \citep{truong2020ruptures}. Change point detection methods identify points where statistical properties of a data sequence shift. In our approach, we assume that the distributions of confidence scores and overlap scores vary across hard-only, easy-only, and overlap regions, allowing the change point detection method to identify these differences. Alternatively, segmentation methods like K-means clustering could also be used for this purpose.}
+ 
+-\paragraph{Overlap scoring.} While we provide a theory for inner product scores and taking maximum as our algorithm to identify overlap density, we used the absolute value of the cosine similarity in large language model experiments and weak supervision experiments after testing various statistics like mean, median, 75th percentile, and Euclidean distance instead of the inner product. The core intuition is that overlap points are closer in distribution to hard-only points than to easy-only points. \rebuttal{We} anticipate other measures could capture this intuition, with influence functions \citep{koh2017understanding} being a promising alternative for future work. Additionally, when using neural networks, we computed overlap points from the last layer activations rather than the inputs, as this provided clearer signals in practice.+\paragraph{Overlap scoring.} Our theory analyzes inner product scores, and our algorithm takes their maximum to identify overlaps. In the large language model and weak supervision experiments, we used absolute cosine similarity after testing alternatives, including the mean, median, 75th percentile, and Euclidean distance. The core intuition is that overlap points are closer in distribution to hard-only points than to easy-only points. \rebuttal{We} anticipate other measures could capture this intuition, with influence functions \citep{koh2017understanding} being a promising alternative for future work. Additionally, when using neural networks, we identified overlap points using the last layer activations rather than the inputs, as this provided clearer signals in practice.--- mywriting/iclr2025_datacentric_w2s/appendix/theory_details.tex
++++ astra6.0/iclr2025_datacentric_w2s/appendix/theory_details.tex
+@@ -15,7 +15,7 @@
+ % \end{align*}
+ % Canceling out $\min_{f\in \cF_s}R_{\ell,D}(f)$ on both sides, we obtain the desired result $R_{\ell,D}^{(strong)}(\hat{f}) < R^{(weak)}_{\ell,D}(f)$.
+ \subsection{Proof of Theorem \ref{thm:pseudolabel_correction}}\label{appsubsec:proof-pseudolabel-correction}
+-We provide a theoretical result building off \cite{lang2024theory}. The main idea is that the strong model can generalize better by learning from overlap data points, which leads to the expansion property and pseudolabel correction phenomenon in \cite{lang2024theory}. We begin by adopting the definitions from \cite{lang2024theory}.
++We provide a theoretical result building on \cite{lang2024theory}. The main idea is that the strong model can generalize better by learning from overlap data points, which leads to the expansion property and pseudolabel correction phenomenon in \cite{lang2024theory}. We begin by adopting the definitions from \cite{lang2024theory}.
+ 
+ \paragraph{Notations.}
+ Let $\rvx$ denote a random variable with distribution $\cD$, and $\vx$ represent its realizations. We assume the existence of a ground-truth labeler $y: \cX \to \cY = {1,\ldots,k}$ and a weak model (pseudolabeler) $\fw: \cX \to \cY \cup \{\abst\}$, which assigns to each $\vx$ either a label from $\cY$ or the abstention symbol $\abst$.
+@@ -184,7 +184,7 @@
+ \[\ph=\P(\Dho|S_i)\]
+ \[\po=\P(\Dov|S_i)\]
+ 
+-Our goal is to show how the overlap density can make strong model perform better in $\ph$ based on (robust) expansion property. Our main assumption is $\cM'_\eta(S_i^{\text{good}} \cap \Dov, \cF)$ satisfies $(c, q, \eta)$ robust expansion on $(\Sb \cap \Dho, \Sg \cap \Dov)$. It captures our intuition that strong model can learn something useful for hard data points from overlap data points.
++Our goal is to show how overlap density can improve the strong model's performance in $\ph$ through the (robust) expansion property. Our main assumption is $\cM'_\eta(S_i^{\text{good}} \cap \Dov, \cF)$ satisfies $(c, q, \eta)$ robust expansion on $(\Sb \cap \Dho, \Sg \cap \Dov)$. This captures the intuition that the strong model can learn patterns from overlap points that are useful for predicting hard points.
+ 
+ In this setup, the trivial error bound obtained by perfectly mimicking the weak pseudolabeler is \[\err(f, y|S_i)= (\pe + \po)\varepsilon_1 + \ph \varepsilon_2 .\]  We claim that $\err(f, y|S_i \cap \Dho) < \varepsilon_2$ when the expansion coefficient $c$ — representing generalization from overlap density to hard density — is large, the model error rate in the overlap density is low, and the model exhibits sufficient robustness. Consequently, the large amount of weak-to-strong generalization can be attributed to $\ph(\varepsilon_2 - \err(f, y|S_i \cap \Dho))$, as observed in our synthetic experiments.
+ 
+@@ -297,7 +297,7 @@
+ \err(f, y|T_i \cap \Dh) \leq \P(R_\eta(f)^c|T_i \cap \Dho) + \max\left(q, \cfrac{\err(f, \fw|S_i \cap \Dov)}{c(1-\varepsilon_1)}\right)\]
+ \end{theorem}
+ \begin{proof}
+-Again, the proof follows the similar steps to \cite{lang2024theory}. Define $M_i = \{x: f(x)\neq y(x)\} \cap T_i \cap \Dho$ as the set of mistakes of $f$ in $T_i \cap \Dho$, and let $U_i=M_i \cap R_\eta(f)$. Let $E_i=\{x \in S_i \cap \Dov\}$ be the set of points in $S_i \cap \Do$ where $f$ disagrees with the weak labels. Since we have $\err(f, \fw|S_i \cap \Dov)=\P(E_i|S_i)$ and $\err(f, y|T_i \cap \Dho)=\P(M_i|T_i \cap \Dho) \leq \P(U_i|T_i\cap \Dho) + \P(R_\eta(f)^c|T_i \cap \Dho)$ by union bound, it suffices to bound $\P(R_\eta(f)^c|T_i \cap \Dho)$. Since $U_i \subset R_\eta(f)$, we have $\P(\tilde{\cN}(U_i)|\Sg \cap \Dov) \geq P_{1-\eta}(U_i, \Sg \cap \Dov)$ by Lemma \ref{lemma:robust-nbhrd-enough-weight}. Also, $U_i \in \cM_{\eta}(T_i, \cF)$ by definition. Then, $\P(U_i|T_i \cap \Dho) > q$ and $(c,q,\eta)$-robust expansion implies
++Again, the proof follows steps similar to those in \cite{lang2024theory}. Define $M_i = \{x: f(x)\neq y(x)\} \cap T_i \cap \Dho$ as the set of mistakes of $f$ in $T_i \cap \Dho$, and let $U_i=M_i \cap R_\eta(f)$. Let $E_i=\{x \in S_i \cap \Dov\}$ be the set of points in $S_i \cap \Do$ where $f$ disagrees with the weak labels. Since we have $\err(f, \fw|S_i \cap \Dov)=\P(E_i|S_i)$ and $\err(f, y|T_i \cap \Dho)=\P(M_i|T_i \cap \Dho) \leq \P(U_i|T_i\cap \Dho) + \P(R_\eta(f)^c|T_i \cap \Dho)$ by union bound, it suffices to bound $\P(R_\eta(f)^c|T_i \cap \Dho)$. Since $U_i \subset R_\eta(f)$, we have $\P(\tilde{\cN}(U_i)|\Sg \cap \Dov) \geq P_{1-\eta}(U_i, \Sg \cap \Dov)$ by Lemma \ref{lemma:robust-nbhrd-enough-weight}. Also, $U_i \in \cM_{\eta}(T_i, \cF)$ by definition. Then, $\P(U_i|T_i \cap \Dho) > q$ and $(c,q,\eta)$-robust expansion implies
+ \[\P\rebuttal{(}\tilde{\cN}(U_i)|\Sg \cap \Dov) \geq P_{1-\eta}(U_i, \Sg \cap \Dov) > c\P(U_i|T_i \cap \Dho).\]
+ We proceed in two cases.
+ \paragraph{Case 1:}$\P(U_i|T_i \cap \Dho) \leq q$. In this case, we directly obtain $\err(f, y|T_i \cap \Dho)=\P(M_i|T_i \cap \Dho) \leq \P(R_\eta(f)^c|T_i \cap \Dho) + \P(U_i|T_i\cap \Dho) \leq \P(R_\eta(f)^c|T_i \cap \Dho) + q$.
+--- mywriting/iclr2025_datacentric_w2s/sections/background.tex
++++ astra6.0/iclr2025_datacentric_w2s/sections/background.tex
+@@ -1,5 +1,5 @@
+ \section{Related Work}
+-We give a brief description of related areas. Our work is complementary to many of these, as our focus is on understanding \emph{what forms} of data promote weak-to-strong generalization---and how to obtain more of it---rather than new frameworks or training approaches. Extend related work is provided in Appendix \ref{appsec:extended-related-work}.
++We give a brief description of related areas. Our work is complementary to many of these, as our focus is on understanding \emph{what forms} of data promote weak-to-strong generalization---and how to obtain more of it---rather than new frameworks or training approaches. Extended related work is provided in Appendix \ref{appsec:extended-related-work}.
+ 
+ \noindent \textbf{Self-Training and Data-Efficient Learning.} Strategies that attempt to train high-quality models with less labeled data date back to the infancy of machine learning \citep{ScudderOld}. 
+ %
+@@ -9,7 +9,7 @@
+ %
+ Instead, we seek to understand what aspects of data result in stronger performance---and how to obtain more of the data that drives it. 
+ 
+-\noindent \textbf{Weak-to-Strong Generalization and Superalignment.} A particularly interesting application of weak-to-strong generalization is that of \emph{superalignment}. 
++\noindent \textbf{Weak-to-Strong Generalization and Superalignment.} One application of weak-to-strong generalization is \emph{superalignment}. 
+ %
+ Superalignment, in the narrow sense, is the notion of aligning a superintelligent system to human values. 
+ %
+@@ -23,7 +23,7 @@
+ %
+ In contrast, our work provides a concrete characterization of the data that induces weak-to-strong generalization: overlap density.
+ %
+-Building on the theoretical framework from \cite{lang2024theory}, we derive new theoretical results that illuminate how overlap density drives weak-to-strong generalization.
++Building on the theoretical framework from \cite{lang2024theory}, we derive new theoretical results that characterize how overlap density drives weak-to-strong generalization.
+ 
+ 
+ % \paragraph{Data Valuation.}
+--- mywriting/iclr2025_datacentric_w2s/sections/conclusion.tex
++++ astra6.0/iclr2025_datacentric_w2s/sections/conclusion.tex
+@@ -1,16 +1,16 @@
+ \section{Conclusion}
+ We studied a data-centric mechanism that explains weak-to-strong generalization. 
+ %
+-This mechanism is centered on easy-hard overlaps: points where weak models leverage easy patterns for accurate labeling, while strong models learn hard patterns to generalize to hard-only points.
++This mechanism is centered on easy-hard overlaps: points where weak models use easy patterns for accurate labeling, while strong models learn hard patterns to generalize to hard-only points.
+ %
+-We studied this idea conceptually, theoretically, and empirically; the latter in multiple popular settings.
++We studied this idea conceptually and theoretically, and evaluated it empirically in multiple popular settings.
+ %
+ Finally, we introduced algorithms for identifying overlapping points and determining, given a limited data budget, which data sources should be queried to maximize weak-to-strong generalization. 
+ 
+ %\noindent \textbf{Limitations \& Future Work.} 
+ Our study was limited to a simple version of what is likely to be a more complex mechanism in many realistic settings.
+ %
+-We are interested in extending this work in several directions.
++Several extensions remain open.
+ %
+ These include allowing more complex patterns (multiple levels of overlapping difficulties), further theoretical results, and studying additional variations for the overlap identification procedure.  
+ 
+--- mywriting/iclr2025_datacentric_w2s/sections/abstract.tex
++++ astra6.0/iclr2025_datacentric_w2s/sections/abstract.tex
+@@ -1,18 +1,17 @@
+ \begin{abstract}
+-The weak-to-strong generalization phenomenon is the driver for important machine learning applications including highly data-efficient learning and, most recently, performing \emph{superalignment}.  
++Weak-to-strong generalization drives machine learning applications including highly data-efficient learning and, most recently, \emph{superalignment}.  
+ %
+-While decades of research have resulted in numerous algorithms that produce strong empirical performance, understanding what \textbf{\emph{aspects of data}} enable weak-to-strong generalization has been understudied. 
++Decades of research have produced numerous algorithms with strong empirical performance, but the \textbf{\emph{aspects of data}} that enable weak-to-strong generalization remain understudied. 
+ %
+ We propose a simple data-centric mechanism that characterizes weak-to-strong generalization: the \emph{\sysx}.
+ %
+-Intuitively, generalization tracks the number of points that contain overlaps, i.e., both easy patterns (learnable by a weak model) and challenging patterns (only learnable by a stronger model), as with such points, weak predictions can be used to learn challenging patterns by stronger models.
++Intuitively, generalization tracks the number of points containing both easy patterns (learnable by a weak model) and challenging patterns (only learnable by a stronger model). On these overlapping points, weak predictions allow stronger models to learn challenging patterns.
+ %
+-We provide a practical overlap detection algorithm to find such points in datasets and leverage them to 
+-learn, among \emph{multiple} sources of data, which to query when seeking to maximize \sysx \ and thereby enhance weak-to-strong generalization. 
++We provide a practical algorithm to detect these points and identify which of \emph{multiple} data sources to query to maximize \sysx \ and thereby enhance weak-to-strong generalization. 
+ %
+ We present a theoretical result showing that the generalization benefit is a function of the \sysx \  and a regret bound for our data selection algorithm.
+ %
+-Empirically, we validate the mechanism and the overlap detection algorithm on a wide array of settings. 
++Empirically, we validate the mechanism and the overlap detection algorithm across a range of settings. 
+ %
+ % On benchmark datasets for weak-to-strong generalization, our data source selection approach demonstrates superior data efficiency, achieving the same accuracy as random sampling while using only $\sim$ 60\% of the data on average.
+ % On a benchmark dataset for weak-to-strong generalization, our approach provides a lift of 2.4 points when compared to randomly sampling data.
+--- mywriting/iclr2025_datacentric_w2s/sections/theory.tex
++++ astra6.0/iclr2025_datacentric_w2s/sections/theory.tex
+@@ -20,7 +20,7 @@
+ %\subsection{Generalization bounds}
+ \subsection{Weak-to-Strong Generalization via Overlap Expansion}
+ 
+-We build off of the framework in \cite{lang2024theory}, where generalization is governed by an \emph{expansion} property.  Specifically, we show that the weak-to-strong model can correct the weak model's pseudolabels on hard data points $\Dho$, since the pseudolabels produced by the weak model are (relatively) accurate on overlapping points and the strong model can learn hard patterns that address hard data points. We first introduce the relevant definitions and outline our setup.
++We build on the framework in \cite{lang2024theory}, where generalization is governed by an \emph{expansion} property.  Specifically, we show that the weak-to-strong model can correct the weak model's pseudolabels on hard data points $\Dho$, since the pseudolabels produced by the weak model are (relatively) accurate on overlapping points and the strong model can learn hard patterns that address hard data points. We first introduce the relevant definitions and outline our setup.
+ 
+ \begin{definition}[Expansion]\citep{lang2024theory}
+ \label{def:relative-expansion}
+@@ -37,7 +37,7 @@
+ 
+ 
+ \paragraph{Problem Setup.}
+-We use the setup described in Section \ref{subsec:overlap-density-mechanism}. Additionally, let $S_i$ represent the dataset whose labels are class $i$, $\Sg$ be the correctly pseudolabeled subset of $S_i$, and $\Sb$ the incorrectly pseudolabeled subset of $S_i$. With a little abuse of notation, we denote the true labeling function as $y$. Our goal is to show how overlap density translates into the strong model's generalization on points in $\Dho$ via the expansion property. Our key assumption is that the data distribution and the weak-to-strong model behavior on $\Sg \cap \Dov$ expands through the neighborhood structure to $\Sb \cap \Dho$, where the weak model struggles with hard patterns, relying on robustness. This assumption captures the intuition that the strong model can learn patterns usable for predicting the hard points from the overlap points. We state a simplified version of the theorem first; the full version is in the Appendix \ref{appsubsec:proof-pseudolabel-correction}. 
++We use the setup described in Section \ref{subsec:overlap-density-mechanism}. Additionally, let $S_i$ represent the dataset whose labels are class $i$, $\Sg$ be the correctly pseudolabeled subset of $S_i$, and $\Sb$ the incorrectly pseudolabeled subset of $S_i$. With a slight abuse of notation, we denote the true labeling function as $y$. Our goal is to show how overlap density translates into the strong model's generalization on points in $\Dho$ via the expansion property. Our key assumption is that the data distribution and the weak-to-strong model behavior on $\Sg \cap \Dov$ expands through the neighborhood structure to $\Sb \cap \Dho$, where the weak model struggles with hard patterns, relying on robustness. This assumption captures the intuition that the strong model can learn patterns usable for predicting the hard points from the overlap points. We state a simplified version of the theorem first; the full version appears in Appendix \ref{appsubsec:proof-pseudolabel-correction}. 
+ \begin{theorem}\label{thm:pseudolabel_correction} Suppose $\P$ satisfies $(c,q)$ expansion on $(\Sb\cap \Dho, \Sg\cap \Dov)$ for some $c > 0$. Consider an arbitrary \rebuttal{$\eta$-robust} classifier $\fwtos$ such that $\P(\fwtos(\rvx)\neq \fw(\rvx)$ at $\rvx$|$S_i \cap \Dov) \leq 1\rrebuttal{-q}-\varepsilon_1$. Then, the classifier $\fwtos$, $\fwtos$ satisfies the following error bound:
+ \begin{align*}
+ \err(\fwtos, y|S_i \cap &\Dho) \leq \err(\fwtos, \fw|S_i \cap \Dho) + \varepsilon_2 \\
+@@ -49,7 +49,7 @@
+ % \paragraph{\rrebuttal{Remark 2.}} \rrebuttal{Assume that for any fixed $q \in (0,1)$, $c$ is optimal (i.e. any smaller value of $c$ fails the expansion criterion). Increasing $q$ will cause $c$ to increase as well, but we have a constraint $q \leq 1-\P(\fwtos(\rvx)\neq \fw(\rvx)$ at $\rvx$|$S_i \cap \Dov) - \varepsilon_1$.}
+ 
+ 
+-\rebuttal{The full statement and proof are provided in Appendix \ref{appsubsec:proof-pseudolabel-correction}, and additional coverage expansion result is provided in Appendix \ref{appsubsec:coverage-expansion}}. \rrebuttal{We note that the bound is highly dependent on the neighborhood function $\cN$ which determines the parameters $c$ and $q$. To understand the role of $q$, suppose that for any fixed $q \in (0,1)$, $c$ is optimal (i.e. any smaller value of $c$ fails the expansion criterion). Then, increasing $q$ will cause $c$ to increase as well, but we have a constraint $q \leq 1-\P(\fwtos(\rvx)\neq \fw(\rvx)$ at $\rvx$|$S_i \cap \Dov) - \varepsilon_1$ from $\eta$-robust condition, which subsequently constrains c as well.}
++\rebuttal{The full statement and proof are provided in Appendix \ref{appsubsec:proof-pseudolabel-correction}, and an additional coverage expansion result is provided in Appendix \ref{appsubsec:coverage-expansion}}. \rrebuttal{We note that the bound is highly dependent on the neighborhood function $\cN$ which determines the parameters $c$ and $q$. To understand the role of $q$, suppose that for any fixed $q \in (0,1)$, $c$ is optimal (i.e. any smaller value of $c$ fails the expansion criterion). Then, increasing $q$ will cause $c$ to increase as well, but we have a constraint $q \leq 1-\P(\fwtos(\rvx)\neq \fw(\rvx)$ at $\rvx$|$S_i \cap \Dov) - \varepsilon_1$ from $\eta$-robust condition, which subsequently constrains c as well.}
+ 
+ This bound demonstrates that weak-to-strong generalization is achievable \emph{as long as the overlap density expands to a sufficient extent} (i.e., large $c$), the error rate in estimating the correct overlap density is low $\left(\text{i.e., small }\err(\fwtos, \fw|S_i^{\text{good}} \cap \Dov)\right)$,\rebuttal{and $f_{w2s}$ is adversarially robust $\left(\text{i.e. small }\P(R_\eta(\fwtos)^c|S_i^{good} \cap \Dov)\right)$}. \rrebuttal{
+ Specifically, when $\fwtos$ exactly replicates $\fw$, we have $\err(\fwtos, y|S_i \cap \Dho)=\varepsilon_2$. We aim for a tighter bound than this. Pseudolabel correction is provably achieved when the right-hand side is less than $\varepsilon_2$, and the improvement of the bound over $\varepsilon_2$ can be quantified as
+@@ -62,15 +62,15 @@
+ % }
+ % \rrebuttal{For instance, consider the case where $\err(\fwtos, \fw|S_i^{\text{good}} \cap \Dov)=0, \rebuttal{\P(R_\eta(\fwtos)^c|S_i^{good} \cap \Dov)}=0$. In this scenario, we have \[\err(\fwtos, y|S_i \cap \Dho) \leq \err(\fwtos, \fw|S_i \cap \Dho)+(1-2c)\epsilon_2.\] The expansion coefficient $c$ explains the success of weak-to-strong generalization. Especially when $c>0.5$, the error rate of $\fwtos$ in $\Dho$ is less than its accuracy regarding the pseudolabels in $\Dho$.}
+ 
+-This result largely follows from the framework in \cite{lang2024theory}; the upshot is that the overlap density mechanism is consistent with existing frameworks for weak-to-strong generalization. However, as we shall soon see, it offers a critical advantage: it permits us to operate with a data-centric perspective that enables users to \emph{improve weak-to-strong generalization}.
++This result largely follows from the framework in \cite{lang2024theory}, showing that overlap density is consistent with existing accounts of weak-to-strong generalization. It also supports a data-centric approach to \emph{improving weak-to-strong generalization}.
+ 
+ %Note that we are emphasizing the specific portion of the data where expansion occurs and supports weak-to-strong generalization in \cite{lang2024theory}, rather than presenting entirely new results. 
+ 
+ \subsection{Theoretical Guarantees for Overlap Detection and Data Selection}\label{subsec:theory_overlap_detection}
+-Equipped with the previous result, we provide a theoretical guarantee of our overlap detection algorithm under a Gaussian mixture assumption. We  derive a regret bound of our UCB-based data selection algorithm for overlap density maximization.
++We next provide a theoretical guarantee for our overlap detection algorithm under a Gaussian mixture assumption. We also derive a regret bound for our UCB-based data selection algorithm for overlap density maximization.
+ 
+ 
+-\paragraph{Overlap Detection.} We provide a theoretical guarantee for the overlap score under the \rrebuttal{assumptions} described in Section \ref{subsec:overlap-density-mechanism}, i.e. $x = [\xe, \xh]$, where $\xe \in \mathbb{R}^{d_{\text{easy}}}$ and $\xh \in \mathbb{R}^{d_{\text{hard}}}$. \rebuttal{Let \(\tilde{x}=g(x)=[\xe, \mathbf{0}]\) represent the input vector for the weak model, where hard features from \(x\) are zeroed out.} More detailed setup specific to this section is described in Appendix \ref{setup:overlap_detection}.
++\paragraph{Overlap Detection.} We provide a theoretical guarantee for the overlap score under the \rrebuttal{assumptions} described in Section \ref{subsec:overlap-density-mechanism}, i.e. $x = [\xe, \xh]$, where $\xe \in \mathbb{R}^{d_{\text{easy}}}$ and $\xh \in \mathbb{R}^{d_{\text{hard}}}$. \rebuttal{Let \(\tilde{x}=g(x)=[\xe, \mathbf{0}]\) represent the input vector for the weak model, where hard features from \(x\) are zeroed out.} The detailed setup for this section is described in Appendix \ref{setup:overlap_detection}.
+ For \( x \in \Dho \), \rrebuttal{$\tilde{x} = [\mathbf{0}, \mathbf{0}]$, so the weak model prediction probability is \( \fw(x) = \sigma(\theta^\top \tilde{x}) = \sigma(0) = 0.5 \)\rrebuttal{, which corresponds to the minimum confidence score}. This ensures the perfect accuracy of detecting hard-only points \rrebuttal{using Algorithm 2 with $\tau_{\text{hard}}= 0.5$}. Next, we aim to separate overlap points from easy-only points.
+ Under the Gaussian mixture assumption in \ref{setup:overlap_detection}, we have $\Xeo \sim \mathbf{N}(\mue, cI)$, and $\Xov \sim \mathbf{N}(\muo, cI)$, where $\muo = [\tmue, \tmuh]^\top, \mue = [\tmue, 0]^\top$. To show the effectiveness of overlap separation from easy-only points in Algorithm \ref{alg:overlap_detection}, we demonstrate that \( \Xov^\top \Xho \) and \( \Xeo^\top \Xho \) exhibit a distributionally distinguishable gap.}
+ 
+@@ -82,7 +82,7 @@
+ % where $\nu^2 =\frac{8}{3}dc^2 + 3c \norm{\muh}_2^2$ and $b = 4c$.
+ \end{theorem}
+ 
+-This result shows the average gap $\norm{\muh}_{2}^2$ between  \( \Xov^\top \Xho \) and \( \Xeo^\top \Xho \) and the bound on the probability that the overlap score of an easy-only point exceeds that of an overlap point. The error bound result implies that the accuracy of the overlap detection algorithm deteriorates as the noise level $c$ and dimension $d$ increase. The proof is provided in Appendix \ref{appsubsec:overlap-detection-proof}.
++This result shows the average gap $\norm{\muh}_{2}^2$ between  \( \Xov^\top \Xho \) and \( \Xeo^\top \Xho \) and the bound on the probability that the overlap score of an easy-only point exceeds that of an overlap point. The error bound implies that the accuracy of the overlap detection algorithm deteriorates as the noise level $c$ and dimension $d$ increase. The proof is provided in Appendix \ref{appsubsec:overlap-detection-proof}.
+ 
+ 
+ \paragraph{Data Selection.} We provide a regret bound for our data selection algorithm (Algorithm \ref{alg:data_selection}), which quantifies the gap in overlap density between selecting the optimal data source in every round and using our algorithm, which balances exploration and exploitation through the UCB algorithm. \rebuttal{Let $o(s) = \P(\Do|\cD_s)$ be the population overlap density of source $s$, $\bar{o}_t(s)={|\bar{O}_t(s)|}/{|\bar{D}_t(s)|}$ be the empirical overlap density of source $s$ at round $t$, and $o^* = \max_s o(s)$ be the optimal overlap density. The following theorem establishes an upper bound on the expected average regret at round $t$, $\E[o^* - \bar{o}_t]$.}
+--- mywriting/iclr2025_datacentric_w2s/sections/framework.tex
++++ astra6.0/iclr2025_datacentric_w2s/sections/framework.tex
+@@ -18,12 +18,12 @@
+ 
+ \section{A Simple Data Mechanism For Weak-to-Strong Generalization}
+ \label{sec:method}
+-Our goal is two-fold. First, we seek to understand what properties of our data provide the possibility of weak-to-strong generalization. We introduce a simple mechanism (easy-hard overlap), formalize it, and provide a theoretical result showing that it indeed characterizes generalization.
+-
+-Second, equipped with this mechanism, we wish to understand how to maximize weak-to-strong generalization. Specifically, under a data budget and with access to multiple sources of data, how can we prioritize sources that lead to greatest generalization? To address this challenge, we introduce a simple algorithm that estimates which sources have the greatest \sysx. 
++We have two goals. First, we seek to understand which data properties enable weak-to-strong generalization. We introduce a simple mechanism (easy-hard overlap), formalize it, and provide a theoretical result showing that it indeed characterizes generalization.
++
++Second, equipped with this mechanism, we wish to understand how to maximize weak-to-strong generalization. Specifically, under a data budget and with access to multiple sources of data, how can we prioritize sources that lead to the greatest generalization? To address this challenge, we introduce a simple algorithm that estimates which sources have the greatest \sysx. 
+ 
+ \subsection{The Overlap Density Mechanism}\label{subsec:overlap-density-mechanism}
+-We start with an extremely simple theoretical model; afterwards, we will comment on extensions that are likely to be encountered in real-life data. Nevertheless, perhaps surprisingly, the basic mechanism often tracks weak-to-strong generalization in real settings. 
++We start with a simple theoretical model, then discuss extensions relevant to real data. Despite its simplicity, the mechanism often tracks weak-to-strong generalization in real settings. 
+  
+ \paragraph{Setup.} We have access to a dataset $\Dtr = \{(x_1, y_1), \ldots, (x_n, y_n)\}$. Here, $(x,y) \sim \mathcal{D}$, $x \in \mathcal{X}$, $y \in \mathcal{Y}$, and $\mathcal{D}$ is some distribution. In addition, we have access to a dataset $\Dw2s = \{x_{n+1}, \ldots, x_{n+m}\}$ where we do not have access to any ground-truth labels. 
+ %
+@@ -44,7 +44,7 @@
+ 
+ \paragraph{\rrebuttal{Assumptions and Notation.}}
+ For simplicity, we will assume that $x = [\xe, \xh]$, where $\xe \in \mathbb{R}^{d_{\text{easy}}}$ and $\xh \in \mathbb{R}^{d_{\text{hard}}}$ (\rebuttal{in practice, this is not necessary}). Here, $\xe$ are features producing easy patterns, learnable by the weak model, while $\xh$ are hard patterns, which cannot be used by the weak model to obtain accurate predictions.
+-In practice, feature vectors \emph{are not a priori decomposed into such patterns}. To address this, we introduce an algorithm to estimate this identification later.
++In practice, feature vectors \emph{are not a priori decomposed into such patterns}. To address this, we later introduce an algorithm to identify overlapping points.
+ 
+ We note that any dataset $D$ can be partitioned into
+ \begin{itemize}[noitemsep,topsep=0pt]
+@@ -74,9 +74,9 @@
+ 
+ 
+ 
+-\paragraph{Generalizing Beyond the Weak Model.} Next, model $\fwtos$ is trained on dataset $\Dw2s$ with its noisy labels. Since $\fwtos$, by assumption, has the capacity to learn the hard pattern, it can do so in the presence of noise as well. This is a well-known observation \citep{natarajan2013learning}. Crucially, however, since the noise level $\varepsilon_2$ for $D_{\text{hard only}}$ is typically severe, $\fwtos$ can \emph{only learn} hard patterns from points in $D_{\text{overlap}}$. As a result, the sample complexity for learning these hard patterns are given by $|D_{\text{overlap}}|$---and \emph{not the entire dataset size $m$}.
+-
+-At test time, $\fwtos$ has learned the easy patterns, and so will have a similar error rate as $\fw$, but, unlike $\fw$, will have a much smaller error rate on the hard patterns. We illustrate this idea in a synthetic scenario in  Figure~\ref{fig:illustration1} (right). Here, we observe \emph{three regimes}. First, when there are very few overlaps (left), the weak-to-strong model may struggle to learn the hard pattern, potentially compromising even its ability to predict easy ones. Afterwards, as the proportion of overlap points increases, the weak-to-strong model begins to dramatically improve, correctly predicting on easy points while simultaneously learning the hard patterns. Finally, the weak-to-strong model's accuracy approaches that of the strong model trained on true labels (right-most region).
++\paragraph{Generalizing Beyond the Weak Model.} Next, model $\fwtos$ is trained on dataset $\Dw2s$ with its noisy labels. Since $\fwtos$, by assumption, has the capacity to learn the hard pattern, it can do so in the presence of noise as well. This is a well-known observation \citep{natarajan2013learning}. Crucially, however, since the noise level $\varepsilon_2$ for $D_{\text{hard only}}$ is typically severe, $\fwtos$ can \emph{only learn} hard patterns from points in $D_{\text{overlap}}$. As a result, the sample complexity for learning these hard patterns is given by $|D_{\text{overlap}}|$---and \emph{not the entire dataset size $m$}.
++
++At test time, $\fwtos$ has learned the easy patterns, and so will have a similar error rate as $\fw$, but, unlike $\fw$, will have a much smaller error rate on the hard patterns. We illustrate this idea in a synthetic scenario in  Figure~\ref{fig:illustration1} (right). Here, we observe \emph{three regimes}. First, when there are very few overlaps (left), the weak-to-strong model may struggle to learn the hard pattern, potentially compromising even its ability to predict easy ones. As the proportion of overlap points increases, the weak-to-strong model begins to dramatically improve, correctly predicting on easy points while simultaneously learning the hard patterns. Finally, the weak-to-strong model's accuracy approaches that of the strong model trained on true labels (right-most region).
+ 
+ 
+ 
+@@ -99,9 +99,9 @@
+ 
+ % \paragraph{Generalizing Beyond the Weak Model.} After training, $\fw$ has learned the easy pattern, and can therefore make predictions on any points in $D_{\text{overlap}} \cup D_{\text{easy only}}$, as these points contain the easy patterns. However, it will not be able to make predictions in $D_{\text{hard only}} \cup D_{\text{neither}}$. We denote the error rates as $\varepsilon_1 = \P(\fw(x) \neq y \mid (x,y) \in D_{\text{overlap}} \cup D_{\text{easy only}})$ and $\varepsilon_2 = \P(\fw(x) \neq y \mid (x,y) \in D_{\text{hard only}} \cup D_{\text{neither}})$. Thus, when labeling $\Dw2s$, the predictions of $\fw$ will be either reliable (in the first case), or highly unreliable (in the second case). Then, the labels for dataset $D_2$ (labeled by $\fw$) are noisy with rates $\varepsilon_1, \varepsilon_2$. 
+ 
+-% Next, model $\fwtos$ is trained on dataset $\Dw2s$ with its noisy labels. Since $\fwtos$, by assumption, has the capacity to learn the hard pattern, it can do so in the presence of noise as well. This is a well-known observation \citep{natarajan2013learning}. Crucially, however, since the noise level $\varepsilon_2$ for $D_{\text{hard only}}$ is typically severe, $\fw$ can \emph{only learn} hard patterns from points in $D_{\text{overlap}}$. As a result, the sample complexity for learning these hard patterns are given by $|D_{\text{overlap}}|$---and \emph{not the entire dataset size $m$}.
+-
+-% At test time, $\fwtos$ has learned the easy patterns, and so will have a similar error rate as $\fw$, but, unlike $\fw$, will have a much smaller error rate on the hard patterns. We illustrate this idea in a synthetic scenario in  Figure~\ref{fig:illustration1} (right). Here, we observe \emph{three regimes}. First, when there are very few overlaps (left), the weak-to-strong model may struggle to learn the hard pattern, potentially compromising even its ability to predict easy ones. Afterwards, as the proportion of overlap points increases, the weak-to-strong model begins to dramatically improve, correctly predicting on easy points while simultaneously learning the hard patterns. Finally, the weak-to-strong model's accuracy approaches that of the strong model trained on true labels (right-most region).
++% Next, model $\fwtos$ is trained on dataset $\Dw2s$ with its noisy labels. Since $\fwtos$, by assumption, has the capacity to learn the hard pattern, it can do so in the presence of noise as well. This is a well-known observation \citep{natarajan2013learning}. Crucially, however, since the noise level $\varepsilon_2$ for $D_{\text{hard only}}$ is typically severe, $\fw$ can \emph{only learn} hard patterns from points in $D_{\text{overlap}}$. As a result, the sample complexity for learning these hard patterns is given by $|D_{\text{overlap}}|$---and \emph{not the entire dataset size $m$}.
++
++% At test time, $\fwtos$ has learned the easy patterns, and so will have a similar error rate as $\fw$, but, unlike $\fw$, will have a much smaller error rate on the hard patterns. We illustrate this idea in a synthetic scenario in  Figure~\ref{fig:illustration1} (right). Here, we observe \emph{three regimes}. First, when there are very few overlaps (left), the weak-to-strong model may struggle to learn the hard pattern, potentially compromising even its ability to predict easy ones. As the proportion of overlap points increases, the weak-to-strong model begins to dramatically improve, correctly predicting on easy points while simultaneously learning the hard patterns. Finally, the weak-to-strong model's accuracy approaches that of the strong model trained on true labels (right-most region).
+ 
+ 
+ %, but the noise introduced by the weak model’s labels creates a ceiling  This ceiling can be reduced through denoising techniques \citep{natarajan2013learning, rooyen18Noise}.
+@@ -141,7 +141,7 @@
+ %
+ Given a limited budget to obtain unlabeled data points from these sources, which ones should we prioritize?
+ %
+-Clearly, to maximize weak-to-strong generalization, we should target the sources $\mathcal{D}_i$ with the largest overlap density.
++To maximize weak-to-strong generalization, we should target the sources $\mathcal{D}_i$ with the largest overlap density.
+ %
+ However, we face two challenges: {\bf (C1)} we do not know a priori which sources have this property, and, {\bf (C2)} even with access to data from these sources, \emph{overlaps are latent}. 
+ %
+@@ -154,16 +154,16 @@
+ % We propose a simple algorithm,  Algorithm~\ref{alg:data_selection}, that resolves these two challenges. First, to handle C1, we use stochastic bandit algorithms \citep{lattimore2020bandit}, which are well-suited for managing the exploration-exploitation trade-off. These algorithms sequentially select actions (or ``arms'') to maximize cumulative rewards. In our context, the data sources correspond to the arms and the average reward is linked to the overlap density of a data source. Our approach, based on the UCB (Upper Confidence Bound) algorithm \citep{auer2002ucb}, involves balancing the exploration of lesser-known data sources, seeking to uncover their potential, with the exploitation of data sources known to have high overlap density. Specifically, we assume that each data source $\D_k$ has an overlap density $o_k$, with noise arising from the sampling process and our overlap detection algorithm. UCB algorithm starts with sampling from each data source once. And then, in each round, data is sampled from data source with maximal upper confidence bound. The upper confidence bound considers the estimation of overlap density plus the confidence radius that induces exploration of less tried data sources. \rebuttal{For more detailed version of Algorithm, refer to Algorithm \ref{alg:data_selection_full}.}
+ 
+ \rebuttal{
+-We propose Algorithm \ref{alg:data_selection} to address these two challenges. For C1, we leverage stochastic bandit algorithms \citep{lattimore2020bandit}, which balance exploration and exploitation. Here, data sources act as arms, and their average reward correspond to overlap density. Using the UCB (Upper Confidence Bound) algorithm \citep{auer2002ucb}, we explore underutilized data sources while exploiting those with high overlap density. Each data source $\D_s$ has an overlap density $o_s$, influenced by noise from the sampling process and overlap detection. Initially, we sample each source once. In subsequent iterations, we choose the source with the highest UCB. This is computed as the sum of the estimated overlap density and a confidence radius that promotes exploration (Algorithm \ref{alg:data_selection_full}).}
++We propose Algorithm \ref{alg:data_selection} to address these two challenges. For C1, we use stochastic bandit algorithms \citep{lattimore2020bandit}, which balance exploration and exploitation. Here, data sources act as arms, and their average rewards correspond to overlap density. Using the UCB (Upper Confidence Bound) algorithm \citep{auer2002ucb}, we explore underutilized data sources while exploiting those with high overlap density. Each data source $\D_s$ has an overlap density $o_s$, influenced by noise from the sampling process and overlap detection. Initially, we sample each source once. In subsequent iterations, we choose the source with the highest UCB. This is computed as the sum of the estimated overlap density and a confidence radius that promotes exploration (Algorithm \ref{alg:data_selection_full}).}
+ 
+ 
+ To estimate the overlap densities, we must address C2. 
+ We propose an overlap detection algorithm (Algorithm \ref{alg:overlap_detection}) \rebuttal{based on two insights from our data model in Section \ref{subsec:overlap-density-mechanism}, i.e. $x = [\xe, \xh]$.
+ \begin{enumerate}
+-    \item Weak models are less confident on hard-only points because they lacks access to hard features.
++    \item Weak models are less confident on hard-only points because they lack access to hard features.
+     \item Overlap points are more closely aligned with hard-only points than easy-only points are.
+ \end{enumerate}
+-We provide theoretical support for these in Section \ref{subsec:theory_overlap_detection}. Based on these, we use confidence scores to separate hard-only data points first, and then use the absolute values of inner products as overlap scores to distinguish overlap points from easy-only points. 
++We provide theoretical support for these in Section \ref{subsec:theory_overlap_detection}. We therefore first use confidence scores to separate hard-only points, then use absolute inner products as overlap scores to distinguish overlap points from easy-only points. 
+ In Algorithm 2, we first identify hard-only points by thresholding weak model confidence scores, split the dataset, and detect overlap points using inner products to distinguish them from easy-only points. We determine thresholds using a change point detection technique \citep{sen1975binseg}.}
+ The intuitions underlying our algorithms are empirically validated in the experiments in Section \ref{subsec:exp_overlap_density_mechanism}, where our overlap detection algorithm effectively isolates overlap points, leading to improved generalization. 
+ 
+--- mywriting/iclr2025_datacentric_w2s/sections/introduction.tex
++++ astra6.0/iclr2025_datacentric_w2s/sections/introduction.tex
+@@ -6,12 +6,12 @@
+ %
+ The goal is to enable the stronger entity to generalize beyond the capabilities of its weaker counterpart---despite relying on its supervision. 
+ %
+-This idea undergirds classical approaches (e.g., self-training, co-training) for data-efficient learning that date back fifty years.
++This idea underlies classical approaches (e.g., self-training, co-training) for data-efficient learning that date back fifty years.
+ %
+-Most recently, it drives embryonic attempts to perform \emph{superalignment}---the process of ensuring systems with capabilities far beyond those of humans align with  human values \citep{burns2023weak}.
++Most recently, it drives early attempts to perform \emph{superalignment}---the process of ensuring systems with capabilities far beyond those of humans align with human values \citep{burns2023weak}.
+ 
+ % Why is it hard? (E.g., why do naive approaches fail?) & Why hasn't it been solved before? (Or, what's wrong with previous proposed solutions? How does mine differ?)
+-The typical flavor of works studying weak-to-strong generalization is to introduce techniques that, given a \emph{fixed} dataset, can obtain the best performance (i.e., provide a strong model that best generalizes to an unseen test set). 
++Work on weak-to-strong generalization typically develops techniques to maximize performance on a \emph{fixed} dataset, seeking a strong model that generalizes well to an unseen test set. 
+ %
+ A vast literature has studied thousands of techniques, including entire areas, such as semi-supervised learning \citep{zhu2022introduction, ouali2020overview}, co-training \citep{Blum98, Ling09}, pseudolabeling \citep{lee2013pseudo, arazo2020pseudo}, self-training \citep{ScudderOld, amini2023selftraining} student-teacher methods \citep{MatiisenStudentTeacher20}, and more. 
+ %
+@@ -25,14 +25,14 @@
+ %
+ This measure, the \textbf{\emph{\sysx}}, considers the potential presence of two kinds of \emph{patterns} (i.e., sets of features or mechanisms for prediction) within each datapoint: an easy pattern---usable by weak and strong models---and a hard pattern, only accessible to the strong model. 
+ %
+-Intuitively, weak models can label points that have both patterns---the overlapping points---by taking advantage of the weak pattern (but cannot accurately label using the hard patterns). 
++Intuitively, weak models can label points that have both patterns---the overlapping points---by using the easy pattern (but cannot accurately label using the hard patterns). 
+ %
+-However, the strong model, using weak predictions obtained on overlapping points, can learn the harder patterns, and therefore \emph{generalize to points \textbf{only} containing these hard patterns.}
++However, the strong model, using weak predictions obtained on overlapping points, can learn the harder patterns and therefore \emph{generalize to points \textbf{only} containing these hard patterns.}
+ %
+ % This high-level notion applies to many scenarios; we instantiate a particular version for our theoretical analysis, then show that the resulting insights are consistent with a range of empirical scenarios.
+ % {\color{blue} This high-level notion applies to many scenarios; we instantiate a particular version for our theoretical analysis, then show that the resulting insights are consistent with a range of empirical scenarios.}
+ 
+-Equipped with this intuition, we characterize the notion of overlap and provide theoretical results building on  a recent theoretical framework for generalization \citep{lang2024theory}. 
++Equipped with this intuition, we characterize the notion of overlap and provide theoretical results building on a recent theoretical framework for generalization \citep{lang2024theory}. 
+ %
+ % We prove a simple generalization bound showing that the overlap ratio indeed governs weak-to-strong generalization.
+ %
+@@ -40,13 +40,13 @@
+ %
+ To address this challenge, we introduce an approach for identifying points with overlaps and build on it to obtain an algorithm that can, when presented with multiple sources of data, estimate which one contains the largest \sysx. 
+ %
+-This suggests a future course of action for practitioners focused on maximizing weak-to-strong generalization: \textbf{\emph{rather than focusing on algorithms, invest in the data}}---and specifically into obtaining data from sources that are likely to produce the most overlaps. 
++This suggests that practitioners seeking to maximize weak-to-strong generalization should \textbf{\emph{invest in the data}}, specifically by acquiring data from sources likely to produce the most overlaps. 
+ 
+ Empirically, we first validate the presence of the mechanism in a variety of real-world settings.
+ %
+-We use the tools we proposed to identify points with overlaps. 
++We use our tools to identify overlapping points. 
+ %
+-This enables us to control how much data with overlaps is included.
++This lets us control how many overlapping points are included.
+ %
+ We do so in two important application areas,
+ %we apply our framework to characterize the possibility for generalization in three important applications:
+--- mywriting/iclr2025_datacentric_w2s/sections/experiment.tex
++++ astra6.0/iclr2025_datacentric_w2s/sections/experiment.tex
+@@ -3,7 +3,7 @@
+     \centering
+     \includegraphics[width=.90\textwidth]{figures/exp_overlap_mechanism_main.pdf}
+      \vspace{-3mm}
+-    \caption{Overlap density versus performance in weak-to-strong generalization with LLMs. Red lines show strong ceiling model accuracies, blue dashed lines represent weak model test accuracies, and W2S lines represent the accuracies of strong models trained on pseudolabeled data with a controlled proportion of overlap density. In general, \textbf{\emph{the strong model's improvement over the weak model tracks the overlap proportion, suggesting that the \sysx\ is indeed an important mechanism for generalization}}. We can observe three different regimes of weak-to-strong generalization in our experiments: a \textbf{low overlap regime}, where the overlap density is insufficient for effective weak-to-strong generalization (here, few points contain overlaps, so choosing to rely on a large overlap proportion translates to a small train set), a \textbf{medium overlap regime}, where the overlap density improves generalization but still yields performance close to that of the weak model, and a \textbf{high-overlap regime}, where the strong model's performance approaches that of the true strong model due to sufficient overlap points.}
++    \caption{Overlap density versus performance in weak-to-strong generalization with LLMs. Red lines show strong ceiling model accuracies, blue dashed lines represent weak model test accuracies, and W2S lines represent the accuracies of strong models trained on pseudolabeled data with a controlled overlap proportion. In general, \textbf{\emph{the strong model's improvement over the weak model tracks the overlap proportion, suggesting that the \sysx\ is indeed an important mechanism for generalization}}. We can observe three different regimes of weak-to-strong generalization in our experiments: a \textbf{low overlap regime}, where the overlap density is insufficient for effective weak-to-strong generalization (here, few points contain overlaps, so choosing to rely on a large overlap proportion translates to a small train set), a \textbf{medium overlap regime}, where the overlap density improves generalization but still yields performance close to that of the weak model, and a \textbf{high-overlap regime}, where the strong model's performance approaches that of the true strong model due to sufficient overlap points.}
+     \label{fig:exp_overlap_mechanism_main}
+    
+ \end{figure*}
+@@ -17,9 +17,9 @@
+ 
+ 
+ \subsection{Weak-to-Strong Generalization via Overlap Density Mechanism}\label{subsec:exp_overlap_density_mechanism}
+-We follow the approach in \cite{burns2023weak}, where the goal is to use large language models as proxies for weak agents supervising superintelligent agents. Our hypothesis is that the overlap density mechanism elicits weak-to-strong generalization in this setting. We anticipate that a higher overlap density generally enhances the performance of weak-to-strong models. Additionally, we hypothesize the existence of three regimes of weak-to-strong generalization from datasets can be observed depending on the amount of overlap data points in the dataset and the noise level of overlap detection.
++We follow the approach in \cite{burns2023weak}, where the goal is to use large language models as proxies for weak agents supervising superintelligent agents. Our hypothesis is that the overlap density mechanism elicits weak-to-strong generalization in this setting. We anticipate that a higher overlap density generally enhances the performance of weak-to-strong models. We also hypothesize that three regimes of weak-to-strong generalization emerge, depending on the number of overlap points and the noise in overlap detection.
+ \begin{itemize} 
+-\item \textbf{Low overlap regime}: Insufficient overlap points or overly noisy  detection hinder weak-to-strong generalization, leading to performance worse than $\fw$.
++\item \textbf{Low overlap regime}: Insufficient overlap points or overly noisy detection hinder weak-to-strong generalization, leading to performance worse than $\fw$.
+ \item \textbf{Medium overlap regime}: Adequate overlap points and moderate noise levels enable weak-to-strong generalization, resulting in performance comparable to, or slightly better than, $\fw$.
+ \item \textbf{High overlap regime}: Sufficient overlap points with minimal noise in overlap detection induce strong weak-to-strong generalization, with performance approaching $\fs$.
+ \end{itemize}
+@@ -31,7 +31,7 @@
+ For the weak supervision setting, we used 9 datasets from the WRENCH weak supervision benchmark \citep{zhang2021wrench}. We used Snorkel \citep{Ratner18} as the label model (weak model), and a 4-layer MLP was used as the strong model.
+ 
+ 
+-\noindent \textbf{Results.} Figure \ref{fig:exp_overlap_mechanism_main} presents the results of this experiment. As expected, we observe that the strong model performance improves as the overlap proportion increases, \emph{providing evidence for the overlap density mechanism's role} in weak-to-strong generalization. Also, we were able to observe three regimes of weak-to-strong generalization by our overlap detection method. We showcased each case in LLM and weak supervision settings, respectively. Full experimental results are provided in Appendix \ref{appsubsec:exp_overlap_density_mechanism_full}. Additionally, the ablation study on model architecture in the weak supervision setting is presented in Appendix \ref{appsubsec:ws_other_architecture}, and the transferability study in Appendix \ref{appsubsec:ws_transferrability}.
++\noindent \textbf{Results.} Figure \ref{fig:exp_overlap_mechanism_main} presents the results of this experiment. As expected, we observe that the strong model performance improves as the overlap proportion increases, \emph{providing evidence for the overlap density mechanism's role} in weak-to-strong generalization. Our overlap detection method also reveals three regimes of weak-to-strong generalization. We illustrate each regime in the LLM and weak supervision settings. Full experimental results are provided in Appendix \ref{appsubsec:exp_overlap_density_mechanism_full}. Additionally, the ablation study on model architecture in the weak supervision setting is presented in Appendix \ref{appsubsec:ws_other_architecture}, and the transferability study in Appendix \ref{appsubsec:ws_transferrability}.
+ 
+ 
+ \subsection{Data Source Selection via Overlap Detection}\label{subsec:data_selection}
+@@ -44,12 +44,12 @@
+ 	\centering
+ \includegraphics[width=0.9\textwidth]{figures/llm_data_selection_linear_probing_main.pdf}
+ \vspace{-3mm}
+-\caption{Data selection results with Algorithm \ref{alg:data_selection} for Amazon Polarity and DREAM datasets. We report the average of 20 repeated experiments with different seeds. We observe that the data source selection procedure, based on overlap density estimation, can produce enhancements over random sampling across data sources.}
++\caption{Data selection results with Algorithm \ref{alg:data_selection} for Amazon Polarity and DREAM datasets. We report the average of 20 repeated experiments with different seeds. We observe that the data source selection procedure, based on overlap density estimation, can improve on random sampling across data sources.}
+     \label{fig:llm_data_selection}
+ \vspace{-3mm}
+ \end{figure}
+ 
+-\noindent \textbf{Results.}  The results are presented in Figure \ref{fig:llm_data_selection}. We observe that the UCB-based overlap maximization algorithm can lead to better weak-to-strong generalization. We note that we do not \emph{always} expect to obtain results such as those in Figure \ref{fig:llm_data_selection}. Indeed, if there simply are very few overlap points---or if the procedure for identifying them is very noisy --- we will not observe these types of results---or any type of weak-to-strong generalization. Full experimental results are provided in Appendix \ref{appsubsec:exp_data_selection_full}.
++\noindent \textbf{Results.}  The results are presented in Figure \ref{fig:llm_data_selection}. We observe that the UCB-based overlap maximization algorithm can lead to better weak-to-strong generalization. We note that we do not \emph{always} expect to obtain results such as those in Figure \ref{fig:llm_data_selection}. If there are very few overlap points or overlap detection is very noisy, we will not observe these improvements or any weak-to-strong generalization. Full experimental results are provided in Appendix \ref{appsubsec:exp_data_selection_full}.
+ 
+ \subsection{Synthetic Experiments}\label{subsec:exp_synthetic}
+ We verify our overlap density mechanism and data selection algorithm in fully controllable settings. 
+@@ -74,7 +74,7 @@
+ \subsubsection{Data Source Selection}
+ We validate the claim that the algorithm effectively identifies data sources with higher overlap density and progressively maximizes it with each round, leading to improved weak-to-strong generalization.
+ 
+-\paragraph{Setup.} We set $K=5$ data sources, each characterized by different overlap densities: [0.1, 0.15, 0.2, 0.05, 0.8]. For the nonoverlap distribution, we assumed that the half of the nonoverlap distribution is easy-only, and the rest half is hard-only. We compare our data source selection algorithm against random sampling and an oracle setting, where data are always sampled from the data source with the optmal overlap density. In each round, 100 data points were sampled from the selected data source, with the total number of rounds set to $T=50$.
++\paragraph{Setup.} We set $K=5$ data sources, each characterized by different overlap densities: [0.1, 0.15, 0.2, 0.05, 0.8]. For the nonoverlap distribution, we assumed that half of the nonoverlap distribution is easy-only and half is hard-only. We compare our data source selection algorithm against random sampling and an oracle setting, where data are always sampled from the data source with the optimal overlap density. In each round, 100 data points were sampled from the selected data source, with the total number of rounds set to $T=50$.
+ 
+ \begin{figure*}
+     \centering

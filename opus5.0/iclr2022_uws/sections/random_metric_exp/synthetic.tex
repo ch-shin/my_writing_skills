@@ -1,0 +1,51 @@
+
+%\begin{figure}
+%	\centering
+%	\subfigure [Heterogeneous LFs]{
+%\includegraphics[width=0.3\textwidth]{figures/synthetics/metric_space_hetero.pdf}}
+%\subfigure[Homogenous LFs]{\includegraphics[width=0.3\textwidth]{figures/synthetics/metric_space_homo.pdf}}
+%\vspace{-4mm}
+%\caption{Comparison between our labeling model and majority voting in generic metric space.}
+%	\label{fig:generic-metric-space}
+%\end{figure}
+
+\begin{figure}
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=0.99\textwidth]{figures/synthetics/geodesic_numLFs.pdf}
+        \vspace{-4mm}
+        \caption{\small Comparison between our approach, \eqref{eq:mvdef}, and fully-supervised in geodesic regression. Metric is least-squares objective; lower is better. }
+        	\label{fig:geodesics}
+    \end{minipage}\hfill
+    \begin{minipage}{0.5\textwidth}
+        \centering
+	\subfigure [Heterogeneous LFs]{
+        \includegraphics[width=0.47\textwidth]{figures/synthetics/metric_space_hetero.pdf}}
+        \subfigure[Homogenous LFs]{\includegraphics[width=0.47\textwidth]{figures/synthetics/metric_space_homo.pdf}}
+        \vspace{-4mm}
+        \caption{\small Comparison between our label model and majority voting in generic metric space. Metric is accuracy; higher is better. }
+        	\label{fig:generic-metric-space}
+    \end{minipage}
+\end{figure}
+  \begin{wraptable}{L}{0.45\textwidth}
+    \begin{minipage}{0.5\textwidth}
+\small
+\begin{tabular}{@{}|l|llll|@{}}
+\toprule
+Dataset/UAS  & $\hat{Y}$ & $\lambda^1$ & $\lambda^2$ & $\lambda^3$ \\ \midrule
+cs\_pdt-ud   &   {\bf 0.873}        &    0.861         &     0.758        &      0.842       \\
+en\_ewt-ud &    {\bf 0.795}       &     0.792       &     0.733       &    0.792        \\
+en\_lines-ud &    {\bf 0.850}       &   0.833          &     0.847        &      0.825       \\
+en\_partut-ud &   0.866        &    {\bf 0.869}         &    0.866         &      0.817       \\ \bottomrule
+\end{tabular} \\
+    \end{minipage}
+    \vspace{-5mm}
+    \caption{\small UAS scores for semantic dependency parsing. $\hat{Y}$ is synthesized from off-the-shelf parsing LFs.}
+\label{table:parse}
+  \end{wraptable}
+
+We also evaluate a structureless problem: a generic metric space built from random graphs $G$ with a fixed number of nodes and edges, where the metric is the shortest-hop distance between two nodes. We sample nodes uniformly and obtain LF values from \eqref{eq:expmodelnat}. Despite the lack of structure, we expect our approach to recover the latent nodes $y$ when the LFs are of sufficiently high quality, and expect the label model to beat MV~\eqref{eq:mvdef} when LF quality is heterogeneous and to match it when quality is homogeneous.
+
+\noindent {\bf Approach, Datasets, LFs, Results} We generate random graphs and compute the distance matrix that gives the metric. We use Algorithm \eqref{alg:overall} with an isotropic Gaussian embedding and continuous triplets, and \eqref{eq:weightedkem} for label model inference. Figure \ref{fig:generic-metric-space} shows the results. As expected, the label model is more accurate than MV when LF quality is heterogeneous, and the two are comparable when LFs are of similar quality.
+

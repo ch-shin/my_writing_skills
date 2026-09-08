@@ -1,0 +1,215 @@
+\documentclass[12pt]{article}
+\usepackage{fullpage,enumitem,amsmath,amssymb,graphicx}
+\usepackage{graphicx} % This is a package for including graphics in your solution.
+
+
+\usepackage{amsfonts}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{thmtools, thm-restate}
+\declaretheorem{theorem}
+\usepackage{tcolorbox}
+\usepackage{setspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+\usetikzlibrary{positioning}
+
+\tikzset{
+  treenode/.style = {align=center, inner sep=0pt, text centered,
+    font=\sffamily},
+  arn_n/.style = {treenode, circle, black, font=\sffamily\bfseries, draw=black,
+    fill=white, text width=1.5em},% arbre rouge noir, noeud noir
+  arn_r/.style = {treenode, circle, black, font=\sffamily\bfseries, draw=black,
+    fill=white, text width=1.0em},% arbre rouge noir, noeud rouge
+  arn_x/.style = {treenode, rectangle, draw=black,
+    minimum width=0.5em, minimum height=0.5em}% arbre rouge noir, nil
+}
+
+
+%\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+%\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{xca}[theorem]{Exercise}
+%\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}[1][Proof]{\textit{#1.} }{\ \rule{0.5em}{0.5em}}
+
+\newcommand\independent{\protect\mathpalette{\protect\independenT}{\perp}}
+\def\independenT#1#2{\mathrel{\rlap{$#1#2$}\mkern2mu{#1#2}}}
+\setstretch{1.2}
+
+
+% Inner product
+\newcommand{\ip}[2]{\left\langle#1, #2\right\rangle}
+% Trace
+\newcommand{\tr}{\textrm{tr}}
+% Expected value
+\newcommand{\E}[1]{\mathbb{E}\left[#1\right]}
+\newcommand{\EE}[2]{\mathbb{E}_{#1}\left[#2\right]}
+% Sample mean
+\newcommand{\Ehat}[1]{\hat{\mathbb{E}}\left[#1\right]}
+% Variance
+\newcommand{\Var}[2]{\textrm{Var}_{#1}\left[#2\right]}
+% Covariance
+\newcommand{\Cov}[2]{\textrm{\textbf{Cov}}_{#1}\left[#2\right]}
+% Indicator
+\newcommand{\ind}[1]{\mathbbm{1}\left\{#1\right\}}
+\newcommand{\indpm}[1]{\mathbbm{1}^{\pm}\left\{#1\right\}}
+% sech
+\newcommand{\sech}[0]{\textrm{sech}}
+% diag
+\newcommand{\diagm}[1]{\textrm{diagm}\left(#1\right)}
+% supp
+\newcommand{\supp}{\text{supp}}
+% tv distance
+\newcommand{\dtv}{d_{\text{TV}}}
+% kl divergence
+\newcommand{\dkl}{D_{\text{KL}}}
+% Hellinger distance
+\newcommand{\dhel}{D_{\text{hel}}}
+
+
+%% VARIABLES:
+% See Glossary of Symbols (Appendix A.1)
+\newcommand{\x}[0]{X}
+\newcommand{\D}[0]{\mathcal{D}}
+\newcommand{\R}[0]{\mathcal{R}}
+\newcommand{\p}[0]{\mathcal{P}}
+\newcommand{\y}[0]{Y}
+\newcommand{\lf}[0]{\lambda}
+\newcommand{\lfc}[0]{\Lambda}
+\newcommand{\acc}[0]{\alpha}
+
+\newcommand{\norm}[1]{\left|\left|#1\right|\right|}
+\newcommand{\argmin}[2]{\textrm{argmin}_{#1}~#2}
+\newcommand{\argmax}[2]{\textrm{argmax}_{#1}~#2}
+
+% LF outputs
+\newcommand{\lx}[0]{\lambda}
+% Observed LF outputs
+\newcommand{\lfo}[0]{\bar{\lf}}
+\newcommand{\lxo}[0]{\bar{\lx}}
+
+
+\begin{document}
+\begin{center}
+
+{\Large Note on Approaches for WS Aggregation}
+
+\bigskip
+
+\end{center}
+
+Notation: let's write $\pi_i^{(a)}$ and $\pi_j^{(a)}$ for the $a$th sample permutations produced by labelers $i$ and $j$. All of these are in $S_d$. Similarly write $y^{(a)}$ for the true center for the $a$th datapoint. If we need to index into the permutation $\pi$, we'll write $\pi(b)$ for the $b$th entry.
+
+The vector of pairs corresponding to all possible inversions between two permutations $\pi, \sigma$ (the thing we've been using) is written $z_{\pi, \sigma}$. It is a vector in $(\pm 1)^{\binom{d}{2}}$, and the $b$th entry in it will be denoted $z_{\pi, \sigma}(b)$. 
+
+For a permutation $\pi$, let $x_{\pi}$ be the inversion vector \cite{Arya}. The Kendall tau distance is still written $d_{\tau}(\pi, \sigma)$. The $\ell_1$ distance is $d_{\ell}(x_{\pi}, x_\sigma) = \sum_{b = 1}^{d-1} |x_\pi(b) - x_\sigma(b)|$.
+
+The three approaches are centering, proportionality/linear overlaps, and embeddings. Let's set up the approach for each of them. We'll briefly talk about the algorithmic approach, and then set up the challenges involved in proving consistency + sample complexity. 
+
+\paragraph{Centering} 
+For each $a$, $1 \leq a \leq n$, run vanilla Kemeny aggregation on the $m$ samples  $\pi_1^{(a)}, \pi_2^{(a)}, \ldots,  \pi_m^{(a)}$ to produce an estimate $\hat{y}^{(a)}$. 
+
+Then, use this rough estimate to center each of the triplets. Specifically, for a triplet $i,j,k$, we replace the $a$th samples $\pi_i^{(a)}, \pi_j^{(a)}, \pi_k^{(a)}$ with
+
+\[(\hat{y}^{(a)})^{-1}\pi_i^{(a)}, (\hat{y}^{(a)})^{-1}\pi_j^{(a)}, (\hat{y}^{(a)})^{-1}\pi_k^{(a)}.\]
+For convenience, let's call the above $\gamma_i^{(a)}, \gamma_j^{(a)}, \gamma_k^{(a)}$. 
+
+We now convert to $z$'s between the pairs, obtaining
+\[z_{\gamma_i^{(a)}, \gamma_j^{(a)}}, z_{\gamma_i^{(a)}, \gamma_k^{(a)}}, z_{\gamma_j^{(a)}, \gamma_k^{(a)}}.\]
+ 
+ We estimate the expectation of each entry in these $z$'s empirically by summing over the $a$'s, so that
+ \[\hat{E}[z_{\gamma_i, \gamma_j}(b)] = \frac{1}{n} \sum_{a = 1}^n z_{\gamma_i^{(a)}, \gamma_j^{(a)}}(b),\]
+ and similarly for $i, k$ and $j, k$. 
+Then we conventionally solve the triplet system (as we do in vanilla weak supervision) as it is a binary problem. This is done for every $b$, $1 \leq b \leq \binom{d}{2}$. Finally, having obtained our estimates of  $\hat{E}[z_{\gamma_i, y}(b)]$, we then compute
+\[\hat{E}[d_{\tau}(\pi_i, y)]  = \sum_{b=1}^{\binom{d}{2}} \hat{E}[z_{\gamma_i, y}(b)].\]
+
+The main challenge here is that we need to bound the initial error in the Kemeny aggregation, and then to trace this error term throughout the analysis. Suppose that the biggest difference between $\theta_i$ terms is given by
+\[\Delta_{\theta} = \max_{i,j} |\theta_i - \theta_j|.\]
+Note that the error is a function of this $\Delta_{\theta}$ term and $m$, the number of labeling functions. That is, as $\Delta_{\theta} \rightarrow 0$ and $m \rightarrow \infty$, then $\hat{y}^{(a)} \rightarrow y^{(a)}$. This means we need some upper bound
+\[d_\tau(\hat{y}^{(a)} , y^{(a)}) \leq U(\Delta_{\theta}, m).\]
+
+The only additional source of error comes from the number of samples $n$ (when estimating the various elements of the $z$ vectors). So all of these terms should come into play in the final analysis. However, the big challenge is getting the $U$ above, and understanding how bad being ``uncentered'' is. 
+
+\paragraph{Proportionality/Linear Overlaps}
+We need a bit more notation here. We're not going to touch the $z$'s at all. Instead, we have the following (by definition).
+\[E[d_{\tau}(\pi_i, \pi_j)] = {E}[d_{\tau}(\pi_i, y)] + {E}[d_{\tau}(\pi_j, y)] -({E}[d_{\tau}(\pi_i, y)] + {E}[d_{\tau}(\pi_j, y)]  - E[d_{\tau}(\pi_i, \pi_j)].\]
+
+Let's call these terms $O_{i,j}$ (for the left-hand side) and $\mu_i, \mu_j$, and $V_{i,j}$ for the right-most term. So our equation is
+\[O_{i,j} = \mu_i + \mu_j - V_{i,j}.\]
+
+To estimate $O_{i,j}$ is easy, we just empirically compute $\hat{O}_{i,j} = \frac{1}{n} \sum_{a=1}^n d_{\tau}(\pi_i^{(a)}, \pi_j^{(a)})$. 
+
+Our next issue is to figure out how to estimate $V_{i,j}$. Certainly it is a function of $\theta_i$ and $\theta_j$ (just like $\mu_i$ and $\mu_j$, respectively). One guess is that it is proportional to these terms, so that 
+\[V_{i,j} = \alpha \mu_i + \beta \mu_j,\]
+for some constants $\alpha$ and $\beta$. 
+
+Then, we'd get each equation to look like
+\[O_{i,j} = (1-\alpha)\mu_i + (1-\beta)\mu_j .\]
+
+How many equations do we need to solve the above? 4 is sufficient, because we have $4$ indices for LFs plus $\alpha, \beta$, but from four variables we get $\binom{4}{2} = 6$ equations, which is enough to solve.
+
+More generally, we may need proportionality variables that are specific per $i$. Then, we'd get $V_{i,j} = \alpha_i \mu_i + \alpha_j \mu_j$. This produces more variables: two per index. So now we shall need to write equations for 5 variables, since this is $2 \times 5 = 10$ variables including the $\alpha$'s, and $\binom{5}{2} = 10$, which is enough to solve.
+
+What do we need to prove the bound here? Basically we just need a way to show how ''non-linear'' the $V_{i,j}$ function is (that is, non-linear in the basis of $\mu_i$, $\mu_j$, as these are themselves non-linear functions of $\theta_i, \theta_j$). Note that a Taylor expansion argument here might work, but otherwise might be hard. We should verify what's going on here computationally.
+
+\paragraph{Embeddings} Next, the final approach we talked about. We still have the setup above, and now we want to better understand what is really contributing to $V_{i,j}$. 
+
+One way to do this is to directly count permutations. Let's consider all possible triangles of permutations $(\pi_i, \pi_j, y)$ for a fixed $y$ (which might as well be the identity). Suppose that their distances are $d_1 = d_{\tau}(\pi_i, y), d_2 = d_{\tau}(\pi_j, y), d_3 = d_{\tau}(\pi_i, \pi_j)$. Suppose that there are $S_{d_1, d_2, d_3}$ triangles of permutations that satisfy these distances.
+
+Then, the equation above $O_{i,j} = \mu_i + \mu_j - V_{i,j}$ can be broken down as a summation over $S$ terms. Specifically, we have that \[O_{i,j} = \sum_{d_1, d_2 ,d_3} d_3 S_{d_1, d_2, d_3} \exp(\theta_i d_1 + \theta_j d_2).\] 
+Next $\mu_i$ is written similarly: $\sum_{d_1, d_2 ,d_3} d_1 S_{d_1, d_2, d_3} \exp(\theta_i d_1 + \theta_j d_2)$. Note that this can be marginalized: we don't care about the $j$ permutation, because it plays no part in either the term $d_1$ up front, and the probability term sums up to 1. Slightly abusing notation, we get
+\[\mu_i = \sum_{d_1} d_1 S_{d_1} \exp(\theta_i d_1),\]
+where $S_{d_1}$ is the number of permutations at distance $d_1$ from a center (like the identity). We get the same thing for $\mu_j$.
+
+This just leaves us with understanding how the $O_{i,j}$ term actually works. There's no way to marginalize it because $d_3$ and $d_1, d_2$ all play a role. However, we could make progress on it if we understood how to compute $S_{d_1, d_2, d_3}$. 
+
+To do this estimate, I suggest that we try the following. Let's use embeddings into the inversion vector space. Then, rather than computing the Kendall tau distance, we'll try something indirect. We replace $d_{\tau}$ with the distance $d_{\ell_1}$. Then, our estimate of $S_{d_1, d_2, d_3}$ looks like the following. Recall that the $y$ permutation is the identity $e$. Then, $x_y = (0,0, \ldots, 0)$. 
+
+So now, we have that $d_{\ell_1}(x_{\pi_1}, x_y) = d_{\ell_1}(x_{\pi_1}, {x_e}) = \sum_{a=1}^{d-1} |x_{\pi_1}(a)|$ (and actually, because this embedding is weight preserving, this is exactly equal to $d_{\tau}(\pi_1, y)$, which is great). Similarly for $\pi_2$. Finally, we also get
+\[d_{\ell_1}(x_{\pi_1}, x_{\pi_2}) =  \sum_{a=1}^{d-1} |x_{\pi_1}(a) - x_{\pi_2}(a)|.\]
+
+How do we actually do the count? Without loss of generality, assume that $\nu = d_{\ell_1}(x_{\pi_1}, {x_e}) < d_{\ell_1}(x_{\pi_2}, {x_e})$, and suppose the difference between these is some $r \geq 0$, so that $d_{\ell_1}(x_{\pi_2}, {x_e}) = \nu + r$.
+First, start by fixing $c$ positions out of $d-1$ where $x_{\pi_1}$ and $x_{\pi_2}$ agree. These positions can't contribute to the difference between the pair (the $r$), but they do contribute to the weight for both. Specifically, they cover some $\nu'$. Next, of the $d-1-c$ positions where they do differ, we need to solve an integer equation.
+
+I'll add in a few more details later, but the beginnings of the counting approach should be clear with these steps.
+
+Then, if we do this, we can proceed in a few different ways. First, we can just bound $V_{i,j}$ and just attempt to solve the system involving the sums of terms. Alternatively, we can try to use the exact knowledge of $O_{i,j}$'s form (as a summation over $S_{d_1, d_2, d_3}$) to attempt to write new expressions in terms of $\mu_i$ and $\mu_j$.
+
+In all cases, we need to bound our error on the counts, which means we have to use facts inequalities between the $\ell_1$ distance and the Kendall tau distance. Check out \cite{Arya} for more on this.
+
+\begin{thebibliography}{9}
+\bibitem{Arya} Da Wang, Arya Mazumdar, and Gregory W. Wornell. Compression in the Space of Permutations.
+
+
+%\bibitem{Metal} A. J. Ratner, B. Hancock, J. Dunnmon, F. Sala, S. Pandey, and C. R\'e. Training complex models with multi-task weak supervision. In \textit{Proceedings of the AAAI Conference on Artificial Intelligence}, Honolulu, Hawaii, 2019.
+
+%\bibitem{Dependencies} P. Varma, F. Sala, A. He, A. Ratner, and C. R\'e. Learning dependency structures for weak supervision models. In \textit{ICML}, pp 6418-6427, 2019.
+
+%\bibitem{Candes} E. J. Candes, X. Li, Y. Ma, and J. Wright. Robust principal component analysis?. \textit{Journal of the ACM}, vol. 58, no. 11, 2011.
+
+%\bibitem{Chandrasekaran} V. Chandrasekaran, S. Sanghavi, P. A. Parrilo, and A. S. Willsky. Rank-sparsity incoherence for matrix decomposition. \textit{SIAM Journal on Optimization}, vol. 21, no. 2, 2011.
+
+%\bibitem{Karger} D. R. Karger, S. Oh, and D. Shah. Iterative Learning for Reliable Crowdsourcing Systems. \textit{Proc. Advances in Neural Information Processing Systems 24}, 2011.
+
+%\bibitem{Wainwright} M. Wainwright and M. Jordan. Graphical models, exponential families, and variational inference. \textit{Foundations and Trends in Machine Learning}, 1(1-2):1-305, 2008.
+
+%\bibitem{WL} P.-L. Loh and M. Wainwright. Structure estimation for discrete graphical models: Generalized covariance matrices and their inverses. \textit{Annals of Statistics}, vol. 41, no. 6, 2013.
+
+
+\end{thebibliography}
+
+\end{document}

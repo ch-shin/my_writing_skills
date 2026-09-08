@@ -1,0 +1,96 @@
+%!TEX root = ../wshc-uai-draft.tex
+
+\section{Introduction}
+\label{sec:intro}
+
+%PP 1 Background. 
+Weak supervision (WS) frameworks help overcome the labeling bottleneck: the challenge of building large datasets to train data-hungry deep models. 
+%
+WS approaches replace manual labeling by combining multiple noisy but inexpensive sources, called labeling functions, applied to unlabeled data.
+%
+As these sources may vary in quality and be dependent, a crucial step is to model their accuracies and correlations.
+%
+Informed by this model, high-quality pseudolabels are produced and used to train a downstream model.
+%
+This simple yet flexible approach is highly successful in research and industry settings \citep{bach2018snorkel, re2019overton} .
+
+%PP 2: What is the problem? Why is it interesting and important?
+WS frameworks offer three advantages: they are (i) flexible and subsume many existing ways to integrate side information, (ii) computationally efficient, and (iii) offer theoretical guarantees, including estimator consistency. % and downstream model generalization bounds.
+%
+Unfortunately, these benefits come at the cost of being restricted to specific problem settings: categorical, usually binary, labels.
+%
+Extensions, e.g., to time-series data \citep{Bach20}, or to segmentation masks \citep{Hooper21}, require a new model for source synthesis, a new algorithm, and more.
+%
+%Each extension is a one-off, demanding significant investments in development time and resources while only handling a particular type of label. 
+% 
+We seek to avoid this expensive one-at-a-time process via a \emph{universal approach}, enabling WS to work in \emph{any} problem setting while still providing these three properties.
+
+% PP 3: Why is it hard? (E.g., why do naive approaches fail?)
+The main technical challenge for universal WS is the diversity of label settings: classification, structured prediction, regression, rankings, and more.
+%
+Each of these settings seemingly demands a different approach for learning the source synthesis model, which we refer to as the \emph{label model}.
+%
+For example, \cite{Ratner19} assumed that the distribution of the sources and latent true label is an Ising model and relied on a property of such distributions: that the inverse covariance matrix is graph-structured.
+%
+It is not clear how to lift such a property to spaces of permutations or to Riemannian manifolds.
+
+% PP4 4: Why hasn't it been solved before? (Or, what's wrong with previous proposed solutions? How does mine differ?)
+%What are the key components of my approach and results? Also include any specific limitations.
+We propose a general recipe to handle any type of label. 
+%
+The data generation process for the weak sources is modeled with an exponential family distribution that can represent a label from any metric space $(\mathcal{Y}, d_{\mathcal{Y}})$.
+%
+We embed labels from $\mathcal{Y}$ into two tractable spaces: the Boolean hypercube $\{\pm 1\}^d$ and Euclidean space $\mathbb{R}^d$.
+%
+The label model (used for source synthesis) is learned with an efficient method-of-moments approach in the embedding space. 
+%
+It only requires solving a number of scalar linear or quadratic equations.
+%
+For certain cases, finite-sample bounds establish the estimator's consistency.
+
+Experimentally, we demonstrate our approach on five problems never before tackled in WS:
+\begin{itemize}[leftmargin=*,topsep=-1pt,noitemsep]\setlength\itemsep{2pt}
+    \item \textbf{Learning rankings:} on two real-world rankings tasks, our approach with as few as five sources performs better than supervised learning with a smaller number of true labels. In contrast, an adaptation of the Snorkel~\citep{Ratner18} framework cannot reach this performance with as many as 18 sources. 
+    \item \textbf{Regression:} on two real-world regression datasets, when using 6 or more labeling functions, the performance of our approach is comparable to fully-supervised models. 
+    \item \textbf{Learning in hyperbolic spaces:} on a geodesic regression task in hyperbolic space, we consistently outperform fully-supervised learning, even when using only 3 labeling functions (LFs). 
+    \item \textbf{Estimation in generic metric spaces:} in a synthetic setting of metric spaces induced by random graphs, we demonstrate that our method handles LF heterogeneity better than the majority vote baseline. 
+    \item \textbf{Learning parse trees:} in semantic dependency parsing, we outperform strong baseline models.
+\end{itemize}
+
+In each experiment, we confirm the following desirable behaviors of weak supervision: 
+%\begin{itemize}[leftmargin=*,topsep=-1pt,noitemsep]\setlength\itemsep{2pt}
+  (i) more high-quality and independent sources yield better pseudolabels,
+(ii) more pseudolabels can yield better performance compared to training on fewer clean labels,
+    (iii) when source accuracy varies, our approach outperforms generalizations of majority vote. 
+%\end{itemize}
+
+%We experimentally validate our universal WS technique with four choices of problem never previously tackled in WS: learning to rank, regression, learning in hyperbolic space, and estimation in generic metric spaces.
+%
+%In all cases, we confirm the desired behavior of our approach: more high-quality and independent sources yield better-quality pseudolabels, training on more pseudolabels, while noisy, can yield a better end result than training on fewer clean labels, and, finally, the universal approach can improve on naive baselines such as majority vote (and its generalizations) when source accuracy varies. %%%%%%%%%We also compare to existing approaches such as Snorkel.
+%%%%%%%%%%%%%We compare to multiple baselines, including using Snorkel by mapping permutations to categorical variables, along with other naive synthesis techniques (i.e., for regression, taking the average of the sources).
+%
+
+%On a real-world film rankings task our approach with as few as five sources performs better than fully-supervised learning with access to 50\% of the  labels---while modifications of existing WS frameworks Snorkel~\citep{Ratner18} cannot reach this performance with as many as 18 sources. 
+
+
+
+
+%In addition, 
+%Measuring the gap to the performance of a fully-supervised oracle, our approach improves on baselines by up to 27.49\% and 70.63\% respectively in real-world rankings and regression tasks.
+
+% {\color{red} Changho todo: change last sentence or two to refer to the real-data experiment numbers}. %In both settings, better label estimations by our approach leads to better performance in downstream tasks. Our experiment codes are available at \url{https://github.com/Sala-Group/universalizing-weak-supervision.}
+
+%What is the problem?
+%Weak supervision is a family of techniques that enable training models without the need for expensive manually-labeled data. It has been a significant success, with widespread adoption in research and industry; it is used by diverse organizations and in many applications. Despite this popularity, there are important and common scenarios where existing weak supervision approaches struggle. Perhaps the most typical pain point, from both the theorist and practitioner points of view, is the high-cardinality case. As the number of classes increases beyond the single-digit regime, it becomes far more challenging to consistently estimate source accuracy---a core WS component---and it is common to fall back to naive baselines like majority vote.
+
+%Why is it interesting and important? %Why is it hard? (E.g., why do naive approaches fail?)
+%The main technical challenge in the high-cardinality case is the interplay between the label class size, the amount of data, and the number of weak sources. The number of sources scales with the class size (a typical convention is to create sources that either vote for a single, fixed class, or abstain). Worse, most sources have a low emission rate, abstaining the majority of the time. This leads to sparse voting patterns, but accuracy estimation in WS depends on agreements and disagreements between sources, so that either more data, or more sources, or both, must be provided. The outcome of this cycle is the creation of a very large supply of sources, followed by a large and difficult-to-solve accuracy estimation problem. This is undesirable in two ways: first, it is expensive and difficult to produce many sources, and second, effective accuracy estimation is unlikely. 
+
+%Why hasn't it been solved before? (Or, what's wrong with previous proposed solutions? How does mine differ?)
+%The chief difficulty we encounter is the \emph{flatness} of the label space. A large structureless set does not permit us to exploit the richness of signal in the sources. We overcome this obstacle by adding a layer of structure onto the problem. First, we map the label space into a structured space. We estimate source accuracies and infer the most likely label in this space, then return to our original space. Concretely, we examine two such structured spaces: (i) rankings (including full permutations and variants like partial rankings) and (ii) continuous space. In both cases, we provide new weak supervision approaches with consistency guarantees that are of independent interest. 
+
+%What are the key components of my approach and results? Also include any specific limitations.
+%In our first proposed approach, we enable sources to simply produce a partial rankings of labels. Theoretically, we introduce a generalization of the Mallows model for permutations, allowing it to include permutations produced. Recovering the XYZ; we produce tight generalization rates. For our second approach, we introduce a digital-to-analog like procedure and show how to solve the resulting . Our approach opens up weak supervision---normally designed for classification---to regression problems.
+
+% Experimental results
+%We demonstrate the 

@@ -1,0 +1,702 @@
+
+\section{Theory}\label{appsec:theory}
+We formalize the graphical model under joint gaussian distribution and notation (Section \ref{subsec:notation}), then discuss the identifiability of graph structure with exact and approximate recovery (Section \ref{subsec:identifiability}) and quantify the sample complexity required for consistent recovery of our SVD-based algorithm (Section \ref{subsec:sample_complexity}). Next, we present the model misspecification error when confounding factor is not correctly characterized (Section \ref{subsec:misspecification}). Finally, we discuss sample complexity required for tensor-based algorithm under mixed Gaussian distribution (Section \ref{subsec:tensor sample}. All proofs are included in Section \ref{app:proofs}.
+
+\subsection{Model and Notation}\label{subsec:notation}
+We discuss the model under joint-gaussian distribution where all variables follow the same definitions as in Section~\ref{sec:method}. Briefly, $J=(J_1,\dots,J_p)^\top$ stacks the $p$ observable judge scores,
+and $H=(Q,C_1,\dots,C_k)^\top$ collects the $h=k+1$ latent variables. 
+\[
+  \Sigma=\Cov\!\bigl[(J,H)^\top\bigr],\qquad
+  \Sigma^{-1} = K = \begin{pmatrix}
+  K_{JJ} & K_{JH}\\
+  K_{HJ} & K_{HH}
+\end{pmatrix},
+\]
+
+where the subscript~$J$ (resp.\ $H$) refers to observable (resp.\ latent) coordinates.
+
+The observable block factorizes via the Schur complement:
+\begin{equation*}
+  (\Sigma_{JJ})^{-1}=S-L,
+  \quad
+  S = K_{JJ},
+  \quad
+  L = K_{JH}\,K_{HH}^{-1}\,K_{HJ}.
+  \label{eq:schur}
+\end{equation*}
+Here $\Sigma_o$ is the covariance matrix of observable variables, $S\in\mathbb{R}^{p\times p}$ is sparse and encodes direct conditional edges
+among judges, $L$ is low-rank with $rank(L)\le h$ and captures dependencies mediated by the
+latent variables.
+Entry $(K_{JH})_{i\ell}$ is the edge weight between judge~$i$ and latent
+factor~$\ell$.
+
+\subsection{Graph Structure Identifiability}\label{subsec:identifiability}
+While $(S,L)$ can be recovered (e.g.\ via convex sparse-plus-low-rank regularization \citep{Chandrasekaran_2012},
+the finer structure of $K_{JH}$ is usually not identifiable from $L$. For example,
+for arbitrary rotation matrix $R\in\R^{h\times h}$, \(L=(K_{JH}K_{HH}^{-1/2} R)(R^\top K_{HH}^{-1/2}K_{HJ})\), this indicates one cannot distinguish $K_{JH} K_{HH}^{-1/2}$ from $K_{JH} K_{HH}^{-1/2}R$ without further constraints. Hence, we need to impose additional assumptions:
+
+%%%% ==== This is pointed out in ICML 
+\begin{assumption}[Latent--latent independence and eigengap in $K_{HH}^{-1}$]
+\label{ass:latent_diag}
+$K_{HH}^{-1}=\mathrm{diag}(\lambda_1,\dots,\lambda_h)$ with
+$\lambda_1>\lambda_2>\dots>\lambda_h>0$.
+(Equivalently, $K_{HH}=\mathrm{diag}(1/\lambda_1,\dots,1/\lambda_h)$.)
+\end{assumption}
+
+\begin{assumption}[Orthonormal latent--observable connections]
+\label{ass:orthogonal}
+The columns of $K_{JH}$ are orthonormal, i.e.\ $K_{JH}^\top K_{JH}=I_h$.
+A special case is the \emph{disjoint-support} model where each judge connects to exactly one latent factor.
+\end{assumption}
+
+Next, we provide an exact recovery result given the above assumptions. 
+\begin{theorem}[Exact Recovery]\label{thm:exact}
+  Under Assumptions 1 and 2, columns in $K_{JH}$ are identifiable up to column permutations and sign flips.
+\end{theorem}
+
+Real-world data rarely satisfy the exact orthogonality in Assumption \ref{ass:orthogonal}.  
+To assess robustness, consider the following perturbed connection matrix:
+\[
+   \tilde K_{JH}=K_{JH}+E ,\qquad \|E\|_2\ \text{small}.
+\]
+The associated low-rank part is  
+\(\tilde L=\tilde K_{JH}K_{HH}^{-1}\tilde K_{HJ}.\) 
+Let the eigen-pairs of  
+\(L=K_{JH}K_{HH}^{-1}K_{HJ}\) and \(\tilde L\) be  
+\(\{(\lambda_i,u_i)\}_{i=1}^h\) and \(\{(\tilde\lambda_i,\tilde u_i)\}_{i=1}^h\),
+ordered so that \(\lambda_1>\dots>\lambda_h>0\),
+and denote the eigen-gap by  
+\[
+   \delta_i=\min_{j\neq i}|\lambda_i-\lambda_j| > 0 .
+\]
+
+\begin{theorem}[Stability under approximate orthogonality]
+\label{thm:approx}
+Assume Assumptions~\ref{ass:latent_diag}--\ref{ass:orthogonal} and that
+\(K_{JH}\) has orthonormal columns.
+Let \(\tilde K_{JH}=K_{JH}+E\) with \(\|E\|_2\) small, and define
+\(\tilde L=\tilde K_{JH}K_{HH}^{-1}\tilde K_{HJ}\).
+Let \(\{(\lambda_i,u_i)\}_{i=1}^h\) and \(\{(\tilde\lambda_i,\tilde u_i)\}_{i=1}^h\)
+be the top-\(h\) eigenpairs of \(L\) and \(\tilde L\), ordered so
+\(\lambda_1>\cdots>\lambda_h>0\).
+Define the (full-spectrum) eigengap
+\[
+\delta_i \;:=\; \min\Bigl\{\lambda_i,\ \min_{j\in[h],\,j\neq i}|\lambda_i-\lambda_j|\Bigr\}.
+\]
+Then for each \(i\in[h]\), there exists a sign \(s_i\in\{\pm1\}\) such that
+\[
+\|\tilde u_i - s_i u_i\|_2
+\;\le\;
+\frac{4\,\|K_{HH}^{-1}\|_2\,\|E\|_2}{\delta_i}
+\;+\;
+O\!\bigl(\|E\|_2^2\bigr).
+\]
+\end{theorem}
+
+
+\subsection{Sample Complexity Bound}\label{subsec:sample_complexity}
+We now quantify how many i.i.d.\ samples are needed for the
+two–stage estimator in Algorithm~\ref{alg:judge-graph} to recover the
+latent–observable directions
+\(K_{JH}\!\in\!\mathbb{R}^{p\times h}\).  
+
+As detailed in Algorithm \ref{alg:judge-graph}, our estimator for $K_{JH}$ proceeds in two stages: first, a sparse $+$ low-rank decomposition of sample precision matrix. Second, we extract the latent–observable directions by taking the rank-\(h\) eigen-decomposition \(\hat L_n=\sum_{i=1}^{h}\hat\lambda_i\,\hat u_i\hat u_i^{\!\top}\) and setting \(\hat K_{JH}:=[\hat u_1,\dots,\hat u_h]\).
+
+% \begin{theorem}[Sample complexity for recovering $K_{JH}$]\label{thm:sample}
+% Let \( L^{*}=K_{JH}K_{HH}^{-1}K_{HJ}\in\mathbb{R}^{p\times p}\) have distinct eigenvalues \(\lambda_{1}>\cdots>\lambda_{h}\) and define the
+% (global) eigengap \(\delta\;:=\;\min_{1\le i<j\le h}\!|\lambda_i-\lambda_j|.\) Assume the identifiability, incoherence, and curvature conditions of \citep{Chandrasekaran_2012}. Then for any \(\epsilon>0\), with probability at least \(1-2e^{-\epsilon}\),
+% \[
+%    \max_{i\le h}\;\bigl\|\,\hat u_i-u_i\,\bigr\|_2
+%    \;=\;
+%    O\!\Bigl(
+%         \frac{\sqrt{\epsilon}}
+%              {\sqrt{n}\,\xi(T)\,\delta}
+%      \Bigr),
+% \]
+% where \(n\) is the sample size, \(\hat u_i\) and \(u_i\) are the \(i\)-th eigenvectors of \(\hat L_n\) and \(L^{*}\) respectively. $T = T(L^*)$ is the tangent space of $L^*$, \(\xi(T)\) is the curvature constant from \citep{Chandrasekaran_2012}.
+% \end{theorem}
+\begin{theorem}[Sample complexity for recovering $K_{JH}$]\label{thm:sample}
+Let \( L^{*}=K_{JH}K_{HH}^{-1}K_{HJ}\in\mathbb{R}^{p\times p}\) have distinct eigenvalues
+\(\lambda_{1}>\cdots>\lambda_{h}\) and define the (global) eigengap
+\(\delta:=\min_{1\le i<j\le h}|\lambda_i-\lambda_j|.\)
+Assume the identifiability, incoherence, and curvature conditions of \citep{Chandrasekaran_2012}.
+Then for any \(\eta>0\), with probability at least \(1-2e^{-\eta}\),
+\[
+\max_{i\le h}\;\bigl\|\,\hat u_i-u_i\,\bigr\|_2
+= O\!\Bigl( \frac{\sqrt{\eta}}{\sqrt{n}\,\xi(T)\,\delta} \Bigr),
+\]
+where \(n\) is the sample size and \(T=T(L^*)\).
+\end{theorem}
+
+
+
+We defer the proof to Appendix \ref{app:sample_comp_proof}. At a high-level, we adapt the identifiability, incoherence and curvature conditions from Theorem 4.1 of \citep{Chandrasekaran_2012} and combine it with extended result of Davis-Khan's theorem \citep{yu2015useful}. 
+
+This bound shows that the column-wise $\ell_2$ error decays at the standard parametric rate \(n^{-1/2}\), and is
+attenuated by both the manifold curvature \(\xi(T)\) and the eigengap \(\delta\). Achieving an accuracy of at most \(\alpha\in(0,1)\) therefore requires
+\[
+   n=\tilde{O}\!\bigl(\frac{\epsilon}{\xi(T)^2\delta^{2}\alpha^{2}}\bigr)
+\]
+samples, up to universal constants and log-factors.
+
+\subsection{Misspecification Error}\label{subsec:misspecification} Many label aggregation frameworks (e.g.,\citep{bach2018snorkel,fu2020fast,shin21universalizing}) assume a \emph{single} latent variable that explains the observed labels. However, in setups like LLM-as-a-judge, the scores may be influenced by additional latent factors or confounders that also affect the observed annotations. Ignoring these \emph{confounder} latents leads to model misspecification, which can bias the aggregated labels.
+We characterize this bias and analyze its impact on the estimated aggregation weights.
+
+Let $L^* = \sum_{\ell=1}^{h} \frac{1}{d_\ell} \vect{k}_\ell \vect{k}_\ell^T$ be the true rank-$h$ low-rank component of the observable precision matrix, derived from the latent-observable connection matrix $K_{JH}=[\vect{k}_1, \dots, \vect{k}_h]$ and latent-latent precision $K_{HH}=\textnormal{diag}(d_1, \dots, d_h)$. Let $\vect{u}_1^{\textsup{true}} = \vect{k}_1/||\vect{k}_1||_2$ be the true direction of influence for the quality score latent variable $Q$ (assuming $\vect{k}_1 \neq \mathbf{0}$).
+
+Define $\mat{A} = \frac{1}{d_1} \vect{k}_1 \vect{k}_1^T$. Its principal (and only non-zero) eigenvalue is $\lambda_1 = \frac{1}{d_1}||\vect{k}_1||_2^2$, and its spectral gap (to its other zero eigenvalues) is $\delta = \lambda_1$.
+Let $\mat{E} = \sum_{\ell=2}^{h} \frac{1}{d_\ell} \vect{k}_\ell \vect{k}_\ell^T$ be the confounding component, so $L^* = \mat{A} + \mat{E}$.
+Let $\vect{v}_1$ be the principal unit-norm eigenvector of $L^*$. When a rank-1 model is fitted, the estimated direction is $\hat{\vect{u}}_1^{\textsup{pop}} = \vect{v}_1$.
+
+\begin{theorem}\label{thm:misspecification}
+If $\opnorm{\mat{E}} \le \delta / 2$, the $\ell_2$ deviation of the estimated direction $\vect{v}_1$ from $\vect{u}_1^{\textsup{true}}$ is bounded by:
+\[
+    \ltronorm{\vect{v}_1 - s \vect{u}_1^{\textsup{true}}} \le \frac{2 \opnorm{\mat{E}}}{\delta} = \frac{2 \opnorm{ \sum_{\ell=2}^{h} \frac{1}{d_\ell} \vect{k}_\ell \vect{k}_\ell^T }}{\frac{1}{d_1} \ltronorm{\vect{k}_1}^2}
+\]
+for a sign $s = \pm 1$ (chosen so that $s (\vect{u}_1^{\textsup{true}})^T \vect{v}_1 \ge 0$).
+\end{theorem}
+
+
+\begin{proof}
+By Davis-Kahan theorem (Theorem 2 in \citep{yu2015useful}), if $\opnorm{\mat{E}} \le \delta / 2$, then the $\ell_2$ distance between $\vect{v}_1$ and $\vect{u}_1^{\textsup{true}}$ (after aligning their signs via $s = \pm 1$) is bounded by:
+    \[ \ltronorm{\vect{v}_1 - s \cdot \vect{u}_1^{\textsup{true}}} \le \frac{2 \opnorm{\mat{E}}}{\delta}. \]
+Plugging in $E$ yields the desired result:
+    \[ \ltronorm{\vect{v}_1 - s \cdot \vect{u}_1^{\textsup{true}}} \le \frac{2 \opnorm{ \sum_{\ell=2}^{h} \frac{1}{d_\ell} \vect{k}_\ell \vect{k}_\ell^T }}{\frac{1}{d_1} \ltronorm{\vect{k}_1}^2}. \]
+\end{proof}
+
+The theorem quantifies the directional bias in the estimated influence of $Q$ when confounders are ignored. This bias is proportional to the collective ``strength'' of confounders in the precision domain (numerator) and inversely proportional to $Q$'s own ``strength'' (denominator). Fitting a rank-1 model forces this bias, while a higher-rank model offers the capacity to separate these influences.
+
+\begin{corollary}[Error Bound for Estimated Conditional Mean of $Q$]
+Denote the true conditional mean of true quality score latent variable $Q$ given the observable variables $O=(J_1, ..., J_p)$ be denoted by $\E[Q|O]_{\textsup{true}}$. Then, $\E[Q|\vect{o}]_{\textsup{true}} = -\frac{\ltronorm{\vect{k}_1}}{d_1} (\vect{u}_1^{\textsup{true}})^T \vect{o}$. Let an estimated conditional mean with the misspecified direction, $\E[Q|\vect{o}]_{\textsup{mis}}$, be formed using the misspecified direction $\vect{v}_1$ be $\E[Q|\vect{o}]_{\textsup{mis}} = -\frac{\ltronorm{\vect{k}_1}}{d_1} (s \cdot \vect{v}_1)^T \vect{o}$, where $s = \pm 1$ is chosen such that $s \cdot (\vect{u}_1^{\textsup{true}})^T \vect{v}_1 \ge 0$. Then, the absolute error in the estimated conditional mean due to the directional misspecification is bounded by:
+\[
+    \left| \E[Q|\vect{o}]_{\textsup{mis}} - \E[Q|\vect{o}]_{\textsup{true}} \right| \le \frac{2 \opnorm{ \sum_{\ell=2}^{h} \frac{1}{d_\ell} \vect{k}_\ell \vect{k}_\ell^T }}{\ltronorm{\vect{k}_1}} \ltronorm{\vect{o}}
+\]
+This holds if the condition from the main theorem, $\opnorm{\mat{E}} \le \delta / 2 = \frac{1}{2d_1} \ltronorm{\vect{k}_1}^2$, is met, where $\mat{E} = \sum_{\ell=2}^{h} \frac{1}{d_\ell} \vect{k}_\ell \vect{k}_\ell^T$.
+\end{corollary}
+
+\begin{proof}
+The absolute difference is:
+
+
+    \begin{align*}
+\bigl|\E[Q\!\mid\!\vect{o}]_{\text{mis}} - \E[Q\!\mid\!\vect{o}]_{\text{true}}\bigr|
+&= \frac{\|\vect{k}_1\|_2}{d_1}
+  \bigl| (s\vect{v}_1 - \vect{u}_1^{\text{true}})^{\!\top}\vect{o} \bigr|.
+\end{align*}
+
+    % \begin{align*}
+    %     \left| \E[Q|\vect{o}]_{\textsup{mis}} - \E[Q|\vect{o}]_{\textsup{true}} \right| &= \left| -\frac{\ltronorm{\vect{k}_1}}{d_1} (s \cdot \vect{v}_1)^T \vect{o} - \left(-\frac{\ltronorm{\vect{k}_1}}{d_1} (\vect{u}_1^{\textsup{true}})^T \vect{o}\right) \right| \\
+    %     &= \left| -\frac{\ltronorm{\vect{k}_1}}{d_1} (s \cdot \vect{v}_1 - \vect{u}_1^{\textsup{true}})^T \vect{o} \right| \\
+    %     &= \frac{\ltronorm{\vect{k}_1}}{d_1} \left| (s \cdot \vect{v}_1 - \vect{u}_1^{\textsup{true}})^T \vect{o} \right|
+    % \end{align*}
+    By the Cauchy-Schwarz inequality, $\left| (\vect{x})^T \vect{y} \right| \le \ltronorm{\vect{x}} \ltronorm{\vect{y}}$. Applying this:
+    \[ \left| \E[Q|\vect{o}]_{\textsup{mis}} - \E[Q|\vect{o}]_{\textsup{true}} \right| \le \frac{\ltronorm{\vect{k}_1}}{d_1} \ltronorm{ s \cdot \vect{v}_1 - \vect{u}_1^{\textsup{true}} } \ltronorm{\vect{o}} \]
+    The term $\ltronorm{ s \cdot \vect{v}_1 - \vect{u}_1^{\textsup{true}} }$ is equivalent to $\ltronorm{ \vect{v}_1 - s \cdot \vect{u}_1^{\textsup{true}} }$ from the main theorem statement, where $s$ aligns $\vect{u}_1^{\textsup{true}}$ with $\vect{v}_1$. From the preceding Theorem, we have the bound (where $\delta = \frac{1}{d_1}\ltronorm{\vect{k}_1}^2$):
+    \[ \ltronorm{ \vect{v}_1 - s \cdot \vect{u}_1^{\textsup{true}} } \le \frac{2 \opnorm{\mat{E}}}{\delta} = \frac{2 \opnorm{ \sum_{\ell=2}^{h} \frac{1}{d_\ell} \vect{k}_\ell \vect{k}_\ell^T }}{\frac{1}{d_1} \ltronorm{\vect{k}_1}^2} \]
+ Substituting this bound into the inequality for the error in the conditional mean:
+    \begin{align*}
+        \left| \E[Q|\vect{o}]_{\textsup{mis}} - \E[Q|\vect{o}]_{\textsup{true}} \right| &\le \frac{\ltronorm{\vect{k}_1}}{d_1} \left( \frac{2 \opnorm{ \mat{E} }}{\frac{1}{d_1} \ltronorm{\vect{k}_1}^2} \right) \ltronorm{\vect{o}} \\
+        &= \frac{\ltronorm{\vect{k}_1}}{d_1} \cdot \frac{2 d_1 \opnorm{ \mat{E} }}{\ltronorm{\vect{k}_1}^2} \cdot \ltronorm{\vect{o}} \\
+        &= \frac{2 \opnorm{ \mat{E} }}{\ltronorm{\vect{k}_1}} \ltronorm{\vect{o}} \\
+        &= \frac{2 \opnorm{ \sum_{\ell=2}^{h} \frac{1}{d_\ell} \vect{k}_\ell \vect{k}_\ell^T }}{\ltronorm{\vect{k}_1}} \ltronorm{\vect{o}}
+    \end{align*}
+\end{proof}
+
+This corollary shows that the error in the estimated conditional mean of $Q$ (due to using the misspecified direction for $Q$'s influence) scales with:
+\begin{itemize}
+    \item The magnitude of the observable vector $\vect{o}$ (specifically, $\ltronorm{\vect{o}}$).
+    \item The collective strength of the confounding latent variables in the precision domain ($\opnorm{ \sum_{\ell=2}^{h} \frac{1}{d_\ell} \vect{k}_\ell \vect{k}_\ell^T }$).
+    \item Inversely with the $\ell_2$-norm of the true connection weights of $Q$ ($\ltronorm{\vect{k}_1}$).
+\end{itemize}
+Especially, we see that strong confounders widen the gap bound, whereas heavier connection weights to the true score shrink it. Put differently, \textbf{\textit{misspecification hurts most when confounders are strong and the quality signal is weak.}}
+
+\subsection{Sample Complexity for CARE tensor algorithm}\label{subsec:tensor sample}
+%----------------------  Assumptions  --------------------------
+\begin{assumption}[Model and identifiability]\label{asmp:model}
+Let \(J=(X_{1}^{\top},X_{2}^{\top},X_{3}^{\top})^{\top}\in\R^{p}
+\; (p=p_{1}+p_{2}+p_{3})\) be one observations i.i.d generated as
+\[
+\begin{aligned}
+(Q,C)
+&\sim \mathrm{Multinomial}\!\bigl(\{\pi_{qc}\}_{q,c\in\{0,1\}}\bigr),\\[2pt]
+X_\ell \mid (Q=q,\,C=c)
+&\sim \mathcal{N}\!\bigl(\mu_{qc}^{(\ell)},\,\Sigma\bigr).
+\end{aligned}
+\]
+% \[
+%    (Q,C)\sim\text{Multinomial}(\{\pi_{qc}\}_{q,c\in\{0,1\}}),\qquad
+%    X_\ell\mid(Q=q,C=c)\;\sim\;\mathcal N\!\bigl(\mu_{qc}^{(\ell)},\,
+%                                               \Sigma\bigr),
+% \]
+with \(\ell\in\{1,2,3\}\).  Write
+\(r\in[4]\leftrightarrow (q,c)\in\{0,1\}^{2}\) and define  
+\(w_r:=\pi_{qc}\), \(a_r:=\mu_{qc}^{(1)}\in\R^{p_{1}},\,
+  b_r:=\mu_{qc}^{(2)}\in\R^{p_{2}},\,
+  c_r:=\mu_{qc}^{(3)}\in\R^{p_{3}}\).
+
+\vspace{.4em}
+\begin{enumerate}[label=(A\arabic*), leftmargin=2em]
+\item \textbf{Block-conditional independence.}\;
+      \(X_1\perp X_2\perp X_3\mid(Q,C)\).
+\item \textbf{Full-rank moment tensor.}\;
+      The population third-order moment
+      \(M:=\E[X_1\otimes X_2\otimes X_3]
+          =\sum_{r=1}^{4} w_r\,a_r\otimes b_r\otimes c_r\)
+      has rank 4, with
+      \(\pi_{\min}:=\min_{r} \pi_r>0\) and  
+      \(\lambda_{\min}:=\min_{r}\|a_r\|_2\|b_r\|_2\|c_r\|_2>0\).
+\item \textbf{Non-degenerate covariance.}\;
+      \(\sigma_{\max}^{2}:=\|\Sigma\|_{\mathrm{op}}<\infty\).
+\item \textbf{Spectral gap.}\;
+      The CP factors are uniquely defined up to scaling/sign
+      and satisfy the eigenvalue-gap condition of
+      Theorem~5.1 in \citep{anandkumar2014tensor}.  Denote that gap by
+      \(\delta>0\).
+\item \textbf{Correct graph partition.}\;
+      There exist a graph partition such that judges between different groups are conditional independent. Step~A of Algorithm \ref{alg:graph_tensor} returns the true groups
+      \(\mathcal G_{1},\mathcal G_{2},\mathcal G_{3}\).
+\end{enumerate}
+\end{assumption}
+
+%----------------------  Theorem  --------------------------
+\begin{theorem}[Sample complexity of CARE tensor step]%
+\label{thm:care-tensor-rate}
+Fix \(0<\varepsilon<1\) and let the assumptions above hold.
+Run Algorithm 2 (CARE) on \(n\) i.i.d.\ samples to obtain
+\(\{\hat\mu_{qc},\hat\pi_{qc}\}_{q,c\in\{0,1\}}\).
+Under Assumption \ref{asmp:model}, there exist universal constants \(C_{1},C_{2}>0\) such that
+if
+\[
+      n\;\;\ge\;\;
+      C_{1}\;
+      \frac{\sigma_{\max}^{6}}
+           {\delta^{2}\,\pi_{\min}^{2}}\;
+      p\,\log\!\bigl(p/\varepsilon\bigr),
+\]
+then with probability at least \(1-\varepsilon\)
+\[
+\begin{aligned}
+\max_{q,c}\|\hat\mu_{qc}-\mu_{qc}\|_2
+&\le
+C_1\frac{\sigma_{\max}^3}{\delta}
+  \sqrt{\tfrac{p\log(p/\varepsilon)}{n}},\\[2pt]
+\max_{q,c}|\hat\pi_{qc}-\pi_{qc}|
+&\le
+C_2\sqrt{\tfrac{p\log(p/\varepsilon)}{n}}.
+\end{aligned}
+\]
+\end{theorem}
+We defer the proof to \ref{app:proofs}.
+
+
+
+\subsection{Proofs}\label{app:proofs}
+\paragraph{Proof of Theorem \ref{thm:exact}}\label{app:proof_exact}
+\begin{proof}
+Let \(K_{JH}=[\vect{k}_1,\dots,\vect{k}_h]\) and
+\(K_{HH}^{-1}=\mathrm{diag}(\lambda_1,\dots,\lambda_h)\).
+Then
+\[
+L
+=K_{JH}K_{HH}^{-1}K_{HJ}
+=\sum_{i=1}^h \lambda_i\,\vect{k}_i\vect{k}_i^{\!\top}.
+\]
+Under Assumption~\ref{ass:orthogonal} strengthened to orthonormal columns,
+we have \(\vect{k}_i^\top \vect{k}_j = \delta_{ij}\). Hence, for each \(i\),
+\[
+L\,\vect{k}_i
+=\sum_{j=1}^h \lambda_j\,\vect{k}_j(\vect{k}_j^\top \vect{k}_i)
+=\lambda_i\,\vect{k}_i,
+\]
+so \((\lambda_i,\vect{k}_i)\) is an eigenpair of \(L\).
+Because \(\lambda_1>\cdots>\lambda_h>0\) are distinct, these eigenvectors
+are unique up to sign, and ordering is only up to permutation.
+Therefore the columns of \(K_{JH}\) are identifiable from \(L\) up to sign flips
+and permutations.
+\end{proof}
+
+
+\paragraph{Proof of Theorem \ref{thm:approx}}\label{app:approx}
+%to-do: check the proof
+% \begin{proof}[Proof sketch]
+% Write \(\tilde L=L+\Delta\) with  
+% \(\Delta
+%   =K_{oh}K_{hh}^{-1}E^\top
+%   +E K_{hh}^{-1}K_{ho}
+%   +E K_{hh}^{-1}E^\top\).
+% The first two terms have spectral norm at most
+% \(2\|K_{hh}^{-1}\|_2\|E\|_2\); the last is
+% \(O(\|E\|_2^2)\).
+% Applying the Davis–Kahan \(\sin\Theta\) theorem to
+% the symmetric matrices \(L\) and \(\tilde L\) gives the stated bound.
+% \end{proof}
+
+\begin{proof}
+Write \(\tilde L = L + \Delta\), where
+\[
+\begin{aligned}
+\tilde L
+&=(K_{JH}+E)\,K_{HH}^{-1}\,(K_{JH}+E)^\top\\
+&=K_{JH}K_{HH}^{-1}K_{HJ}
+  +K_{JH}K_{HH}^{-1}E^\top
+  +EK_{HH}^{-1}K_{HJ}
+  +EK_{HH}^{-1}E^\top.
+\end{aligned}
+\]
+Thus
+\[
+\Delta
+=K_{JH}K_{HH}^{-1}E^\top
+ +EK_{HH}^{-1}K_{HJ}
+ +EK_{HH}^{-1}E^\top.
+\]
+By sub-multiplicativity of the operator norm,
+\[
+\|\Delta\|_2
+\le
+2\,\|K_{JH}\|_2\,\|K_{HH}^{-1}\|_2\,\|E\|_2
++\|K_{HH}^{-1}\|_2\,\|E\|_2^2.
+\]
+Under the orthonormal-column assumption \(K_{JH}^\top K_{JH}=I_h\),
+the singular values of \(K_{JH}\) are all \(1\), hence \(\|K_{JH}\|_2=1\).
+Therefore,
+\[
+\|\Delta\|_2
+\le
+2\,\|K_{HH}^{-1}\|_2\,\|E\|_2
++\|K_{HH}^{-1}\|_2\,\|E\|_2^2.
+\]
+Applying the Davis--Kahan eigenvector perturbation theorem for symmetric
+matrices to the isolated eigenvalue \(\lambda_i\) (gap \(\delta_i\)) yields that
+there exists \(s_i\in\{\pm1\}\) such that
+\[
+\|\tilde u_i - s_i u_i\|_2 \le \frac{2\|\Delta\|_2}{\delta_i}.
+\]
+Substituting the bound on \(\|\Delta\|_2\) gives
+\[
+\|\tilde u_i - s_i u_i\|_2
+\le
+\frac{4\,\|K_{HH}^{-1}\|_2\,\|E\|_2}{\delta_i}
++
+O(\|E\|_2^2),
+\]
+which completes the proof.
+\end{proof}
+
+\paragraph{Proof of Theorem \ref{thm:sample}}\label{app:sample_comp_proof}
+\begin{proof}
+\textbf{Step 1 – Spectral error of $\hat L_n$.}
+Apply Chandrasekaran et al.’s Theorem 4.1
+with the regularization parameters
+\[
+\begin{aligned}
+\gamma_n
+&= \frac{48\sqrt{2}\,D\psi(2-\nu)}{\xi(T)\nu}
+   \sqrt{\tfrac{\epsilon}{n}},\\[2pt]
+\sigma,\theta &\text{ as in conditions (3)–(4).}
+\end{aligned}
+\]
+Under the incoherence and curvature conditions of their
+Proposition 3.3, there exists a universal constant
+\(C_1>0\) such that, with probability at least \(1-2e^{-\epsilon}\),
+\begin{equation}\label{eq:spec-norm-bound}
+  \bigl\|\,\hat L_n-L^{*}\bigr\|_2
+  \;\le\;
+  C_1\,
+  \frac{\sqrt{\epsilon/n}}{\xi(T)}.
+\end{equation}
+
+\noindent
+\textbf{Step 2 – Eigenvector perturbation via Davis–Kahan.}
+Let
+\(L^{*}=U\Lambda U^{\!\top}\) with
+\(\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_h,0,\dots,0)\)
+and collect the top–\(h\) eigenvectors in
+\(U_h=[u_1,\dots,u_h]\).
+Write the spectral decomposition of the estimator as
+\(
+  \hat L_n=\hat U_h\hat\Lambda\hat U_h^{\!\top}+R,
+\)
+where \(R\) contains only the eigen-components of rank \(>h\).
+Set the perturbation \(E:=\hat L_n-L^{*}\).
+
+
+Applying Corollary 3 from \citep{yu2015useful} to the \(i\)-th eigenpair gives  
+\begin{equation}\label{eq:davis-kahan}
+    \|u_i-\hat u_i\|_2
+   \;\le\;
+   \frac{2^{3/2}\|E\|_2}{\delta_i}.
+\end{equation}
+
+\noindent
+\textbf{Step 3 – Combine the two bounds.}
+Insert \eqref{eq:spec-norm-bound} into \eqref{eq:davis-kahan}:
+\[
+   \|\,\hat u_i-u_i\,\|_2
+   \;\le\;
+   \frac{2^{3/2} C_1}{\delta\,\xi(T)}
+   \sqrt{\frac{\epsilon}{n}}
+   \qquad
+   \forall\,i\in[h],
+\]
+and take the maximum over \(i\).
+This proves the advertised high-probability bound
+\[
+   \max_{i\le h}\|\,\hat u_i-u_i\,\|_2
+   \;=\;
+   O\!\Bigl(\tfrac{\sqrt{\epsilon/n}}{\xi(T)\,\delta}\Bigr).
+\]
+
+\noindent \textbf{Step 4 – Invert to a sample-size requirement.}
+Set the right-hand side to a target accuracy \(\alpha\in(0,1)\), i.e.,
+\[
+\frac{2^{3/2} C_1}{\xi(T)\,\delta}\sqrt{\frac{\eta}{n}} \le \alpha.
+\]
+Solving for \(n\) yields
+\[
+n \;\ge\; \frac{8C_1^2}{\xi(T)^2\,\delta^2}\cdot \frac{\eta}{\alpha^2}.
+\]
+Equivalently, to ensure failure probability at most \(\zeta\in(0,1)\), set \(\eta=\log(2/\zeta)\).
+\end{proof}
+
+
+
+% \noindent \textbf{Proof for Theorem \ref{thm:care-tensor-rate}} %----------------------  Proof sketch  --------------------------
+% \begin{proof}[Proof sketch]
+% \textbf{Step 1: Concentration of the empirical tensor.}\;
+% Let
+% \(
+%    \hat M
+%    :=\frac1n\sum_{i=1}^{n}
+%         X_{1}^{(i)}\otimes X_{2}^{(i)}\otimes X_{3}^{(i)}.
+% \)
+% Because each \(X_\ell\) is sub-Gaussian with proxy
+% \(\sigma_{\max}\), the operator-norm Bernstein bound for order-3
+% tensors (Lemma 5 of \citealp{hsu2013learning}) yields  
+% \[
+%    \|\hat M-M\|_{\mathrm{op}}
+%       \;=\;O\!\Bigl(
+%            \sigma_{\max}^{3}
+%            \sqrt{\tfrac{p\,\log(p/\varepsilon)}{n}}
+%          \Bigr)
+%          \quad\text{w.p.\ }1-\varepsilon/2.
+% \]
+
+% \textbf{Step 2: Robust CP decomposition.}\;
+% Applying the non-symmetric tensor power method of
+% \cite[Alg.\,2]{anandkumar2014tensor} to \(\hat M\) and invoking
+% their perturbation bound (Theorem 5.1 therein) gives, for every
+% component \(r\in[4]\),
+% \[
+%    \bigl\|(\hat a_r,\hat b_r,\hat c_r)-(a_r,b_r,c_r)\bigr\|_2
+%       \;=\;
+%       O\!\Bigl(\tfrac{1}{\delta}\,\|\hat M-M\|_{\mathrm{op}}\Bigr).
+% \]
+
+% \textbf{Step 3: Assembling full means.}\;
+% Algorithm \ref{alg:graph_tensor} concatenates the three block-means, so
+% \(
+%    \hat\mu_{r}-\mu_{r}
+%       = (\hat a_r-a_r,\hat b_r-b_r,\hat c_r-c_r),
+% \)
+% and the same \(O(\cdot)\) factor carries through.
+
+% \textbf{Step 4: Mixing-weight estimation.}\;
+% Given accurate factor recovery, the usual least-squares
+% re-estimation of weights satisfies
+% \(
+%    |\hat\pi_{qc}-\pi_{qc}|
+%       =O\!\bigl(\|\hat M-M\|_{\mathrm{op}}\bigr)
+% \)
+% (\citealp[Theorem B.1]{anandkumar2014tensor}),
+% yielding the stated rate.
+
+% \textbf{Step 5: Union bound.}\;
+% Combine Steps 1–4 and union-bound over the four components to obtain
+% the final probability \(1-\varepsilon\).
+% \end{proof}
+
+\noindent \textbf{Proof for Theorem~\ref{thm:care-tensor-rate}.}
+\begin{proof}
+Throughout the proof, we condition on that Step~A of Algorithm~2 returns the true
+partition $(\mathcal G_1,\mathcal G_2,\mathcal G_3)$, which holds by
+Assumption~\ref{asmp:model}(A5). Hence each sample can be written as
+$J=(X_1^\top,X_2^\top,X_3^\top)^\top$ with $X_\ell\in\R^{p_\ell}$ and $p=p_1+p_2+p_3$.
+
+ We start by identifying population data structure.
+Recall the indexing $r\in[4]\leftrightarrow(q,c)\in\{0,1\}^2$ and define
+$w_r=\pi_{qc}$, $a_r=\mu^{(1)}_{qc}$, $b_r=\mu^{(2)}_{qc}$, $c_r=\mu^{(3)}_{qc}$.
+By block-conditional independence (A1),
+\[
+\E[X_1\otimes X_2\otimes X_3\mid (Q,C)=r]
+=\E[X_1\mid r]\otimes\E[X_2\mid r]\otimes\E[X_3\mid r]
+=a_r\otimes b_r\otimes c_r.
+\]
+Taking expectation over $r$ yields
+\begin{equation}\label{eq:pop-tensor}
+M:=\E[X_1\otimes X_2\otimes X_3]
+=\sum_{r=1}^4 w_r\,a_r\otimes b_r\otimes c_r.
+\end{equation}
+Assumption~\ref{asmp:model}(A2) ensures this CP representation has rank $4$ and each
+component is non-degenerate.
+
+\vspace{0.35em}
+To bound the estimation error, we consider the empirical tensor:
+\[
+\hat M
+:=\frac1n\sum_{i=1}^n X_1^{(i)}\otimes X_2^{(i)}\otimes X_3^{(i)}
+\in\R^{p_1\times p_2\times p_3}.
+\]
+Let the tensor operator norm be
+\[
+\|T\|_{\op}
+:=\sup_{\|u\|_2=\|v\|_2=\|w\|_2=1}\;
+\langle T,\;u\otimes v\otimes w\rangle .
+\]
+Fix unit vectors $(u,v,w)$ and set
+\[
+Z_i(u,v,w):=\langle X_1^{(i)},u\rangle\,\langle X_2^{(i)},v\rangle\,\langle X_3^{(i)},w\rangle.
+\]
+Then
+\[
+\langle \hat M-M,\;u\otimes v\otimes w\rangle
+=\frac1n\sum_{i=1}^n\Bigl(Z_i(u,v,w)-\E Z_i(u,v,w)\Bigr).
+\]
+Under Assumption~\ref{asmp:model}(A3), each one-dimensional projection
+$\langle X_\ell^{(i)}-\E[X_\ell^{(i)}\mid(Q,C)],t\rangle$ is centered Gaussian with
+variance at most $\|\Sigma\|_{\op}=\sigma_{\max}^2$, hence is sub-Gaussian with
+parameter $O(\sigma_{\max})$. Since (A1) gives conditional independence of
+$X_1,X_2,X_3$ given $(Q,C)$, a standard product-of-sub-Gaussians argument yields that
+$Z_i(u,v,w)-\E Z_i(u,v,w)$ is sub-exponential with parameter $O(\sigma_{\max}^3)$
+uniformly over unit $(u,v,w)$. Therefore Bernstein's inequality implies that for
+universal constants $c,C>0$,
+\begin{equation}\label{eq:bernstein-fixed-uvw}
+\Pr\!\Bigl(
+\bigl|\langle \hat M-M,\;u\otimes v\otimes w\rangle\bigr|\ge t
+\Bigr)
+\le
+2\exp\!\Bigl(
+-c\,n\min\bigl\{t^2/\sigma_{\max}^6,\;t/\sigma_{\max}^3\bigr\}
+\Bigr).
+\end{equation}
+
+To upgrade from fixed $(u,v,w)$ to the supremum, take an $\eta$-net
+$\mathcal N_\ell$ of the unit sphere in $\R^{p_\ell}$ with
+$|\mathcal N_\ell|\le (1+2/\eta)^{p_\ell}$.
+Choosing $\eta=1/6$ gives $|\mathcal N_\ell|\le 13^{p_\ell}$ and hence
+$|\mathcal N_1\times\mathcal N_2\times\mathcal N_3|\le 13^p$.
+A standard net argument for multilinear forms yields
+\begin{equation}\label{eq:net-approx}
+\|\hat M-M\|_{\op}
+\le
+2\max_{u\in\mathcal N_1,\;v\in\mathcal N_2,\;w\in\mathcal N_3}
+\bigl|\langle \hat M-M,\;u\otimes v\otimes w\rangle\bigr|.
+\end{equation}
+Applying the union bound over the net in \eqref{eq:net-approx} and then
+\eqref{eq:bernstein-fixed-uvw} yields: for a sufficiently large universal constant
+$C>0$, taking
+$t=C\,\sigma_{\max}^3\sqrt{\tfrac{p\log(p/\varepsilon)}{n}}$ gives
+\begin{equation}\label{eq:care_tensor_conc}
+\|\hat M-M\|_{\op}
+\le
+C\,\sigma_{\max}^3\sqrt{\frac{p\log(p/\varepsilon)}{n}}
+\qquad\text{with probability at least }1-\varepsilon/2.
+\end{equation}
+
+\vspace{0.35em}
+Given this concentration result, we treat $E:=\hat M-M$ as the perturbation. By Assumption~\ref{asmp:model}(A4), the rank-$4$ CP decomposition
+\eqref{eq:pop-tensor} is identifiable (up to permutation/sign/scale) and moreover lies
+in the perturbation regime of the robust tensor power method analyzed by
+\citet{anandkumar2014tensor}. Concretely, their perturbation theorem provides the
+following implication: there exist constants $c_0,C_{\dec}>0$ such that whenever
+\begin{equation}\label{eq:dec-regime}
+\|E\|_{\op}\le c_0\,\delta,
+\end{equation}
+the tensor power/deflation routine returns a set of $4$ recovered components
+$\{(\hat w_r,\hat a_r,\hat b_r,\hat c_r)\}_{r=1}^4$ for which there exist a
+permutation $\tau$ of $[4]$ and signs $s_{r,\ell}\in\{\pm 1\}$ such that for all $r\in[4]$,
+\begin{equation}\label{eq:factor-stability}
+\|\hat a_{\tau(r)}-s_{r,1}a_r\|_2
+\;\vee\;
+\|\hat b_{\tau(r)}-s_{r,2}b_r\|_2
+\;\vee\;
+\|\hat c_{\tau(r)}-s_{r,3}c_r\|_2
+\;\le\;
+C_{\dec}\frac{\|E\|_{\op}}{\delta},
+\end{equation}
+and the recovered mixing weights satisfy a Lipschitz stability bound of the form
+\begin{equation}\label{eq:weight-stability}
+\max_{r\in[4]}|\hat w_{\tau(r)}-w_r|
+\;\le\;
+C_{\pi}\,\|E\|_{\op},
+\end{equation}
+for a constant $C_\pi>0$ that depends only on the (fixed) rank $4$ and the conditioning
+quantities implicit in Assumption~\ref{asmp:model}(A4).
+
+\vspace{0.35em}
+We then aggregate these factors into the full mean vectors $\mu_r:=\mathrm{concat}(a_r,b_r,c_r)\in\R^p$ and
+$\hat\mu_{\tau(r)}:=\mathrm{concat}(\hat a_{\tau(r)},\hat b_{\tau(r)},\hat c_{\tau(r)})$.
+After aligning signs as in \eqref{eq:factor-stability},
+\[
+\|\hat\mu_{\tau(r)}-\mu_r\|_2^2
+=
+\|\hat a_{\tau(r)}-a_r\|_2^2
++\|\hat b_{\tau(r)}-b_r\|_2^2
++\|\hat c_{\tau(r)}-c_r\|_2^2
+\;\le\;
+3C_{\dec}^2\frac{\|E\|_{\op}^2}{\delta^2}.
+\]
+Taking square roots and maximizing over $r$ gives
+\begin{equation}\label{eq:mu-vs-E}
+\max_{r\in[4]}\|\hat\mu_{\tau(r)}-\mu_r\|_2
+\;\le\;
+\sqrt{3}\,C_{\dec}\frac{\|E\|_{\op}}{\delta}.
+\end{equation}
+Combining \eqref{eq:mu-vs-E} with \eqref{eq:care_tensor_conc} yields
+\[
+\max_{r\in[4]}\|\hat\mu_{\tau(r)}-\mu_r\|_2
+\;\le\;
+C_1\frac{\sigma_{\max}^3}{\delta}\sqrt{\frac{p\log(p/\varepsilon)}{n}}
+\]
+with probability at least $1-\varepsilon/2$, after enlarging $C_1$ by an absolute factor.
+Translating $r\leftrightarrow(q,c)$ gives the first claimed bound.
+
+\vspace{0.35em}
+Similarly, the recovered mixing weights satisfy the stability bound. By \eqref{eq:weight-stability} and \eqref{eq:care_tensor_conc}, with probability at least
+$1-\varepsilon/2$,
+\[
+\max_{r\in[4]}|\hat w_{\tau(r)}-w_r|
+\;\le\;
+C_{\pi}\,\|E\|_{\op}
+\;\le\;
+C_{\pi}\,C\,\sigma_{\max}^3\sqrt{\frac{p\log(p/\varepsilon)}{n}}.
+\]
+Under the normalization implicit in Assumption~\ref{asmp:model}(A4) (which fixes the
+scaling ambiguity in CP factors), the above translates to the stated
+$O\!\bigl(\sqrt{p\log(p/\varepsilon)/n}\bigr)$ rate for $\max_{q,c}|\hat\pi_{qc}-\pi_{qc}|$
+(after absorbing model-independent fixed scalings into the constant $C_2$).
+Translating $r\leftrightarrow(q,c)$ gives the second bound.
+
+\vspace{0.35em}
+Finally, it remains to ensure the decomposition operates in the perturbative regime
+\eqref{eq:dec-regime}. By \eqref{eq:care_tensor_conc}, the sufficient condition
+$\|E\|_{\op}\le c_0\delta$ holds whenever
+\[
+C\,\sigma_{\max}^3\sqrt{\frac{p\log(p/\varepsilon)}{n}}
+\;\le\;
+c_0\,\delta,
+\quad\text{i.e.,}\quad
+n\;\ge\;\frac{C^2}{c_0^2}\,\frac{\sigma_{\max}^6}{\delta^2}\,p\log\!\bigl(p/\varepsilon\bigr).
+\]
+Incorporating the additional detectability requirement for the smallest component
+(Assumption~\ref{asmp:model}(A2) with $\pi_{\min}>0$) yields the stated sufficient sample
+size condition
+$n\ge C_1\,\sigma_{\max}^6(\delta^2\pi_{\min}^2)^{-1}p\log(p/\varepsilon)$.
+Finally, union-bounding the concentration event with the internal success probability of
+the randomized initialization in the tensor power/deflation routine yields the final
+success probability $1-\varepsilon$.
+\end{proof}
+
+
+
+\clearpage

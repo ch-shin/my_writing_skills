@@ -1,0 +1,1072 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.10.2)  7 SEP 2026 21:55
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24>
+(/usr/local/texlive/2022/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2021/10/04 v1.4n Standard LaTeX document class
+(/usr/local/texlive/2022/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2021/10/04 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count185
+\c@section=\count186
+\c@subsection=\count187
+\c@subsubsection=\count188
+\c@paragraph=\count189
+\c@subparagraph=\count190
+\c@figure=\count191
+\c@table=\count192
+\abovecaptionskip=\skip47
+\belowcaptionskip=\skip48
+\bibindent=\dimen138
+)
+(./iclr2022_conference.sty
+(/usr/local/texlive/2022/texmf-dist/tex/latex/eso-pic/eso-pic.sty
+Package: eso-pic 2020/10/14 v3.0a eso-pic (RN)
+\ESO@tempdima=\dimen139
+\ESO@tempdimb=\dimen140
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2014/10/28 v1.15 key=value parser (DPC)
+\KV@toks@=\toks16
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2021/10/31 v2.13 LaTeX color extensions (UK)
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 227.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2020/10/05 v1.2a Graphics/color driver for pdftex
+)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1352.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1356.
+Package xcolor Info: Model `RGB' extended on input line 1368.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1370.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1374.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1375.
+))
+(./fancyhdr.sty
+\fancy@headwidth=\skip49
+\f@ncyO@elh=\skip50
+\f@ncyO@erh=\skip51
+\f@ncyO@olh=\skip52
+\f@ncyO@orh=\skip53
+\f@ncyO@elf=\skip54
+\f@ncyO@erf=\skip55
+\f@ncyO@olf=\skip56
+\f@ncyO@orf=\skip57
+) (./natbib.sty
+Package: natbib 2009/07/16 8.31 (PWD, AO)
+\bibhang=\skip58
+\bibsep=\skip59
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count193
+))
+(/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/times.sty
+Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2022-02-21 v7.00n Hypertext links for LaTeX
+
+(/usr/local/texlive/2022/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2020-05-10 v1.25 LaTeX kernel commands for general use (HO)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+)
+(/usr/local/texlive/2022/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/local/texlive/2022/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+(/usr/local/texlive/2022/texmf-dist/tex/generic/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2019/12/15 v1.18 Key value parser (HO)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2020-10-07 v3.14 Key value format for package options (HO)
+)
+\@linkdim=\dimen141
+\Hy@linkcounter=\count194
+\Hy@pagecounter=\count195
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2022-02-21 v7.00n Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/local/texlive/2022/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)
+\Hy@SavedSpaceFactor=\count196
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2022-02-21 v7.00n Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4137.
+Package hyperref Info: Link nesting OFF on input line 4142.
+Package hyperref Info: Hyper index ON on input line 4145.
+Package hyperref Info: Plain pages OFF on input line 4152.
+Package hyperref Info: Backreferencing OFF on input line 4157.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4390.
+\c@Hy@tempcnt=\count197
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip16
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4749.
+\XeTeXLinkMargin=\dimen142
+
+(/usr/local/texlive/2022/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/local/texlive/2022/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count198
+\Field@Width=\dimen143
+\Fld@charsize=\dimen144
+Package hyperref Info: Hyper figures OFF on input line 6027.
+Package hyperref Info: Link nesting OFF on input line 6032.
+Package hyperref Info: Hyper index ON on input line 6035.
+Package hyperref Info: backreferencing OFF on input line 6042.
+Package hyperref Info: Link coloring OFF on input line 6047.
+Package hyperref Info: Link coloring with OCG OFF on input line 6052.
+Package hyperref Info: PDF/A mode OFF on input line 6057.
+LaTeX Info: Redefining \ref on input line 6097.
+LaTeX Info: Redefining \pageref on input line 6101.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count199
+\c@Item=\count266
+\c@Hfootnote=\count267
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2022-02-21 v7.00n Hyperref driver for pdfTeX
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count268
+\c@bookmark@seq@number=\count269
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2019/12/05 v1.9 Rerun checks for auxiliary files (HO)
+
+(/usr/local/texlive/2022/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+86.
+)
+\Hy@SectionHShift=\skip60
+) (/usr/local/texlive/2022/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks17
+\thm@bodyfont=\toks18
+\thm@headfont=\toks19
+\thm@notefont=\toks20
+\thm@headpunct=\toks21
+\thm@preskip=\skip61
+\thm@postskip=\skip62
+\thm@headsep=\skip63
+\dth@everypar=\toks22
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/thmtools/thmtools.sty
+Package: thmtools 2020/08/01 v0.72
+\thmt@toks=\toks23
+\c@thmt@dummyctr=\count270
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/thmtools/thm-patch.sty
+Package: thm-patch 2020/08/01 v0.72
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/thmtools/parseargs.sty
+Package: parseargs 2020/08/01 v0.72
+\@parsespec=\toks24
+))
+(/usr/local/texlive/2022/texmf-dist/tex/latex/thmtools/thm-kv.sty
+Package: thm-kv 2020/08/01 v0.72
+Package thm-kv Info: Theorem names will be uppercased on input line 42.
+Package thm-kv Info: kvsetkeys patch (v1.16 or later) on input line 158.
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/thmtools/thm-autoref.sty
+Package: thm-autoref 2020/08/01 v0.72
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/thmtools/aliasctr.sty
+Package: aliasctr 2020/08/01 v0.72
+))
+(/usr/local/texlive/2022/texmf-dist/tex/latex/thmtools/thm-listof.sty
+Package: thm-listof 2020/08/01 v0.72
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/thmtools/thm-restate.sty
+Package: thm-restate 2020/08/01 v0.72
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/thmtools/thm-amsthm.sty
+Package: thm-amsthm 2020/08/01 v0.72
+\thmt@style@headstyle=\toks25
+))
+(/usr/local/texlive/2022/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2021/10/15 v2.17l AMS math features
+\@mathmargin=\skip64
+
+For additional information on amsmath, use the `?' option.
+(/usr/local/texlive/2022/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks26
+\ex@=\dimen145
+))
+(/usr/local/texlive/2022/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen146
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2021/08/26 v2.02 operator names
+)
+\inf@bad=\count271
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count272
+\leftroot@=\count273
+LaTeX Info: Redefining \overline on input line 399.
+\classnum@=\count274
+\DOTSCASE@=\count275
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box50
+\strutbox@=\box51
+\big@size=\dimen147
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count276
+\c@MaxMatrixCols=\count277
+\dotsspace@=\muskip17
+\c@parentequation=\count278
+\dspbrk@lvl=\count279
+\tag@help=\toks27
+\row@=\count280
+\column@=\count281
+\maxfields@=\count282
+\andhelp@=\toks28
+\eqnshift@=\dimen148
+\alignsep@=\dimen149
+\tagshift@=\dimen150
+\tagwidth@=\dimen151
+\totwidth@=\dimen152
+\lineht@=\dimen153
+\@envbody=\toks29
+\multlinegap=\skip65
+\multlinetaggap=\skip66
+\mathdisplay@stack=\toks30
+LaTeX Info: Redefining \[ on input line 2938.
+LaTeX Info: Redefining \] on input line 2939.
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/usr/local/texlive/2022/texmf-dist/tex/latex/tools/bm.sty
+Package: bm 2021/04/25 v1.2e Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup6
+\symboldletters=\mathgroup7
+\symboldsymbols=\mathgroup8
+Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
+Package bm Info: No bold for \U/msa/m/n, using \pmb.
+Package bm Info: No bold for \U/msb/m/n, using \pmb.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen154
+\lightrulewidth=\dimen155
+\cmidrulewidth=\dimen156
+\belowrulesep=\dimen157
+\belowbottomsep=\dimen158
+\aboverulesep=\dimen159
+\abovetopsep=\dimen160
+\cmidrulesep=\dimen161
+\cmidrulekern=\dimen162
+\defaultaddspace=\dimen163
+\@cmidla=\count283
+\@cmidlb=\count284
+\@aboverulesep=\dimen164
+\@belowrulesep=\dimen165
+\@thisruleclass=\count285
+\@lastruleclass=\count286
+\@thisrulewidth=\dimen166
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2019/06/20 v3.9 Customized lists
+\labelindent=\skip67
+\enit@outerparindent=\dimen167
+\enit@toks=\toks31
+\enit@inbox=\box52
+\enit@count@id=\count287
+\enitdp@description=\count288
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/subfigure/subfigure.sty
+Package: subfigure 2002/03/15 v2.1.5 subfigure package
+\subfigtopskip=\skip68
+\subfigcapskip=\skip69
+\subfigcaptopadj=\dimen168
+\subfigbottomskip=\skip70
+\subfigcapmargin=\dimen169
+\subfiglabelskip=\skip71
+\c@subfigure=\count289
+\c@lofdepth=\count290
+\c@subtable=\count291
+\c@lotdepth=\count292
+
+****************************************
+* Local config file subfigure.cfg used *
+****************************************
+(/usr/local/texlive/2022/texmf-dist/tex/latex/subfigure/subfigure.cfg)
+\subfig@top=\skip72
+\subfig@bottom=\skip73
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/wrapfig/wrapfig.sty
+\wrapoverhang=\dimen170
+\WF@size=\dimen171
+\c@WF@wrappedlines=\count293
+\WF@box=\box53
+\WF@everypar=\toks32
+Package: wrapfig 2003/01/31  v 3.6
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2020/01/04 v1.0e Color table columns (DPC)
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/tools/array.sty
+Package: array 2021/10/04 v2.5f Tabular extension package (FMi)
+\col@sep=\dimen172
+\ar@mcellbox=\box54
+\extrarowheight=\dimen173
+\NC@list=\toks33
+\extratabsurround=\skip74
+\backup@length=\skip75
+\ar@cellbox=\box55
+)
+\everycr=\toks34
+\minrowclearance=\skip76
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/algorithm2e/algorithm2e.sty
+Package: algorithm2e 2017/07/18 v5.2 algorithms environments
+\c@AlgoLine=\count294
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2020/11/24 v1.1c Standard LaTeX ifthen package (DPC)
+)
+\algocf@hangindent=\skip77
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty
+Package: ifoddpage 2016/04/23 v1.1 Conditionals for odd/even page detection
+\c@checkoddpage=\count295
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/tools/xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/relsize/relsize.sty
+Package: relsize 2013/03/29 ver 4.1
+)
+\skiptotal=\skip78
+\skiplinenumber=\skip79
+\skiprule=\skip80
+\skiphlne=\skip81
+\skiptext=\skip82
+\skiplength=\skip83
+\algomargin=\skip84
+\skipalgocfslide=\skip85
+\algowidth=\dimen174
+\inoutsize=\dimen175
+\inoutindent=\dimen176
+\interspacetitleruled=\dimen177
+\interspacealgoruled=\dimen178
+\interspacetitleboxruled=\dimen179
+\algocf@ruledwidth=\skip86
+\algocf@inoutbox=\box56
+\algocf@inputbox=\box57
+\AlCapSkip=\skip87
+\AlCapHSkip=\skip88
+\algoskipindent=\skip89
+\algocf@nlbox=\box58
+\algocf@hangingbox=\box59
+\algocf@untilbox=\box60
+\algocf@skipuntil=\skip90
+\algocf@capbox=\box61
+\algocf@lcaptionbox=\skip91
+\algoheightruledefault=\skip92
+\algoheightrule=\skip93
+\algotitleheightruledefault=\skip94
+\algotitleheightrule=\skip95
+\c@algocfline=\count296
+\c@algocfproc=\count297
+\c@algocf=\count298
+\algocf@algoframe=\box62
+\algocf@algobox=\box63
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/usr/local/texlive/2022/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count299
+\Gm@cntv=\count300
+\c@Gm@tempcnt=\count301
+\Gm@bindingoffset=\dimen180
+\Gm@wd@mp=\dimen181
+\Gm@odd@mp=\dimen182
+\Gm@even@mp=\dimen183
+\Gm@layoutwidth=\dimen184
+\Gm@layoutheight=\dimen185
+\Gm@layouthoffset=\dimen186
+\Gm@layoutvoffset=\dimen187
+\Gm@dimlist=\toks35
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2020-07-07 v1.5u LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks36
+\verbatim@line=\toks37
+\verbatim@in@stream=\read2
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2021/03/04 v1.4d Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+)
+\Gin@req@height=\dimen188
+\Gin@req@width=\dimen189
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/bbm-macros/bbm.sty
+Package: bbm 1999/03/15 V 1.2 provides fonts for set symbols - TH
+LaTeX Font Info:    Overwriting math alphabet `\mathbbm' in version `bold'
+(Font)                  U/bbm/m/n --> U/bbm/bx/n on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathbbmss' in version `bold'
+(Font)                  U/bbmss/m/n --> U/bbmss/bx/n on input line 35.
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/algorithms/algorithmic.sty
+Package: algorithmic 2009/08/24 v0.1 Document Style `algorithmic'
+\c@ALC@unique=\count302
+\c@ALC@line=\count303
+\c@ALC@rem=\count304
+\c@ALC@depth=\count305
+\ALC@tlm=\skip96
+\algorithmicindent=\skip97
+)
+(/usr/local/texlive/2022/texmf-dist/tex/generic/systeme/systeme.sty
+(/usr/local/texlive/2022/texmf-dist/tex/generic/xstring/xstring.sty
+(/usr/local/texlive/2022/texmf-dist/tex/generic/xstring/xstring.tex
+\integerpart=\count306
+\decimalpart=\count307
+)
+Package: xstring 2021/07/21 v1.84 String manipulations (CT)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/generic/systeme/systeme.tex
+\SYS_systemecode=\toks38
+\SYS_systempreamble=\toks39
+\SYSeqnum=\count308
+)
+Package: systeme 2020/05/03 v0.34 Mise en forme de systemes d'equations (CT)
+)
+\c@definition=\count309
+\c@theorem=\count310
+\c@corollary=\count311
+\c@proposition=\count312
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 1
+01.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
+(/usr/local/texlive/2022/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2022-02-07 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count313
+\l__pdf_internal_box=\box64
+)
+(build/main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+
+(/usr/local/texlive/2022/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count314
+\scratchdimen=\dimen190
+\scratchbox=\box65
+\nofMPsegments=\count315
+\nofMParguments=\count316
+\everyMPshowfont=\toks40
+\MPscratchCnt=\count317
+\MPscratchDim=\dimen191
+\MPnumerator=\count318
+\makeMPintoPDFobject=\count319
+\everyMPtoPDFconversion=\toks41
+) (/usr/local/texlive/2022/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package hyperref Info: Link coloring OFF on input line 101.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/local/texlive/2022/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
+ty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+)
+\c@section@level=\count320
+)
+LaTeX Info: Redefining \ref on input line 101.
+LaTeX Info: Redefining \pageref on input line 101.
+LaTeX Info: Redefining \nameref on input line 101.
+ (build/main.out) (build/main.out)
+\@outlinefile=\write3
+\openout3 = `main.out'.
+
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: <default>
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(92.14519pt, 430.00462pt, 92.14519pt)
+* v-part:(T,H,B)=(95.39737pt, 556.47656pt, 143.09605pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=430.00462pt
+* \textheight=556.47656pt
+* \oddsidemargin=19.8752pt
+* \evensidemargin=19.8752pt
+* \topmargin=-31.94011pt
+* \headheight=12.0pt
+* \headsep=43.06749pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=5.05942pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 103
+.
+(/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 103
+.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 1
+03.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+)
+LaTeX Font Info:    Trying to load font information for OMS+pcr on input line 1
+03.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/omspcr.fd
+File: omspcr.fd 
+)
+LaTeX Font Info:    Font shape `OMS/pcr/m/n' in size <10> not available
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 103.
+
+(./sections/abstract.tex) (./sections/intro.tex [1{/usr/local/texlive/2022/texm
+f-var/fonts/map/pdftex/updmap/pdftex.map}
+
+]
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 5
+2.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+))
+(./sections/setup.tex
+
+pdfTeX warning: pdflatex (file ./figures/uws_figure_v3.pdf): PDF inclusion: fou
+nd PDF version <1.7>, but at most version <1.5> allowed
+<figures/uws_figure_v3.pdf, id=123, 963.6pt x 289.08pt>
+File: figures/uws_figure_v3.pdf Graphic file (type pdf)
+<use figures/uws_figure_v3.pdf>
+Package pdftex.def Info: figures/uws_figure_v3.pdf  used on input line 9.
+(pdftex.def)             Requested size: 387.00153pt x 116.0975pt.
+
+Underfull \vbox (badness 3884) has occurred while \output is active []
+
+ [2 <./figures/uws_figure_v3.pdf>] [3]
+
+LaTeX Warning: No positions in optional float specifier.
+               Default added (so using `tbp') on input line 60.
+
+) (./sections/algorithm.tex [4]) (./sections/theory2.tex [5]
+Package hyperref Info: bookmark level for unknown theorem defaults to 0 on inpu
+t line 54.
+
+Underfull \hbox (badness 5637) in paragraph at lines 55--56
+[][]\OT1/ptm/m/n/10 We state our re-sult via terms like $\OML/cmm/m/it/10 [] \
+OT1/cmr/m/n/10 =
+ []
+
+Package hyperref Info: bookmark level for unknown corollary defaults to 0 on in
+put line 64.
+[6]) (./sections/experiments.tex (./sections/ranking_exp/real.tex
+<figures/real/movies-full-rankings-realData-syntheticLFs.pdf, id=601, 1327.2918
+9pt x 1016.74931pt>
+File: figures/real/movies-full-rankings-realData-syntheticLFs.pdf Graphic file 
+(type pdf)
+<use figures/real/movies-full-rankings-realData-syntheticLFs.pdf>
+Package pdftex.def Info: figures/real/movies-full-rankings-realData-syntheticLF
+s.pdf  used on input line 57.
+(pdftex.def)             Requested size: 102.19186pt x 78.26976pt.
+<figures/real/boardgames-full-rankings-realData-syntheticLFs.pdf, id=602, 1373.
+21344pt x 1016.40384pt>
+File: figures/real/boardgames-full-rankings-realData-syntheticLFs.pdf Graphic f
+ile (type pdf)
+<use figures/real/boardgames-full-rankings-realData-syntheticLFs.pdf>
+Package pdftex.def Info: figures/real/boardgames-full-rankings-realData-synthet
+icLFs.pdf  used on input line 58.
+(pdftex.def)             Requested size: 102.19186pt x 75.63765pt.
+<figures/synthetics/regression_synthetic_samples_full.pdf, id=603, 1300.86pt x 
+505.89pt>
+File: figures/synthetics/regression_synthetic_samples_full.pdf Graphic file (ty
+pe pdf)
+<use figures/synthetics/regression_synthetic_samples_full.pdf>
+Package pdftex.def Info: figures/synthetics/regression_synthetic_samples_full.p
+df  used on input line 70.
+(pdftex.def)             Requested size: 210.70462pt x 81.93983pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (./sections/gaussian_exp/real.tex [7]) (./sections/hyperbolics/synthetic.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [8 <./figures/real/movies-full-rankings-realData-syntheticLFs.pdf> <./figures/
+real/boardgames-full-rankings-realData-syntheticLFs.pdf
+
+pdfTeX warning: pdflatex (file ./figures/real/boardgames-full-rankings-realData
+-syntheticLFs.pdf): PDF inclusion: multiple pdfs with page group included in a 
+single page
+> <./figures/synthetics/regression_synthetic_samples_full.pdf
+
+pdfTeX warning: pdflatex (file ./figures/synthetics/regression_synthetic_sample
+s_full.pdf): PDF inclusion: multiple pdfs with page group included in a single 
+page
+>]) (./sections/random_metric_exp/synthetic.tex
+<figures/synthetics/geodesic_numLFs.pdf, id=789, 711.63303pt x 265.0565pt>
+File: figures/synthetics/geodesic_numLFs.pdf Graphic file (type pdf)
+<use figures/synthetics/geodesic_numLFs.pdf>
+Package pdftex.def Info: figures/synthetics/geodesic_numLFs.pdf  used on input 
+line 16.
+(pdftex.def)             Requested size: 191.56682pt x 71.35185pt.
+<figures/synthetics/metric_space_hetero.pdf, id=792, 446.62859pt x 304.68327pt>
+
+File: figures/synthetics/metric_space_hetero.pdf Graphic file (type pdf)
+<use figures/synthetics/metric_space_hetero.pdf>
+Package pdftex.def Info: figures/synthetics/metric_space_hetero.pdf  used on in
+put line 24.
+(pdftex.def)             Requested size: 101.05133pt x 68.93199pt.
+<figures/synthetics/metric_space_homo.pdf, id=793, 446.62859pt x 304.68327pt>
+File: figures/synthetics/metric_space_homo.pdf Graphic file (type pdf)
+<use figures/synthetics/metric_space_homo.pdf>
+Package pdftex.def Info: figures/synthetics/metric_space_homo.pdf  used on inpu
+t line 25.
+(pdftex.def)             Requested size: 101.05133pt x 68.93199pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--42
+
+ []
+
+
+Overfull \hbox (21.50154pt too wide) in paragraph at lines 32--44
+[]$[]$
+ []
+
+
+Underfull \hbox (badness 1859) in paragraph at lines 48--49
+[] []\OT1/ptm/b/n/10 Application IV: Generic Met-ric Spaces[] \OT1/ptm/m/n/10 W
+e also
+ []
+
+) (./sections/sdps.tex)) (./sections/conclusion.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9 <./figures/synthetics/geodesic_numLFs.pdf> <./figures/synthetics/metric_spa
+ce_hetero.pdf
+
+pdfTeX warning: pdflatex (file ./figures/synthetics/metric_space_hetero.pdf): P
+DF inclusion: multiple pdfs with page group included in a single page
+> <./figures/synthetics/metric_space_homo.pdf
+
+pdfTeX warning: pdflatex (file ./figures/synthetics/metric_space_homo.pdf): PDF
+ inclusion: multiple pdfs with page group included in a single page
+>] [10]) (build/main.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 21--23
+[]\OT1/ptm/m/n/10 BoardGameGeek Re-views Ver-sion 2.  []$\OT1/pcr/m/n/10 https 
+: / / www . kaggle . com / jvanelteren /
+ []
+
+[11] [12]
+Underfull \hbox (badness 1237) in paragraph at lines 319--322
+[]\OT1/ptm/m/n/10 Hai-Tao Yu.  Pt-ranking: A bench-mark-ing plat-form for neu-r
+al learning-to-rank.  \OT1/ptm/m/it/10 arXiv preprint
+ []
+
+) [13] (./appendix/glossary.tex) (./appendix/related_works.tex [14])
+(./appendix/mixed_labels_extension.tex [15]) (./appendix/algorithm_appendix.tex
+[16]) (./appendix/triplet_proof.tex [17]
+LaTeX Font Info:    Trying to load font information for U+bbm on input line 8.
+
+(/usr/local/texlive/2022/texmf-dist/tex/latex/bbm-macros/ubbm.fd
+File: ubbm.fd 1999/03/15 V 1.2 Font definition for bbm font - TH
+) [18] [19]
+[20]
+Overfull \hbox (27.10376pt too wide) detected at line 83
+[]
+ []
+
+[21] [22]
+Underfull \hbox (badness 10000) in paragraph at lines 123--123
+
+ []
+
+Package hyperref Info: bookmark level for unknown lemma defaults to 0 on input 
+line 126.
+[23]
+Underfull \hbox (badness 10000) in paragraph at lines 135--136
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 140--142
+
+ []
+
+[24] [25] [26]) (./appendix/triplet_in_practice.tex
+Underfull \hbox (badness 1983) in paragraph at lines 238--4
+[]\OT1/ptm/m/n/10 Note that if all la-bel func-tions are con-di-tion-ally in-de
+-pen-dent, we only need to know the sign
+ []
+
+
+Underfull \hbox (badness 2922) in paragraph at lines 238--4
+\OT1/ptm/m/n/10 of one ac-cu-racy to re-cover the rest. For ex-am-ple, if we kn
+ow if $\U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 g\OT1/cmr/m/n/10 (\OML/
+cmm/m/it/10 ^^U[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 g\OT1/cmr/m/n/10 (\OML/cmm/m
+/it/10 y\OT1/cmr/m/n/10 )]$ \OT1/ptm/m/n/10 is pos-i-tive
+ []
+
+
+Underfull \hbox (badness 1688) in paragraph at lines 238--4
+\OT1/ptm/m/n/10 or neg-a-tive, we can use $\U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML
+/cmm/m/it/10 g\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^U[]\OT1/cmr/m/n/10 )\OML/cmm/
+m/it/10 g\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 y\OT1/cmr/m/n/10 )]\U/msb/m/n/10 E\O
+T1/cmr/m/n/10 [\OML/cmm/m/it/10 g\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^U[]\OT1/cm
+r/m/n/10 )\OML/cmm/m/it/10 g\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 y\OT1/cmr/m/n/10 
+)] = \OML/cmm/m/it/10 e[]\U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 Y[]\O
+T1/cmr/m/n/10 ][]$\OT1/ptm/m/n/10 , $\U/msb/m/n/10 E\OT1/cmr/m/n/10 [\OML/cmm/m
+/it/10 g\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^U[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/1
+0 g\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 y\OT1/cmr/m/n/10 )]\U/msb/m/n/10 E\OT1/cmr
+/m/n/10 [\OML/cmm/m/it/10 g\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 ^^U[]\OT1/cmr/m/n/
+10 )\OML/cmm/m/it/10 g\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 y\OT1/cmr/m/n/10 )] =
+ []
+
+) (./appendix/experiment_details.tex [27] [28]
+Underfull \hbox (badness 1668) in paragraph at lines 27--28
+[]\OT1/ptm/m/n/10 Merge (add) \OT1/ptm/m/it/10 ac-tor[]1[]facebook[]likes, ac-t
+or[]2[]facebook[]likes, ac-tor[]3[]facebook[]likes \OT1/ptm/m/n/10 into \OT1/pt
+m/m/it/10 ac-
+ []
+
+
+Underfull \hbox (badness 1231) in paragraph at lines 38--39
+[]\OT1/ptm/m/n/10 In the re-gres-sion ex-per-i-ments, we used gra-di-ent boost-
+ing re-gres-sion im-ple-mented in sklearn with
+ []
+
+) (./appendix/additional_synthetic.tex
+Underfull \hbox (badness 1038) in paragraph at lines 44--1
+ []\OT1/ptm/b/n/10 Simulated LFs gen-er-a-tion in rank-ing and re-gres-sion[] \
+OT1/ptm/m/n/10 In rank-ings, we sam-pled from $\OML/cmm/m/it/10 ^^U[]\OT1/cmr/m
+/n/10 (\OML/cmm/m/it/10 i\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^X
+ []
+
+[29]
+<./figures/synthetics/full-rankings-kemeny_d_10_n_250_m_18_trials_5_theta_shuff
+le_false.pdf, id=1245, 650.43pt x 542.025pt>
+File: ./figures/synthetics/full-rankings-kemeny_d_10_n_250_m_18_trials_5_theta_
+shuffle_false.pdf Graphic file (type pdf)
+<use ./figures/synthetics/full-rankings-kemeny_d_10_n_250_m_18_trials_5_theta_s
+huffle_false.pdf>
+Package pdftex.def Info: ./figures/synthetics/full-rankings-kemeny_d_10_n_250_m
+_18_trials_5_theta_shuffle_false.pdf  used on input line 16.
+(pdftex.def)             Requested size: 150.50424pt x 125.41574pt.
+<./figures/synthetics/full-rankings-kemeny_d_20_n_250_m_18_trials_5_theta_shuff
+le_false.pdf, id=1246, 650.43pt x 542.025pt>
+File: ./figures/synthetics/full-rankings-kemeny_d_20_n_250_m_18_trials_5_theta_
+shuffle_false.pdf Graphic file (type pdf)
+<use ./figures/synthetics/full-rankings-kemeny_d_20_n_250_m_18_trials_5_theta_s
+huffle_false.pdf>
+Package pdftex.def Info: ./figures/synthetics/full-rankings-kemeny_d_20_n_250_m
+_18_trials_5_theta_shuffle_false.pdf  used on input line 17.
+(pdftex.def)             Requested size: 150.50424pt x 125.41574pt.
+<./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.9_trials_5_theta
+_shuffle_false.pdf, id=1248, 650.43pt x 542.025pt>
+File: ./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.9_trials_5_
+theta_shuffle_false.pdf Graphic file (type pdf)
+<use ./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.9_trials_5_t
+heta_shuffle_false.pdf>
+Package pdftex.def Info: ./figures/synthetics/partial-rankings-pma_d_10_n_250_m
+_18_p_0.9_trials_5_theta_shuffle_false.pdf  used on input line 30.
+(pdftex.def)             Requested size: 150.50424pt x 125.41574pt.
+<./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.7_trials_5_theta
+_shuffle_false.pdf, id=1249, 650.43pt x 542.025pt>
+File: ./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.7_trials_5_
+theta_shuffle_false.pdf Graphic file (type pdf)
+<use ./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.7_trials_5_t
+heta_shuffle_false.pdf>
+Package pdftex.def Info: ./figures/synthetics/partial-rankings-pma_d_10_n_250_m
+_18_p_0.7_trials_5_theta_shuffle_false.pdf  used on input line 31.
+(pdftex.def)             Requested size: 150.50424pt x 125.41574pt.
+<./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.5_trials_5_theta
+_shuffle_false.pdf, id=1250, 650.43pt x 542.025pt>
+File: ./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.5_trials_5_
+theta_shuffle_false.pdf Graphic file (type pdf)
+<use ./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.5_trials_5_t
+heta_shuffle_false.pdf>
+Package pdftex.def Info: ./figures/synthetics/partial-rankings-pma_d_10_n_250_m
+_18_p_0.5_trials_5_theta_shuffle_false.pdf  used on input line 32.
+(pdftex.def)             Requested size: 150.50424pt x 125.41574pt.
+<./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.2_trials_5_theta
+_shuffle_false.pdf, id=1251, 650.43pt x 542.025pt>
+File: ./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.2_trials_5_
+theta_shuffle_false.pdf Graphic file (type pdf)
+<use ./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.2_trials_5_t
+heta_shuffle_false.pdf>
+Package pdftex.def Info: ./figures/synthetics/partial-rankings-pma_d_10_n_250_m
+_18_p_0.2_trials_5_theta_shuffle_false.pdf  used on input line 33.
+(pdftex.def)             Requested size: 150.50424pt x 125.41574pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+File: figures/synthetics/regression_synthetic_samples_full.pdf Graphic file (ty
+pe pdf)
+<use figures/synthetics/regression_synthetic_samples_full.pdf>
+Package pdftex.def Info: figures/synthetics/regression_synthetic_samples_full.p
+df  used on input line 52.
+(pdftex.def)             Requested size: 344.005pt x 133.7746pt.
+<figures/synthetics/regression_synthetic_numLFs_full.pdf, id=1252, 1300.86pt x 
+505.89pt>
+File: figures/synthetics/regression_synthetic_numLFs_full.pdf Graphic file (typ
+e pdf)
+<use figures/synthetics/regression_synthetic_numLFs_full.pdf>
+Package pdftex.def Info: figures/synthetics/regression_synthetic_numLFs_full.pd
+f  used on input line 53.
+(pdftex.def)             Requested size: 344.005pt x 133.7746pt.
+[30 <./figures/synthetics/full-rankings-kemeny_d_10_n_250_m_18_trials_5_theta_s
+huffle_false.pdf> <./figures/synthetics/full-rankings-kemeny_d_20_n_250_m_18_tr
+ials_5_theta_shuffle_false.pdf
+
+pdfTeX warning: pdflatex (file ./figures/synthetics/full-rankings-kemeny_d_20_n
+_250_m_18_trials_5_theta_shuffle_false.pdf): PDF inclusion: multiple pdfs with 
+page group included in a single page
+>]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (./appendix/additional_real.tex
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+<figures/real/movies-regression-realData-syntheticLFs.pdf, id=1293, 1422.89906p
+t x 1016.05096pt>
+File: figures/real/movies-regression-realData-syntheticLFs.pdf Graphic file (ty
+pe pdf)
+<use figures/real/movies-regression-realData-syntheticLFs.pdf>
+Package pdftex.def Info: figures/real/movies-regression-realData-syntheticLFs.p
+df  used on input line 61.
+(pdftex.def)             Requested size: 150.50424pt x 107.45593pt.
+<figures/real/boardgames-regression-realData-syntheticLFs.pdf, id=1294, 1422.89
+906pt x 1016.05096pt>
+File: figures/real/boardgames-regression-realData-syntheticLFs.pdf Graphic file
+ (type pdf)
+<use figures/real/boardgames-regression-realData-syntheticLFs.pdf>
+Package pdftex.def Info: figures/real/boardgames-regression-realData-syntheticL
+Fs.pdf  used on input line 62.
+(pdftex.def)             Requested size: 150.50424pt x 107.45593pt.
+
+Underfull \vbox (badness 1442) has occurred while \output is active []
+
+ [31 <./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.9_trials_5_
+theta_shuffle_false.pdf> <./figures/synthetics/partial-rankings-pma_d_10_n_250_
+m_18_p_0.7_trials_5_theta_shuffle_false.pdf
+
+pdfTeX warning: pdflatex (file ./figures/synthetics/partial-rankings-pma_d_10_n
+_250_m_18_p_0.7_trials_5_theta_shuffle_false.pdf): PDF inclusion: multiple pdfs
+ with page group included in a single page
+> <./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.5_trials_5_the
+ta_shuffle_false.pdf
+
+pdfTeX warning: pdflatex (file ./figures/synthetics/partial-rankings-pma_d_10_n
+_250_m_18_p_0.5_trials_5_theta_shuffle_false.pdf): PDF inclusion: multiple pdfs
+ with page group included in a single page
+> <./figures/synthetics/partial-rankings-pma_d_10_n_250_m_18_p_0.2_trials_5_the
+ta_shuffle_false.pdf
+
+pdfTeX warning: pdflatex (file ./figures/synthetics/partial-rankings-pma_d_10_n
+_250_m_18_p_0.2_trials_5_theta_shuffle_false.pdf): PDF inclusion: multiple pdfs
+ with page group included in a single page
+>] [32 <./figures/synthetics/regression_synthetic_numLFs_full.pdf>]) [33 <./fig
+ures/real/movies-regression-realData-syntheticLFs.pdf> <./figures/real/boardgam
+es-regression-realData-syntheticLFs.pdf
+
+pdfTeX warning: pdflatex (file ./figures/real/boardgames-regression-realData-sy
+ntheticLFs.pdf): PDF inclusion: multiple pdfs with page group included in a sin
+gle page
+>] (build/main.aux)
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 3FBA1AF2F2A5E688A14C5621039470EF;3964.
+ ) 
+Here is how much of TeX's memory you used:
+ 15107 strings out of 478268
+ 246642 string characters out of 5846347
+ 571045 words of memory out of 5000000
+ 32700 multiletter control sequences out of 15000+600000
+ 505215 words of font info for 104 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 61i,16n,75p,1294b,686s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </Users/chshin/Library/texlive/2022/texmf-var/fonts/pk/ljfour/public/bbm/bbm
+10.600pk>{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/
+local/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/l
+ocal/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb></us
+r/local/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr
+/local/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/l
+ocal/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/loc
+al/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local
+/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/t
+exlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/tex
+live/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texliv
+e/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2
+022/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2022
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2022/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2022/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2022/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2022/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2022/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2022/texmf-dist/
+fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2022/texmf-d
+ist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2022/texmf-dist/font
+s/type1/urw/times/utmb8a.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/ur
+w/times/utmr8a.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/urw/times/ut
+mri8a.pfb>
+Output written on build/main.pdf (33 pages, 3019931 bytes).
+PDF statistics:
+ 1653 PDF objects out of 1728 (max. 8388607)
+ 1184 compressed objects within 12 object streams
+ 244 named destinations out of 1000 (max. 500000)
+ 265 words of extra memory for PDF output out of 10000 (max. 10000000)
+

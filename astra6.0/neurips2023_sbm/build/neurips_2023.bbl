@@ -1,0 +1,437 @@
+\newcommand{\etalchar}[1]{$^{#1}$}
+\begin{thebibliography}{DVMWVdM19}
+
+\bibitem[ABD{\etalchar{+}}18]{agarwal2018reductions}
+Alekh Agarwal, Alina Beygelzimer, Miroslav Dud{\'\i}k, John Langford, and Hanna
+  Wallach.
+\newblock A reductions approach to fair classification.
+\newblock In {\em International Conference on Machine Learning}, pages 60--69.
+  PMLR, 2018.
+
+\bibitem[ANC{\etalchar{+}}22]{arora2022ask}
+Simran Arora, Avanika Narayan, Mayee~F Chen, Laurel~J Orr, Neel Guha, Kush
+  Bhatia, Ines Chami, Frederic Sala, and Christopher R{\'e}.
+\newblock Ask me anything: A simple strategy for prompting language models.
+\newblock {\em arXiv preprint arXiv:2210.02441}, 2022.
+
+\bibitem[BDB22]{buyl2022optimal}
+Maarten Buyl and Tijl De~Bie.
+\newblock Optimal transport of classifiers to fairness.
+\newblock In {\em Advances in Neural Information Processing Systems}, 2022.
+
+\bibitem[BDE{\etalchar{+}}20]{bird2020fairlearn}
+Sarah Bird, Miro Dud{\'\i}k, Richard Edgar, Brandon Horn, Roman Lutz, Vanessa
+  Milan, Mehrnoosh Sameki, Hanna Wallach, and Kathleen Walker.
+\newblock Fairlearn: A toolkit for assessing and improving fairness in ai.
+\newblock {\em Microsoft, Tech. Rep. MSR-TR-2020-32}, 2020.
+
+\bibitem[BDS{\etalchar{+}}19]{borkan2019nuanced}
+Daniel Borkan, Lucas Dixon, Jeffrey Sorensen, Nithum Thain, and Lucy Vasserman.
+\newblock Nuanced metrics for measuring unintended bias with real data for text
+  classification.
+\newblock In {\em Companion proceedings of the 2019 world wide web conference},
+  pages 491--500, 2019.
+
+\bibitem[BRL{\etalchar{+}}19]{bach2018snorkel}
+Stephen~H Bach, Daniel Rodriguez, Yintao Liu, Chong Luo, Haidong Shao,
+  Cassandra Xia, Souvik Sen, Alex Ratner, Braden Hancock, Houman Alborzi,
+  et~al.
+\newblock Snorkel drybell: A case study in deploying weak supervision at
+  industrial scale.
+\newblock In {\em Proceedings of the 2019 International Conference on
+  Management of Data}, pages 362--375, 2019.
+
+\bibitem[BYF20]{black2020fliptest}
+Emily Black, Samuel Yeom, and Matt Fredrikson.
+\newblock Fliptest: fairness testing via optimal transport.
+\newblock In {\em Proceedings of the 2020 Conference on Fairness,
+  Accountability, and Transparency}, pages 111--121, 2020.
+
+\bibitem[CFA{\etalchar{+}}22]{chen2022shoring}
+Mayee~F Chen, Daniel~Y Fu, Dyah Adila, Michael Zhang, Frederic Sala, Kayvon
+  Fatahalian, and Christopher R{\'e}.
+\newblock Shoring up the foundations: Fusing model embeddings and weak
+  supervision.
+\newblock In {\em Uncertainty in Artificial Intelligence}, pages 357--367.
+  PMLR, 2022.
+
+\bibitem[CGT18]{chen2018optimal}
+Yongxin Chen, Tryphon~T Georgiou, and Allen Tannenbaum.
+\newblock Optimal transport for gaussian mixture models.
+\newblock {\em IEEE Access}, 7:6269--6278, 2018.
+
+\bibitem[Cut13]{cuturi2013sinkhorn}
+Marco Cuturi.
+\newblock Sinkhorn distances: Lightspeed computation of optimal transport.
+\newblock {\em Advances in neural information processing systems}, 26, 2013.
+
+\bibitem[DCLT18]{devlin2018bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.
+\newblock Bert: Pre-training of deep bidirectional transformers for language
+  understanding.
+\newblock {\em arXiv preprint arXiv:1810.04805}, 2018.
+
+\bibitem[ddWLB22]{d2022spotlight}
+Greg d'Eon, Jason d'Eon, James~R Wright, and Kevin Leyton-Brown.
+\newblock The spotlight: A general method for discovering systematic errors in
+  deep learning models.
+\newblock In {\em 2022 ACM Conference on Fairness, Accountability, and
+  Transparency}, pages 1962--1981, 2022.
+
+\bibitem[DHP{\etalchar{+}}12]{dwork2012fairness}
+Cynthia Dwork, Moritz Hardt, Toniann Pitassi, Omer Reingold, and Richard Zemel.
+\newblock Fairness through awareness.
+\newblock In {\em Proceedings of the 3rd innovations in theoretical computer
+  science conference}, pages 214--226, 2012.
+
+\bibitem[DS79]{dawid1979maximum}
+Alexander~Philip Dawid and Allan~M Skene.
+\newblock Maximum likelihood estimation of observer error-rates using the em
+  algorithm.
+\newblock {\em Applied statistics}, pages 20--28, 1979.
+
+\bibitem[DVMWVdM19]{de2019does}
+Terrance De~Vries, Ishan Misra, Changhan Wang, and Laurens Van~der Maaten.
+\newblock Does object recognition work for everyone?
+\newblock In {\em Proceedings of the IEEE/CVF conference on computer vision and
+  pattern recognition workshops}, pages 52--59, 2019.
+
+\bibitem[DZS{\etalchar{+}}17]{Dehghani2017}
+Mostafa Dehghani, Hamed Zamani, Aliaksei Severyn, Jaap Kamps, and W.~Bruce
+  Croft.
+\newblock Neural ranking models with weak supervision.
+\newblock In {\em Proceedings of the 40th International ACM SIGIR Conferenceon
+  Research and Development in Information Retrieval}, 2017.
+
+\bibitem[DZZ{\etalchar{+}}22]{dinhlift}
+Tuan Dinh, Yuchen Zeng, Ruisu Zhang, Ziqian Lin, Michael Gira, Shashank Rajput,
+  Jy-yong Sohn, Dimitris Papailiopoulos, and Kangwook Lee.
+\newblock Lift: Language-interfaced fine-tuning for non-language machine
+  learning tasks.
+\newblock In {\em Advances in Neural Information Processing Systems}, 2022.
+
+\bibitem[EVS{\etalchar{+}}22]{eyuboglu2022domino}
+Sabri Eyuboglu, Maya Varma, Khaled Saab, Jean-Benoit Delbrouck, Christopher
+  Lee-Messer, Jared Dunnmon, James Zou, and Christopher R{\'e}.
+\newblock Domino: Discovering systematic errors with cross-modal embeddings.
+\newblock {\em arXiv preprint arXiv:2203.14960}, 2022.
+
+\bibitem[FCG{\etalchar{+}}21]{flamary2021pot}
+R{\'e}mi Flamary, Nicolas Courty, Alexandre Gramfort, Mokhtar~Z. Alaya,
+  Aur{\'e}lie Boisbunon, Stanislas Chambon, Laetitia Chapel, Adrien Corenflos,
+  Kilian Fatras, Nemo Fournier, L{\'e}o Gautheron, Nathalie~T.H. Gayraud,
+  Hicham Janati, Alain Rakotomamonjy, Ievgen Redko, Antoine Rolet, Antony
+  Schutz, Vivien Seguy, Danica~J. Sutherland, Romain Tavenard, Alexander Tong,
+  and Titouan Vayer.
+\newblock Pot: Python optimal transport.
+\newblock {\em Journal of Machine Learning Research}, 22(78):1--8, 2021.
+
+\bibitem[FCS{\etalchar{+}}20]{fu2020fast}
+Daniel~Y. Fu, Mayee~F. Chen, Frederic Sala, Sarah~M. Hooper, Kayvon Fatahalian,
+  and Christopher R\'e.
+\newblock Fast and three-rious: Speeding up weak supervision with triplet
+  methods.
+\newblock In {\em Proceedings of the 37th International Conference on Machine
+  Learning (ICML 2020)}, 2020.
+
+\bibitem[FLF19]{flamary2019concentration}
+R{\'e}mi Flamary, Karim Lounici, and Andr{\'e} Ferrari.
+\newblock Concentration bounds for linear monge mapping estimation and optimal
+  transport domain adaptation.
+\newblock {\em arXiv preprint arXiv:1905.10155}, 2019.
+
+\bibitem[GDBFL19]{gordaliza2019obtaining}
+Paula Gordaliza, Eustasio Del~Barrio, Gamboa Fabrice, and Jean-Michel Loubes.
+\newblock Obtaining fairness using optimal transport theory.
+\newblock In {\em International Conference on Machine Learning}, pages
+  2357--2365. PMLR, 2019.
+
+\bibitem[GM14]{gupta2014improved}
+Sonal Gupta and Christopher~D Manning.
+\newblock Improved pattern learning for bootstrapped entity extraction.
+\newblock In {\em Proceedings of the Eighteenth Conference on Computational
+  Natural Language Learning}, pages 98--108, 2014.
+
+\bibitem[GNRV19]{gupta2019equalizing}
+Vivek Gupta, Pegah Nokhiz, Chitradeep~Dutta Roy, and Suresh Venkatasubramanian.
+\newblock Equalizing recourse across groups.
+\newblock {\em arXiv preprint arXiv:1909.03166}, 2019.
+
+\bibitem[GZS{\etalchar{+}}22]{guldogan2022equal}
+Ozgur Guldogan, Yuchen Zeng, Jy-yong Sohn, Ramtin Pedarsani, and Kangwook Lee.
+\newblock Equal improvability: A new fairness notion considering the long-term
+  impact.
+\newblock {\em arXiv preprint arXiv:2210.06732}, 2022.
+
+\bibitem[HNG19]{heidari2019long}
+Hoda Heidari, Vedant Nanda, and Krishna~P Gummadi.
+\newblock On the long-term impact of algorithmic decision policies: Effort
+  unfairness and feature segregation through social learning.
+\newblock {\em arXiv preprint arXiv:1903.01209}, 2019.
+
+\bibitem[HPS16]{hardt2016equality}
+Moritz Hardt, Eric Price, and Nati Srebro.
+\newblock Equality of opportunity in supervised learning.
+\newblock {\em Advances in neural information processing systems}, 29, 2016.
+
+\bibitem[HU20]{Detoxify}
+Laura Hanu and {Unitary team}.
+\newblock Detoxify.
+\newblock Github. https://github.com/unitaryai/detoxify, 2020.
+
+\bibitem[HWZW20]{huan2020fairness}
+Wen Huan, Yongkai Wu, Lu~Zhang, and Xintao Wu.
+\newblock Fairness through equality of effort.
+\newblock In {\em Companion Proceedings of the Web Conference 2020}, pages
+  743--751, 2020.
+
+\bibitem[K{\etalchar{+}}96]{kohavi1996scaling}
+Ron Kohavi et~al.
+\newblock Scaling up the accuracy of naive-bayes classifiers: A decision-tree
+  hybrid.
+\newblock In {\em Kdd}, volume~96, pages 202--207, 1996.
+
+\bibitem[KGZ19]{kim2019multiaccuracy}
+Michael~P Kim, Amirata Ghorbani, and James Zou.
+\newblock Multiaccuracy: Black-box post-processing for fairness in
+  classification.
+\newblock In {\em Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics,
+  and Society}, pages 247--254, 2019.
+
+\bibitem[KL22]{konstantinov2022fairness}
+Nikola Konstantinov and Christoph~H Lampert.
+\newblock Fairness-aware pac learning from corrupted data.
+\newblock {\em The Journal of Machine Learning Research}, 23(1):7173--7232,
+  2022.
+
+\bibitem[KLRS17]{kusner2017counterfactual}
+Matt~J Kusner, Joshua Loftus, Chris Russell, and Ricardo Silva.
+\newblock Counterfactual fairness.
+\newblock {\em Advances in neural information processing systems}, 30, 2017.
+
+\bibitem[KOS11]{karger2011iterative}
+David~R Karger, Sewoong Oh, and Devavrat Shah.
+\newblock Iterative learning for reliable crowdsourcing systems.
+\newblock In {\em Advances in neural information processing systems}, pages
+  1953--1961, 2011.
+
+\bibitem[KS84]{knott1984optimal}
+Martin Knott and Cyril~S Smith.
+\newblock On the optimal mapping of distributions.
+\newblock {\em Journal of Optimization Theory and Applications}, 43:39--49,
+  1984.
+
+\bibitem[KSM{\etalchar{+}}21]{koh2021wilds}
+Pang~Wei Koh, Shiori Sagawa, Henrik Marklund, Sang~Michael Xie, Marvin Zhang,
+  Akshay Balsubramani, Weihua Hu, Michihiro Yasunaga, Richard~Lanas Phillips,
+  Irena Gao, et~al.
+\newblock Wilds: A benchmark of in-the-wild distribution shifts.
+\newblock In {\em International Conference on Machine Learning}, pages
+  5637--5664. PMLR, 2021.
+
+\bibitem[LLWT15]{liu2015faceattributes}
+Ziwei Liu, Ping Luo, Xiaogang Wang, and Xiaoou Tang.
+\newblock Deep learning face attributes in the wild.
+\newblock In {\em Proceedings of International Conference on Computer Vision
+  (ICCV)}, December 2015.
+
+\bibitem[LVS]{langtraining}
+Hunter Lang, Aravindan Vijayaraghavan, and David Sontag.
+\newblock Training subset selection for weak supervision.
+\newblock In {\em Advances in Neural Information Processing Systems}.
+
+\bibitem[MBSJ09]{mintz2009distant}
+Mike Mintz, Steven Bills, Rion Snow, and Dan Jurafsky.
+\newblock Distant supervision for relation extraction without labeled data.
+\newblock In {\em Proceedings of the Joint Conference of the 47th Annual
+  Meeting of the ACL and the 4th International Joint Conference on Natural
+  Language Processing of the AFNLP: Volume 2-Volume 2}, pages 1003--1011.
+  Association for Computational Linguistics, 2009.
+
+\bibitem[MCR14]{moro2014data}
+S{\'e}rgio Moro, Paulo Cortez, and Paulo Rita.
+\newblock A data-driven approach to predict the success of bank telemarketing.
+\newblock {\em Decision Support Systems}, 62:22--31, 2014.
+
+\bibitem[MSY{\etalchar{+}}21]{mathew2021hatexplain}
+Binny Mathew, Punyajoy Saha, Seid~Muhie Yimam, Chris Biemann, Pawan Goyal, and
+  Animesh Mukherjee.
+\newblock Hatexplain: A benchmark dataset for explainable hate speech
+  detection.
+\newblock In {\em Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~35, pages 14867--14875, 2021.
+
+\bibitem[MW18]{menon2018cost}
+Aditya~Krishna Menon and Robert~C Williamson.
+\newblock The cost of fairness in binary classification.
+\newblock In {\em Conference on Fairness, accountability and transparency},
+  pages 107--118. PMLR, 2018.
+
+\bibitem[ORDCR20]{oakden2020hidden}
+Luke Oakden-Rayner, Jared Dunnmon, Gustavo Carneiro, and Christopher R{\'e}.
+\newblock Hidden stratification causes clinically meaningful failures in
+  machine learning for medical imaging.
+\newblock In {\em Proceedings of the ACM conference on health, inference, and
+  learning}, pages 151--159, 2020.
+
+\bibitem[PC{\etalchar{+}}19]{peyre2019computational}
+Gabriel Peyr{\'e}, Marco Cuturi, et~al.
+\newblock Computational optimal transport: With applications to data science.
+\newblock {\em Foundations and Trends{\textregistered} in Machine Learning},
+  11(5-6):355--607, 2019.
+
+\bibitem[RBE{\etalchar{+}}18]{Ratner18}
+Alexander Ratner, Stephen~H. Bach, Henry Ehrenberg, Jason Fries, Sen Wu, and
+  Christopher R\'{e}.
+\newblock Snorkel: Rapid training data creation with weak supervision.
+\newblock In {\em Proceedings of the 44th International Conference on Very
+  Large Data Bases (VLDB)}, Rio de Janeiro, Brazil, 2018.
+
+\bibitem[RHD{\etalchar{+}}19a]{Ratner19}
+A.~J. Ratner, B.~Hancock, J.~Dunnmon, F.~Sala, S.~Pandey, and C.~R\'{e}.
+\newblock Training complex models with multi-task weak supervision.
+\newblock In {\em Proceedings of the AAAI Conference on Artificial
+  Intelligence}, Honolulu, Hawaii, 2019.
+
+\bibitem[RHD{\etalchar{+}}19b]{ratner2019training}
+Alexander Ratner, Braden Hancock, Jared Dunnmon, Frederic Sala, Shreyash
+  Pandey, and Christopher R{\'e}.
+\newblock Training complex models with multi-task weak supervision.
+\newblock In {\em Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~33, pages 4763--4771, 2019.
+
+\bibitem[RKH{\etalchar{+}}21]{radford2021learning}
+Alec Radford, Jong~Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+  Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+  et~al.
+\newblock Learning transferable visual models from natural language
+  supervision.
+\newblock In {\em International conference on machine learning}, pages
+  8748--8763. PMLR, 2021.
+
+\bibitem[RSW{\etalchar{+}}16]{Ratner16}
+A.~J. Ratner, Christopher M.~De Sa, Sen Wu, Daniel Selsam, and C.~R\'{e}.
+\newblock Data programming: Creating large training sets, quickly.
+\newblock In {\em Proceedings of the 29th Conference on Neural Information
+  Processing Systems (NIPS 2016)}, Barcelona, Spain, 2016.
+
+\bibitem[SDA{\etalchar{+}}20]{sohoni2020no}
+Nimit Sohoni, Jared Dunnmon, Geoffrey Angus, Albert Gu, and Christopher R{\'e}.
+\newblock No subclass left behind: Fine-grained robustness in coarse-grained
+  classification problems.
+\newblock {\em Advances in Neural Information Processing Systems},
+  33:19339--19352, 2020.
+
+\bibitem[SLV{\etalchar{+}}22]{shin21universalizing}
+Changho Shin, Winfred Li, Harit Vishwakarma, Nicholas~Carl Roberts, and
+  Frederic Sala.
+\newblock Universalizing weak supervision.
+\newblock In {\em International Conference on Learning Representations (ICLR)},
+  2022.
+
+\bibitem[SMBN21]{si2021testing}
+Nian Si, Karthyek Murthy, Jose Blanchet, and Viet~Anh Nguyen.
+\newblock Testing group fairness via optimal transport projections.
+\newblock In {\em International Conference on Machine Learning}, pages
+  9649--9659. PMLR, 2021.
+
+\bibitem[SNS{\etalchar{+}}21]{singla2021understanding}
+Sahil Singla, Besmira Nushi, Shital Shah, Ece Kamar, and Eric Horvitz.
+\newblock Understanding failures of deep networks via robust feature
+  extraction.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 12853--12862, 2021.
+
+\bibitem[SRT{\etalchar{+}}20]{silvia2020general}
+Chiappa Silvia, Jiang Ray, Stepleton Tom, Pacchiano Aldo, Jiang Heinrich, and
+  Aslanides John.
+\newblock A general approach to fairness with optimal transport.
+\newblock In {\em Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~34, pages 3633--3640, 2020.
+
+\bibitem[Ver18]{vershynin2018high}
+Roman Vershynin.
+\newblock {\em High-dimensional probability: An introduction with applications
+  in data science}, volume~47.
+\newblock Cambridge university press, 2018.
+
+\bibitem[VS22]{vishwakarmalifting}
+Harit Vishwakarma and Frederic Sala.
+\newblock Lifting weak supervision to structured prediction.
+\newblock In {\em Advances in Neural Information Processing Systems}, 2022.
+
+\bibitem[WCZC22]{wu2022learning}
+Renzhi Wu, Shen-En Chen, Jieyu Zhang, and Xu~Chu.
+\newblock Learning hyper label model for programmatic weak supervision.
+\newblock In {\em The Eleventh International Conference on Learning
+  Representations}, 2022.
+
+\bibitem[WFT{\etalchar{+}}19]{winkler2019association}
+Julia~K Winkler, Christine Fink, Ferdinand Toberer, Alexander Enk, Teresa
+  Deinlein, Rainer Hofmann-Wellenhof, Luc Thomas, Aimilios Lallas, Andreas
+  Blum, Wilhelm Stolz, et~al.
+\newblock Association between surgical skin markings in dermoscopic images and
+  diagnostic performance of a deep learning convolutional neural network for
+  melanoma recognition.
+\newblock {\em JAMA dermatology}, 155(10):1135--1141, 2019.
+
+\bibitem[WGH{\etalchar{+}}22]{wu2022fair}
+Songhua Wu, Mingming Gong, Bo~Han, Yang Liu, and Tongliang Liu.
+\newblock Fair classification with instance-dependent label noise.
+\newblock In {\em Conference on Causal Learning and Reasoning}, pages 927--943.
+  PMLR, 2022.
+
+\bibitem[WH22]{Wu22PU}
+Ziwei Wu and Jingrui He.
+\newblock Fairness-aware model-agnostic positive and unlabeled learning.
+\newblock In {\em ACM Conference on Fairness, Accountability, and Transparency
+  (ACM FAccT)}, 2022.
+
+\bibitem[WLL21]{wang2021fair}
+Jialu Wang, Yang Liu, and Caleb Levy.
+\newblock Fair classification with group-dependent label noise.
+\newblock In {\em Proceedings of the 2021 ACM conference on fairness,
+  accountability, and transparency}, pages 526--536, 2021.
+
+\bibitem[WZN{\etalchar{+}}23]{wei2023fairness}
+Jiaheng Wei, Zhaowei Zhu, Gang Niu, Tongliang Liu, Sijia Liu, Masashi Sugiyama,
+  and Yang Liu.
+\newblock Fairness improves learning from noisily labeled long-tailed data.
+\newblock {\em arXiv preprint arXiv:2303.12291}, 2023.
+
+\bibitem[ZDC22]{zeng2022bayes}
+Xianli Zeng, Edgar Dobriban, and Guang Cheng.
+\newblock Bayes-optimal classifiers under group fairness.
+\newblock {\em arXiv preprint arXiv:2202.09724}, 2022.
+
+\bibitem[ZHY{\etalchar{+}}22]{zhang2022survey}
+Jieyu Zhang, Cheng-Yu Hsieh, Yue Yu, Chao Zhang, and Alexander Ratner.
+\newblock A survey on programmatic weak supervision.
+\newblock {\em arXiv preprint arXiv:2202.05433}, 2022.
+
+\bibitem[ZSQ17]{zhifei2017cvpr}
+Zhifei Zhang, Yang Song, and Hairong Qi.
+\newblock Age progression/regression by conditional adversarial autoencoder.
+\newblock In {\em IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}. IEEE, 2017.
+
+\bibitem[ZSR23]{zhang2023leveraging}
+Jieyu Zhang, Linxin Song, and Alex Ratner.
+\newblock Leveraging instance features for label aggregation in programmatic
+  weak supervision.
+\newblock In {\em International Conference on Artificial Intelligence and
+  Statistics}, pages 157--171. PMLR, 2023.
+
+\bibitem[ZYL{\etalchar{+}}21]{zhang2021wrench}
+Jieyu Zhang, Yue Yu, Yinghao Li, Yujing Wang, Yaming Yang, Mao Yang, and
+  Alexander Ratner.
+\newblock Wrench: A comprehensive benchmark for weak supervision.
+\newblock {\em arXiv preprint arXiv:2109.11377}, 2021.
+
+\bibitem[ZZL{\etalchar{+}}23]{zhang2023fair}
+Yixuan Zhang, Feng Zhou, Zhidong Li, Yang Wang, and Fang Chen.
+\newblock Fair representation learning with unreliable labels.
+\newblock In {\em International Conference on Artificial Intelligence and
+  Statistics}, pages 4655--4667. PMLR, 2023.
+
+\end{thebibliography}

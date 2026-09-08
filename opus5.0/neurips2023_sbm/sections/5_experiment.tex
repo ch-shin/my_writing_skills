@@ -1,0 +1,287 @@
+\section{Experiments} \label{sec:experiment}
+\begin{table}[t!]
+\caption{Tabular dataset results}
+   \label{tab:real_tabular_result}
+   \centering
+   \begin{tabular}{l|llll | llll}
+     ~ & \multicolumn{4}{c|}{\textbf{Adult}} & \multicolumn{4}{c}{\textbf{Bank Marketing}}\\
+     \toprule
+     ~ & Acc ($\uparrow$) & F1 ($\uparrow$)& $\Delta_{DP}$ ($\downarrow$) & $\Delta_{EO}$ ($\downarrow$) & Acc ($\uparrow$) & F1 ($\uparrow$)& $\Delta_{DP}$ ($\downarrow$) & $\Delta_{EO}$ ($\downarrow$)  \\
+     \midrule
+     FS & 0.824 & 0.564 & 0.216 & 0.331 & 0.912 & 0.518 & 0.128 & 0.117  \\ \midrule
+     WS (Baseline) & 0.717 & 0.587 & 0.475 & 0.325 & 0.674 & 0.258 & 0.543 & 0.450 \\ \cdashlinelr{2-9}
+     SBM (w/o OT) & 0.720 & \cellcolor{blue!20}{\textbf{0.592}} & 0.439 & 0.273 & 0.876 & \cellcolor{blue!20}{\textbf{0.550}} & 0.106 & \cellcolor{green!20}\textbf{0.064}  \\
+     SBM (OT-L) & 0.560 & 0.472 & 0.893 & 0.980  & \cellcolor{blue!20}{\textbf{0.892}} & 0.304 & 0.095 & 0.124  \\
+     SBM (OT-S) & 0.723 & 0.590 & 0.429 & 0.261  & 0.847 & 0.515 & 0.122 & 0.080  \\
+\cdashlinelr{2-9}
+     SBM (w/o OT) + LIFT & 0.704 & 0.366 & 0.032 & 0.192 & 0.698 & 0.255 & \cellcolor{green!20}\textbf{0.088} & 0.137 \\
+     
+     SBM (OT-L) + LIFT & 0.700 & 0.520 & 0.015 & \cellcolor{green!20}\textbf{0.138} & \cellcolor{blue!20}{\textbf{0.892}} & 0.305 & 0.104 & 0.121  \\
+    SBM (OT-S) + LIFT & \cellcolor{blue!20}{\textbf{0.782}} & 0.448 & \cellcolor{green!20}\textbf{0.000} & 0.178  & 0.698 & 0.080 & 0.109 & 0.072  \\
+    \bottomrule
+   \end{tabular}
+\end{table}
+Our experiments aim to validate that SBM improves fairness while often improving model performance as well. On real data, we confirm that our methods work on real-world fairness datasets (Section \ref{subsec:real_exp}). On synthetic data, we validate our theoretical claims in a fully controllable setting, where our method achieves perfect fairness and performance recovery (Section \ref{subsec:synthetic_exp}). We then show that our method \textbf{is compatible with other fair ML techniques} developed for fully supervised learning (Section \ref{subsec:compatibility_exp}). Finally, we show that our method improves weak supervision performance beyond fairness by combining it with techniques that discover underperforming data slices (Section \ref{subsec:wrench_exp}), which lets us outperform state-of-the-art on a popular weak supervision benchmark \citep{zhang2021wrench}. Our code is available at \href{https://github.com/SprocketLab/fair-ws}{https://github.com/SprocketLab/fair-ws}.
+
+\subsection{Real data experiments}\label{subsec:real_exp}
+\paragraph{Claims Investigated}
+On real data, we hypothesize that our methods reduce LF bias, leading to better fairness and better performance of the weak supervision end model.
+
+\paragraph{Setup and Procedure}
+We used 6 datasets in three domains: tabular (Adult and Bank Marketing), NLP (CivilComments and HateXplain), and vision (CelebA and UTKFace).
+%
+Their task and group variables are summarized in Appendix \ref{appendix:experiment-details}, Table \ref{tab:dataset_summary}. LFs are either heuristics or pretrained models; see Appendix \ref{appendix_subsec:lf_details} for details.
+
+%
+We followed a standard weak supervision pipeline.
+%
+We first generate weak labels from the labeling functions on the training set, then train the label model on those weak labels, using Snorkel \cite{bach2018snorkel}.
+%
+We then generate pseudolabels from the label model, train the end model (logistic regression) on them, and evaluate on the test set.
+%
+The only difference between our method and the standard pipeline is the step that corrects the weak labels of each labeling function.
+%
+As a sanity check we also report fully supervised learning (FS), i.e., the model trained on true labels.
+%
+\emph{In weak supervision such labels are unavailable}, so FS is an upper bound on performance rather than a baseline.
+
+%
+We ran three variants of our method.
+%
+\textit{SBM (w/o OT)} is a 1-nearest neighbor mapping to the other group without any transformation.
+%
+\textit{SBM (OT-L)} is a 1-nearest neighbor mapping with a linear map learned via optimal transport.
+%
+\textit{SBM (OT-S)} is a 1-nearest neighbor mapping with a barycentric mapping learned via the Sinkhorn algorithm.
+%
+%
+We report the demographic parity gap ($\Delta_{DP}$) and the equal opportunity gap ($\Delta_{EO}$) as fairness metrics, and accuracy and F1 score as performance metrics.
+
+\begin{table}[t!]
+\begin{minipage}[c]{.47\textwidth}\small
+\centering
+\captionof{table}{NLP dataset results}
+   \label{tab:real_nlp_result}
+   \centering
+   \begin{tabular}{llllll}
+     \toprule
+Dataset & Methods & Acc & F1 & $\Delta_{DP}$  & $\Delta_{EO}$ \\ \midrule
+     \multirow{5}{*}{\textbf{Civil}} & FS & 0.893 & 0.251 & 0.083 & 0.091  \\
+                            \cline{2-6}
+                            & WS (Baseline) & 0.854 & \cellcolor{blue!20}\textbf{0.223} & 0.560 & 0.546\\
+                            & SBM (w/o OT) & 0.879 & 0.068 & 0.048 & 0.047 \\
+                            & SBM (OT-L) & 0.880 & 0.070 & 0.042 & 0.039 \\
+                            & SBM (OT-S) & \cellcolor{blue!20}\textbf{0.882} & 0.047 & \cellcolor{green!20}\textbf{0.028} & \cellcolor{green!20}\textbf{0.026} \\
+     \midrule
+     \multirow{5}{*}{\textbf{Hate}} & FS & 0.698 & 0.755 & 0.238 & 0.121  \\
+                            \cline{2-6}
+                            & WS (Baseline) & 0.584 & 0.590 & 0.170 & 0.133 \\
+                            & SBM (w/o OT) & 0.592 & 0.637 & 0.159 & 0.138  \\
+                            & SBM (OT-L) & \cellcolor{blue!20}\textbf{0.670} & 0.606 & 0.120 & 0.101  \\
+                            & SBM (OT-S) & 0.612 & \cellcolor{blue!20}\textbf{0.687} & \cellcolor{green!20}\textbf{0.072} & \cellcolor{green!20}\textbf{0.037} \\
+    \bottomrule
+   \end{tabular}
+\end{minipage}
+\hspace{3mm}
+\begin{minipage}[c]{.5\textwidth}\small
+\captionof{table}{Vision dataset results}
+   \label{tab:real_vision_result}
+   \centering
+   \begin{tabular}{llllll}
+     \toprule
+% Dataset & Methods & Acc ($\uparrow$) & F1 ($\uparrow$)& $\Delta_{DP}$ ($\downarrow$) & $\Delta_{EO}$ ($\downarrow$)  \\ \midrule
+Dataset & Methods & Acc & F1 & $\Delta_{DP}$  & $\Delta_{EO}$ \\ \midrule
+     \multirow{5}{*}{\textbf{CelebA}} & FS & 0.897 & 0.913 & 0.307 & 0.125 \\
+                            \cline{2-6}
+                            & WS (Baseline) & 0.866 & 0.879 & 0.308 & 0.193 \\
+                            & SBM (w/o OT) & 0.870 & 0.883 & 0.309 & 0.192 \\
+                            & SBM (OT-L) & 0.870 & 0.883 & \cellcolor{green!20}\textbf{0.306} & 0.185 \\
+                            & SBM (OT-S) & \cellcolor{blue!20}\textbf{0.872} & \cellcolor{blue!20}\textbf{0.885} & \cellcolor{green!20}\textbf{0.306} & \cellcolor{green!20}\textbf{0.184} \\
+     \midrule
+     \multirow{5}{*}{\textbf{UTKF}} & FS & 0.810 & 0.801 & 0.133 & 0.056  \\
+                            \cline{2-6}
+                            & WS (Baseline) & 0.791 & 0.791 & 0.172 & 0.073\\
+                            & SBM (w/o OT) & 0.797 & 0.790 & 0.164 & 0.077 \\
+                            & SBM (OT-L) & 0.800 & 0.793 &  0.135 & 0.043 \\
+                            & SBM (OT-S) & \cellcolor{blue!20}\textbf{0.804} & \cellcolor{blue!20}\textbf{0.798} & \cellcolor{green!20}\textbf{0.130} & \cellcolor{green!20}\textbf{0.041} \\
+     \bottomrule
+   \end{tabular}
+\end{minipage}
+\end{table}
+
+\paragraph{Results}
+
+Tabular results are in Table \ref{tab:real_tabular_result}.
+%
+As expected, our method improves accuracy while reducing both the demographic parity gap and the equal opportunity gap.
+%
+Contrary to our expectations, however, \textit{SBM (OT-L)} fails badly on Adult.
+%
+We suspect the cause is the one-hot coded features, which distort the distances used in the nearest neighbor search.
+%
+To work around them, we used LIFT \citep{dinhlift}, which encodes the input as natural language (e.g. "She/he is <race attribute>. She/he works for <working hour attribute> per week $\ldots$") and embeds it with a language model (LM).
+%
+The heuristic rules for converting feature columns into language are given in Appendix \ref{appendix_subsec:lift}; we used BERT as the language model.
+%
+Results are in Table \ref{tab:real_tabular_result} below the dashed lines.
+%
+This sacrifices a small amount of accuracy but substantially reduces unfairness, as expected.
+
+NLP results are in Table \ref{tab:real_nlp_result}.
+%
+On both CivilComments and HateXplain, our methods mitigate bias consistently.
+%
+On HateXplain they also improve performance, while on CivilComments the gains in the other metrics come with a drop in F1.
+%
+We believe the highly unbalanced classes ($P(Y=1) \approx 0.1$) cause this.
+
+%
+Vision results are in Table \ref{tab:real_vision_result}.
+%
+The gains are smaller here, since the LFs are pretrained models and none is heavily biased, but our methods still improve both accuracy and fairness.
+%
+Our approach improves clearly over the baseline, moving performance closer to fully supervised learning with less bias.
+
+\begin{figure}[!t]\small
+\small
+	\centering
+	\subfigure [True distribution]{
+\includegraphics[width=0.245\textwidth]{figures/synthetic_true_distribution.pdf}}
+\subfigure [LF]{
+\includegraphics[width=0.238\textwidth]{figures/synthetic_LF.pdf}}
+\subfigure [Transported LF]{
+\includegraphics[width=0.238\textwidth]{figures/synthetic_transported_LF.pdf}}
+\subfigure [Recovered LF]{
+\includegraphics[width=0.245
+\textwidth]{figures/synthetic_recovered_LF.pdf}}
+\caption{Synthetic datasets. In (a), seemingly different data distributions from the two groups actually have perfect achievable fairness. However, the labeling function in (b) only works well in group 0, which leads to unfairness. Via OT (c), the input distribution can be matched and the LF applied to similar groups---original and recovered. As a result, LFs on group 1 works as well as on 0 (d).}
+\label{fig:synthetic_experiment_setup}
+\end{figure}
+
+\subsection{Synthetic experiments}\label{subsec:synthetic_exp}
+
+\begin{figure}[h]\small
+\small
+	\centering
+	\subfigure [Number of samples vs. Performance]{
+\includegraphics[width=0.4\textwidth]{rebuttal/synthetic_LF_performance.pdf}}
+\hspace{5mm}
+\subfigure [Number of samples vs. Unfairness]{
+\includegraphics[width=0.4\textwidth]{rebuttal/synthetic_LF_fairness.pdf}}
+\caption{Synthetic experiment on number of samples vs. performance and fairness. Confidence intervals are obtained by $\pm 1.96 \times $ standard deviation of 10 repetition with different seeds.
+%\textbf{We  observe that SBM obtains the counterfactual mapping efficiently, improving performance and fairness at the same time. Meanwhile, performance and fairness of vanilla WS cannot be improved by increasing the  number of samples due to bias.}
+}
+\label{fig:synthetic_experiment_result}
+\vspace{-5mm}
+\end{figure}
+
+
+\paragraph{Claim Investigated}
+%
+We hypothesized that when our theoretical assumptions are nearly satisfied, transporting one group's distribution onto the other recovers both fairness and accuracy as a function of the number of available samples.
+%
+To test this, we generate unfair synthetic data and LFs and check whether our method restores LF fairness and improves LF performance.
+
+\paragraph{Setup and Procedure}
+%
+We generated a synthetic dataset with perfect achievable fairness as follows.
+% Note: this detail can be moved to appendix if space is not enough
+First, $n$ input features in $\real^{2}$ are sampled as $X_{0}\sim \mathcal{N}(\mathbf{0}, I)$ for group 0, and labels $Y_{0}$ are set by $Y_{0} = \indicator(X_{0}[0] \geq 0.5)$, i.e. 1 if the first dimension is positive or equal. 
+%
+Afterwards, $n$ input features in $\real^{2}$ are sampled as $\tilde{X}_{1} \sim \mathcal{N}(0, I)$ for group 1, and the labels are also set by $Y_{1} = \indicator(\tilde{X}_{1}[0] \geq 0.5)$. Then, a linear transformation is applied to the input distribution: $X_{1} = \Sigma \tilde{X}_{1} + \mu$ where $\mu = \begin{bmatrix}
+-4 \\
+5
+\end{bmatrix}$, $\Sigma = \begin{bmatrix}
+2 & 1 \\
+1 & 2
+\end{bmatrix}
+$, which is the distribution of group 1.
+%
+Note that $X_{1}= \Sigma X_{0}+\mu \sim \mathcal{N}(\mu, \Sigma)$.
+%
+We applied the same labeling function $\lambda(x)=\indicator(x[0]\geq 0)$ to both groups, which matches the true label distribution in group 0.
+%
+
+We use SBM (OT-L), since our data model satisfies its basic assumption.
+%
+We again measure accuracy, F1 score, $\Delta_{DP}$, and $\Delta_{EO}$.
+%
+The setup and procedure are illustrated in Figure \ref{fig:synthetic_experiment_setup}.
+%
+We varied the number of samples $n$ from $10^{2}$ to $10^{7}$
+
+\paragraph{Results}
+Results are in Figure \ref{fig:synthetic_experiment_result}.
+%
+As expected, accuracy and F1 improve consistently as $n$ grows and the linear Monge map is recovered. Perfect fairness is reached with as few as $10^2$ samples.
+
+
+\subsection{Compatibility with other fair ML methods}\label{subsec:compatibility_exp}
+% \begin{wraptable}{L}{0.53\textwidth} \smaller
+\begin{table}[t!]\small
+\begin{minipage}[t]{.4\textwidth}
+    \centering
+    \captionof{table}{Compatibility with other fair ML methods (HateXplain dataset)}\label{tab:hatexplain_comb_others_main}
+    
+    \centering
+    \begin{tabular}{lllll}
+    \toprule
+        ~ &  Acc & F1 & $\Delta_{DP}$ & $\Delta_{EO}$ \\ \hline
+    FS & 0.698 & 0.755 & 0.238 & 0.121  \\ \cdashlinelr{1-5}
+    WS (Baseline) & 0.584 & 0.590 & 0.171 & 0.133 \\
+    SBM (OT-S) & \cellcolor{blue!20}\textbf{0.612} & 0.687 & 0.072 & 0.037 \\
+    WS (Baseline)   & \multirow{2}{*}{0.539} & \multirow{2}{*}{0.515} & \multirow{2}{*}{0.005} & \multirow{2}{*}{0.047}\\ 
+    \quad + OTh-DP & ~ & ~  & ~ & \\
+    SBM (OT-S) & ~ & \cellcolor{blue!20}~ & \cellcolor{green!20}~ & \cellcolor{green!20} \\ 
+    \quad + OTh-DP &  \multirow{-2}{*}{0.607} & \multirow{-2}{*}{\cellcolor{blue!20}\textbf{0.694}} & \multirow{-2}{*}{\cellcolor{green!20}\textbf{0.002}} & \multirow{-2}{*}{\cellcolor{green!20}\textbf{0.031}} \\
+    \bottomrule
+    \end{tabular}
+\end{minipage}
+\hspace{5mm}
+\begin{minipage}[t]{.55\textwidth}
+\centering
+\captionof{table}{Slice discovery with SBM results in WRENCH. Evaluation metric is accuracy for iMDb, F1 for the rest.}
+   \label{tab:real_wrench_result}
+   \begin{tabular}{llllll}
+     \toprule
+     \multirow{2}{*}{Methods} & Basket & \multirow{2}{*}{Census} & \multirow{2}{*}{iMDb} & Mush & \multirow{2}{*}{Tennis}\\
+     ~ & ball & ~ & ~ & room & ~ \\
+      \midrule
+      FS           & 0.855 & 0.634 & 0.780 & 0.982 & 0.858 \\\cdashlinelr{1-6}
+      WS (HyperLM) & 0.259 & 0.551 & 0.753 & 0.866 & 0.812 \\
+      SBM (w/o OT) & \cellcolor{blue!20}\textbf{0.261} & \cellcolor{blue!20}\textbf{0.568} & 0.751 & 0.790 & \cellcolor{blue!20}\textbf{0.819} \\
+      SBM (OT-L) & 0.242 & 0.547 & \cellcolor{blue!20}\textbf{0.756} & 0.903 & 0.575 \\
+      SBM (OT-S) & 0.260 & 0.552 & \cellcolor{blue!20}\textbf{0.756} & \cellcolor{blue!20}\textbf{0.935} & 0.663 \\
+    \bottomrule
+   \end{tabular}
+\end{minipage}
+\end{table}
+
+\paragraph{Claim Investigated} Our method corrects labeling function bias at the level of individual LFs rather than the model, so we expect it to combine constructively with fair ML methods developed for fully supervised learning.
+
+\paragraph{Setup and Procedure} We used the same real datasets, procedures, and metrics as before. We combined the optimal threshold method \citep{hardt2016equality} with WS (baseline) and our approach, SBM (Sinkhorn). We denote the optimal threshold with demographic parity criteria as OTh-DP.
+
+\paragraph{Results} Results are in Table \ref{tab:hatexplain_comb_others_main}.
+%
+As expected, the optimal threshold method produces an accuracy-fairness (DP) tradeoff, and it has the same effect on our method. With optimal threshold applied to both, our method retains its advantage in performance and fairness, consistent with the results without it. Additional experiments on other real datasets and further fair ML methods are in Appendix \ref{appendix_subsec:comb_others}.
+
+\subsection{Beyond fairness: maximizing performance with slice discovery}
+\label{subsec:wrench_exp}
+
+\paragraph{Claim Investigated} We expect our technique to boost weak supervision performance even outside the context of fairness. In this setting there are no pre-specified groups, so underperforming latent groups (slices) must first be discovered; our approach then uses transport to improve labeling function performance on them.
+
+\paragraph{Setup and Procedure} We used the Basketball, Census, iMDb, Mushroom, and Tennis datasets from the WRENCH benchmark \citep{zhang2021wrench}, a well-known weak supervision benchmark that contains no group information.
+%
+We generated group annotations by slice discovery \cite{kim2019multiaccuracy, singla2021understanding, d2022spotlight, eyuboglu2022domino}, which finds data slices sharing a common characteristic.
+%
+To find groups with a large accuracy gap, we used Domino \cite{eyuboglu2022domino}, which discovers regions of the embedding space based on model accuracy.
+%
+Since true labels are unavailable in the WS setting, we replaced them with pseudolabels from the label model and replaced model scores with label model probabilities.
+%
+To show that we improve performance \emph{even for state-of-the-art weak supervision}, we used the recently proposed Hyper Label Model \cite{wu2022learning} as the label model.
+%
+We applied our methods using the group information given by the two discovered slices.
+%
+The end model is logistic regression, and the pipeline and metrics are the same as in the other experiments, excluding fairness.%, since group annotations are generated by accuracy.
+
+\paragraph{Results} Results are in Table \ref{tab:real_wrench_result}. Even without known group divisions, accuracy and F1 improve. The largest gains are on Mushroom, where we substantially close the gap to fully supervised. These results suggest that our approach can be combined with principled methods for subpopulation discovery to improve weak supervision in general settings. 

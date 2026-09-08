@@ -1,0 +1,58 @@
+\section{Background and Related Work} \label{sec:setup}
+%
+We present some high-level background on weak supervision and fairness in machine learning. Afterward, we provide setup and present the problem statement. 
+
+\paragraph{Weak Supervision} 
+Weak supervision frameworks build labeled training sets \emph{with no access to ground truth labels}.
+%
+Instead, they exploit multiple sources that provide noisy estimates of the label.
+%
+These sources include heuristic rules, knowledge base lookups, pretrained models, and more \cite{karger2011iterative, mintz2009distant, gupta2014improved, Dehghani2017, Ratner18}.
+%
+Because these sources may have different---and unknown---accuracies and dependencies, their outputs must be modeled in order to produce a combination that can be used as a high-quality pseudolabel.
+
+Concretely, there is a dataset $\{(x_1, y_1), \ldots, (x_n, y_n)\}$ with unobserved true label $y_i \in\{-1, +1\}$.
+%
+We can access the outputs of $m$ sources (labeling functions) $\lambda^{1}, \lambda^{2}, \ldots, \lambda^{m}: \mathcal{X} \rightarrow \{-1, +1\}$.
+%
+These outputs are modeled via a generative model called the \emph{label model}, $p_{\theta}(\lambda^1, \ldots, \lambda^m, y)$. The goal is to estimate the parameters $\theta$ of this model, without accessing the latent $y$, and to produce a pseudolabel estimate $p_{\hat{\theta}}(y|\lambda^1, \ldots, \lambda^m)$.
+%
+For more background, see \cite{zhang2022survey}.
+% 
+\paragraph{Machine Learning and Fairness}
+%
+%{\color{red}FS: add PU learning and fairness paper, add Kristys generative models paper }
+Fairness in machine learning is a large and active field that seeks to understand and mitigate biases.
+%
+We briefly introduce high-level notions that will be useful in the weak supervision setting, such as the notion of fairness metrics. 
+%
+Two popular choices are demographic parity \cite{dwork2012fairness} and equal opportunity \cite{hardt2016equality}.
+%
+Demographic parity is based on the notion that individuals of different groups should have equal treatment, i.e., if $A$ is the group attribute, 
+$P(\hat{Y}=1|A=1)=P(\hat{Y}=1|A=0)$.
+%
+The equal opportunity principle requires that predictive error should be equal across groups, i.e., 
+$P(\hat{Y}=1|Y=1, A=1)=P(\hat{Y}=1|Y=1, A=0)$.
+%
+A large number of works study, measure, and seek to improve fairness in different machine learning settings based on these metrics.
+%
+Typically, the assumption is that the underlying dataset differs within groups in such a way that a trained model will violate, for example, the equal opportunity principle.
+%
+In contrast, in this work, we focus on additional violations of fairness that are induced by weak supervision pipelines---which can create substantial unfairness even when the true dataset is perfectly fair.
+%
+In the same spirit, \cite{Wu22PU} considers fairness in positive-and-unlabeled (PU) settings, where true labels are available, but only for one class, while other points are unlabeled. Another related line of research is fairness under noisy labels \cite{wang2021fair, konstantinov2022fairness, wei2023fairness, zhang2023fair}. These works consider the noise rate of labels in fair learning, enhancing the robustness of fair learning methods.
+\emph{A crucial difference between such works and ours: in weak supervision, we have multiple sources of noisy labels---and we can exploit these to directly improve dataset fairness.}
+
+\paragraph{Counterfactual Fairness}
+%
+Most closely related to the notion of fairness we use in this work is \emph{counterfactual fairness}.
+%
+\cite{kusner2017counterfactual} introduced such a counterfactual fairness notion, which implies that changing the sensitive attribute $A$, while keeping other variables causally not dependent on $A$, should not affect the outcome.
+%
+While this notion presumes the causal structure behind the ML task, it is related to our work in the sense that our proposed method tries to remove the causal effect by $A$ with particular transformations. 
+%
+A more recent line of work has proposed bypassing the need for causal structures and directly tackling counterfactual fairness through optimal transport \cite{gordaliza2019obtaining, black2020fliptest, silvia2020general, si2021testing, buyl2022optimal}.
+%
+The idea is to detect or mitigate unfairness by mapping one group to another group via such techniques.
+%
+In this paper, we build on these tools to help improve fairness while avoiding the accuracy-fairness tradeoff common to most settings. 

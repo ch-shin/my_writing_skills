@@ -1,0 +1,79 @@
+%
+The appendix is structured as follows.
+%
+It starts with the glossary table, defining key notations used throughout the paper in Appendix \ref{sec:app:gloss}.
+%
+Next, Appendix~\ref{appsec:extended_related_work} discusses additional related work. 
+%
+In Appendix \ref{appsec:algorithm_details}, we introduce details about our tensor-based CARE algorithm, discussion for general CARE method, and additional discussion about method heuristics.
+%
+Following this, Appendix~\ref{appsec:theory} offers theoretical support of our approach and supported proofs.
+%
+It includes the graphical model formulation, graph structure recovery error bound, sample complexity, and the misspecification error arising from incorrectly characterized confounding factors. 
+%
+Subsequently, Appendix~\ref{appsec:exp_details} provides experimental details and additional experiment results.
+%
+Finally, Appendix~\ref{appsec:impact} concludes by discussing the broader impacts and limitations of the work.
+
+
+\section{Glossary} \label{sec:app:gloss}
+
+The notations are summarized in Table~\ref{table:glossary}. 
+
+%
+\begin{table*}[h]
+\centering
+\caption{Glossary of variables and symbols used in this paper.}
+\label{table:glossary}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l}
+\toprule
+Symbol & Definition \\
+\midrule
+$(J_1,\dots,J_p)$ & $p$ vector of Judges score \\
+$Q$ & True-quality latent variable  \\
+$(C_1,\dots,C_k)$ & $k$ latent confounder variables \\
+$H$ & All the hidden variables (true + confounder) i.e ($Q$  $C_1,\dots,C_k$) \\
+$h$ & dimension of $H$ i.e all hidden variables = $k$ + 1\\
+$X$ & Score matrix of dimension ($n \times p$) where $n$ is the number of examples and $p$ is the number of judges \\
+\midrule
+$K$ & Precision matrix \\
+$K_{oo}$ & Observable-observable connection matrix\\
+$K_{oh}$ & Observable-latent connection matrix\\
+$K_{hh}$ & Latent-latent connection matrix \\
+$\Sigma_o$ & Covariance matrix of observable variables \\
+$S$ & Sparse matrix ($\mathbb{R}^{p\times p}$) which encodes edges between judges \\
+$L$ & Low-rank matrix (with $rank(L)\le h$) which captures dependencies mediated by latent variables \\
+$R$ & Rotation matrix ($\mathbb{R}^{h\times h}$) \\
+% $E$ & \textcolor{blue}{Need help} \\
+% $\varepsilon$ & tolerance \\
+\midrule
+$\gamma_n$ & Regularization for sparse and low-rank matrix $S$ in Algorithm \ref{alg:judge-graph}\\
+$\tau$ & Regularization for low-rank matrix $L$ in Algorithm \ref{alg:judge-graph} \\
+$\hat s_{\mathrm{agg}}^{(i)}$ & Aggregated scores for $i$th example in the dataset from $p$ judges \\
+$\hat\Sigma$ & Sample covariance matrix \\
+$\hat \Theta$ & Sample precision matrix \\
+$\hat S$ & Sample Sparse matrix ($\mathbb{R}^{p\times p}$) which encodes direct connectional edges among judges \\
+$\hat L$ & Sample Low-rank matrix (with $rank(L)\le h$) which captures dependencies mediated by latent variables \\
+$U$ & Latent factor extraction matrix i.e latent-judge connections ($\mathbb{R}^{p\times h}$) from Algorithm \ref{alg:judge-graph} \\
+$\Theta$ & Precision matrix\\ 
+$w$ & Weight for aggregating judges\\
+$\lambda$ & Singular values of $L$\\
+$u ^ \star$ & Singular vector of $L$ corresponds to true quality factor\\
+$\lambda ^ \star$ & Singular value of $L$ that corresponds to true quality factor\\
+$\mu_{qc}$ & Conditional mean of judges given $Q=q, C=c$\\
+$\pi_{qc}$ & Probability of $Q=q, C=c$\\
+$\alpha_{qc}(J)$ & Posterior responsibility $\Pr(Q{=}q,\,C{=}c \mid J)$. Used to aggregate component-wise inferences\\
+$\phi(J;\mu,\Sigma)$ & Gaussian density used in Bayes updates\\
+$\hat \mu_{qc}$ & Estimated conditional mean of judges given $Q=q, C=c$\\
+$\hat \pi_{qc}$ & Estimation of probability of $Q=q, C=c$ \\
+$\{\mathcal G_\ell\}_{\ell=1}^{3}$ & Groups of judges that are independent of judges outside the group\\
+$\hat T$ & Empirical 3-way tensor\\
+$\hat \mu^{(1)}_{qc}$, $\hat \mu^{(2)}_{qc}$, $\hat \mu^{(3)}_{qc}$ & Estimated conditional mean of three views\\
+$\hat\mu_{\rho(r)}$ & Estimated conditional mean of judges after permutation \\
+$\mu_{\text{anchor}(r)}$ & Conditional mean of anchor sets\\
+\hline
+\end{tabular}}
+\end{table*}
+
+\newpage

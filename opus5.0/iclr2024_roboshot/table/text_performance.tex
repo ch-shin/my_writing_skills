@@ -1,0 +1,30 @@
+\begin{table}[t!]
+\small
+\caption{$\SYSNAME$ text zero-shot classification. Best WG \textbf{bolded}, second best \underline{underlined}. We use inference models comparable to BERT embedding model (i.e., BART-MNLI) and to Ada embedding model (i.e., ChatGPT) for direct prompting experiments.}
+   \label{tab:text_performance}
+   \centering
+   \setlength\tabcolsep{4pt}
+   \begin{tabular}{lllccccccccc}
+     \toprule
+    \multirow{2}{*}{Dataset} & \multirow{2}{*}{Model} & \multicolumn{3}{c}{ZS} & \multicolumn{3}{c}{Direct prompting} & \multicolumn{3}{c}{\textbf{$\SYSNAME$}} \\ 
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8} \cmidrule(lr){9-11}
+    & & AVG & WG($\uparrow$) & Gap($\downarrow$) & AVG & WG($\uparrow$) & Gap($\downarrow$) & AVG & WG($\uparrow$) & Gap($\downarrow$) \\
+    \toprule
+    \multirow{2}{*}{CivilComments} & BERT & 48.1 & \underline{33.3}  & 14.8 & 32.5 & 15.7 & 16.8 & 49.7 & \cellcolor{blue!20}{\textbf{42.3}} & \cellcolor{green!20}{\textbf{7.4}} \\
+      & Ada & 56.2 & \underline{43.2} & 13.0 & 85.6 & 19.2 & 66.4 & 56.6 & \cellcolor{blue!20}{\textbf{44.9}} & \cellcolor{green!20}{\textbf{11.7}} \\
+     \midrule
+     
+    \multirow{2}{*}{HateXplain}  & BERT & 60.4 & 0.0 & 60.4 & 61.2 & \underline{5.3} & 55.9 & 57.3 & \cellcolor{blue!20}{\textbf{14.0}} & \cellcolor{green!20}{\textbf{43.3}}  \\
+      & Ada & 62.8 & \underline{14.3} & 48.5 & 55.4 & 12.2 & 43.2 & 63.6 & \cellcolor{blue!20}{\textbf{21.1}} & \cellcolor{green!20}{\textbf{42.5}}\\
+      % &BART-MNLI & 61.2 & 5.3 & 55.9 & - & - & -\\
+    \midrule
+    \multirow{2}{*}{Amazon} & BERT & 81.1 & \underline{64.2} & 16.8 & 74.9 & 36.0 & 38.9 & 81.0 & \cellcolor{blue!20}{\textbf{64.4}} & \cellcolor{green!20}{\textbf{16.6}} \\
+      & Ada & 81.2 & 63.4 & 17.8 & 80.1& \cellcolor{blue!20}{\textbf{73.5}} & \cellcolor{green!20}{\textbf{6.6}}& 82.9 & \underline{63.8} & 19.1 \\
+      % &BART-MNLI & 4.9 & 0.0 & - & - & -\\
+    \midrule
+    \multirow{2}{*}{Gender Bias}  & BERT & 84.8 & 83.7 & 1.1 & 86.1 & 78.4 & 7.6 & 85.1 & \cellcolor{blue!20}{\textbf{84.9}} & \cellcolor{green!20}{\textbf{0.2}} \\
+      & Ada & 77.9 & 60.0 & 17.9 & 90.1 & \cellcolor{blue!20}{\textbf{86.6}} & \cellcolor{green!20}{\textbf{3.5}} & 78.0 & \underline{60.1} & 17.9\\
+
+    \bottomrule
+   \end{tabular}
+ \end{table}

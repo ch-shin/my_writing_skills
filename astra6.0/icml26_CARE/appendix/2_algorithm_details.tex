@@ -1,0 +1,284 @@
+\section{Algorithm Details}
+\label{appsec:algorithm_details}
+We present the full CARE tensor algorithm, the SVD baseline, extensions beyond Gaussian assumptions, and practical heuristics for non-orthogonal latent factors. We also justify the sparse structure used for mixed Gaussian data.
+
+\subsection{Tensor-based CARE Algorithm}
+\begin{algorithm}[htbp]
+\caption{CARE-Tensor}
+\label{alg:graph_tensor}
+\begin{algorithmic}[1]
+\REQUIRE
+    Score matrix $J\in\mathbb R^{n\times p}$, tolerance $\varepsilon$.
+
+\ENSURE
+    Estimates
+    $\bigl\{\hat\mu_{qc},\hat\pi_{qc}\bigr\}_{q,c\in\{0,1\}}$.
+
+\smallskip
+\STATE \textbf{A.\;Anchor discovery (graph partition)}
+    % \STATE Compute the sample covariance $\hat\Sigma=J^\top J/n$ and perform the sparse$+$low-rank split $\hat\Sigma\approx\hat S+\hat L$ (Alg.~\ref{alg:judge-graph}).
+    \STATE Compute the sample covariance $\hat\Sigma=J^\top J/n$
+    \STATE Compute the precision $\hat\Theta =\hat\Sigma^{-1}$
+    \STATE Perform the sparse$+$low-rank decomposition $\hat\Theta \approx \hat S-\hat L$ (Alg.~\ref{alg:judge-graph} Step 2).
+
+    \STATE Partition judges into three disjoint groups $\{\mathcal G_\ell\}_{\ell=1}^{3}$ that satisfy
+          \[
+            a\!\neq\!b,\;
+            j_1\!\in\!\mathcal G_a,\;
+            j_2\!\in\!\mathcal G_b
+            \;\Longrightarrow\;
+            |\hat S_{j_1,j_2}|\le\varepsilon,
+          \]
+          % ensuring no direct edges with strength greater than $\epsilon$ can exist across groups.
+        ensuring no direct edges with strength greater than $\varepsilon$ can exist across groups.
+
+\smallskip
+
+\smallskip
+\STATE \textbf{B.\;Empirical third-order moment tensor}
+    \FOR{$\ell=1,2,3$}
+        \STATE $X_\ell \gets$ columns of $J$ indexed by $\mathcal G_\ell$
+              \COMMENT{$X_\ell\in\mathbb R^{n\times|\mathcal G_\ell|}$}
+    \ENDFOR
+    \STATE Compute
+          \[
+            \hat T
+              =\frac1n\sum_{i=1}^{n}
+                X_1^{(i)}\otimes X_2^{(i)}\otimes X_3^{(i)}
+              \;\in\;
+              \mathbb R^{|\mathcal G_1|\times|\mathcal G_2|\times|\mathcal G_3|}.
+          \]
+
+\smallskip
+\STATE \textbf{C.\;Tensor decomposition}
+    \STATE Run a CP tensor-power decomposition on $\hat T$
+          to obtain $k$ = 4 components
+          
+          \(
+          \bigl\{(\hat \pi_{qc},
+                  \hat\mu^{(1)}_{qc},
+                  \hat\mu^{(2)}_{qc},
+                  \hat\mu^{(3)}_{qc})\bigr\}_{q,c \in \{0,1\}^2},
+          \)
+          where $\hat \pi_{qc}>0$ and
+          $\hat\mu^{(\ell)}_{qc}\in\mathbb R^{|\mathcal G_\ell|}$.
+
+\smallskip
+\STATE \textbf{D.\;Assemble full means}
+    \FOR{$q,c \in \{0,1\}^2$}
+        \STATE $\hat\mu_{qc} \gets
+          \operatorname{concat}\!\bigl(
+            \hat\mu^{(1)}_{qc},\hat\mu^{(2)}_{qc},\hat\mu^{(3)}_{qc}
+          \bigr)\in\mathbb R^{p}$.
+    \ENDFOR
+\smallskip
+\STATE \textbf{E.\;Unsupervised state identification (quality axis)}
+\STATE $v \gets \textsc{TopEigenvector}(\hat L)$.
+\STATE $s_r \gets v^\top \hat\mu_r \quad (r=1,\dots,4)$.
+\STATE $\mathcal S_{Q=1} \gets \textsc{TopTwoIndices}(s_1,\ldots,s_4)$; 
+       $\mathcal S_{Q=0} \gets \{1,2,3,4\}\setminus \mathcal S_{Q=1}$.
+      \COMMENT{two highest scores $\rightarrow Q{=}1$; remainder $\rightarrow Q{=}0$}
+
+% \smallskip
+% \Statex\textbf{F.\;Optional anchor verification / alignment}
+% \If{labeled anchors for $Q{=}1$ are available}
+%   \State Refine $\mathcal S_{Q=1}$ by selecting the two states whose means best match the $Q{=}1$ labeled subset (details in App.~C).
+% \EndIf
+% \If{full prototypes for all $(Q,C)\!\in\!\{00,01,10,11\}$ are available}
+%   \State Find permutation $\rho$ of $\{1,\dots,4\}$ minimizing
+%     $\sum_{r=1}^{4}\bigl\lVert \hat\mu_{\rho(r)}-\mu_{\text{anchor}(r)} \bigr\rVert_2^2$,
+%   and set
+%   \[
+%   (\hat\mu_{00},\hat\mu_{01},\hat\mu_{10},\hat\mu_{11})
+%   \gets
+%   (\hat\mu_{\rho(1)},\hat\mu_{\rho(2)},\hat\mu_{\rho(3)},\hat\mu_{\rho(4)}).
+%   \]
+% \Else
+%   \State Let $\rho$ be any permutation that maps the indices in $\mathcal S_{Q=1}$ to $(10,11)$
+%   in descending order of $s_r$ and the remaining two to $(00,01)$ in descending order of $s_r$,
+%   and permute $(\hat\mu_r)_{r=1}^4$ accordingly.
+% \EndIf
+
+\smallskip
+\STATE \textbf{F. Optional state alignment with anchors}
+    \STATE Find the permutation $\rho$ of $\{1,\dots,4\}$ that minimizes
+          $\sum_{r=1}^{4}
+            \bigl\lVert
+              \hat\mu_{\rho(r)}-\mu_{\text{anchor}(r)}
+            \bigr\rVert_2^{2}$,
+          where the four anchor prototypes correspond to $(Q,C)\!=\!\{00,01,10,11\}$.
+    \STATE
+      \(
+        (\hat\mu_{00},\hat\mu_{01},\hat\mu_{10},\hat\mu_{11})
+        \gets
+        (\hat\mu_{\rho(1)},\hat\mu_{\rho(2)},\hat\mu_{\rho(3)},\hat\mu_{\rho(4)}).
+      \)
+      
+\smallskip
+\STATE \textbf{G.\;Mixing weights}
+    \STATE
+      \(
+        (\hat\pi_{00},\hat\pi_{01},\hat\pi_{10},\hat\pi_{11})
+        \gets
+        (\hat \pi_{\rho(1)},\hat \pi_{\rho(2)},\hat \pi_{\rho(3)},\hat \pi_{\rho(4)}).
+      \)
+
+\smallskip
+
+\STATE \textbf{return} $\{\hat\mu_{qc},\hat\pi_{qc}\}_{q,c\in\{0,1\}}$.
+\end{algorithmic}
+\end{algorithm}
+
+
+\subsection{SVD Baseline in Synthetic Experiment}
+We form the empirical two‐way moment between view \(1\) and view \(2\):
+\begin{align*}
+    \widehat M_{1,2} &= \frac{1}{n}\sum_{i=1}^{n}X_{1}^{(i)}\,X_{2}^{(i)\,\top}\\
+    &= \sum_{q,c}\pi_{q,c}\,\mu_{1,q,c}\,\mu_{2,q,c}^{\top}
+\;+\;\text{sampling noise},
+\end{align*}
+where \(\pi_{q,c}=\Pr[Q=q,C=c]\) and \(\mu_{v,q,c}=E[J_v\mid Q=q,C=c]\) for judge/view \(v\) 
+A singular‐value decomposition
+\[
+\widehat M_{1,2}
+\;=\;U_{12}\,\Sigma_{12}\,V_{12}^{\!\top}
+\]
+yields factor matrices
+\[
+U_{12}\,\Sigma_{12}^{1/2}\approx[\mu_{1,q,c}]\,R,
+\quad
+V_{12}\,\Sigma_{12}^{1/2}\approx[\mu_{2,q,c}]\,R,
+\]
+where \(R\in O(4)\) is an unknown orthogonal matrix.
+
+Repeating on
+\(\widehat M_{1,3}=\tfrac1n\sum_i X_{1}^{(i)}X_{3}^{(i)\,\top}
+=U_{13}\,\Sigma_{13}\,V_{13}^{\!\top}\)
+produces a second rotated copy of \([\mu_{1,q,c}]\).  We solve the Procrustes problem
+\[
+R
+\;=\;\arg\min_{O\in O(4)}
+\bigl\|\,U_{12}\,\Sigma_{12}^{1/2}\;-\;U_{13}\,\Sigma_{13}^{1/2}\,O\bigr\|*{F},
+\]
+then set
+\(\hat\mu_{2,q,c}=(V_{12}\,\Sigma_{12}^{1/2})\,R^{\!\top}\)
+and
+\(\hat\mu_{3,q,c}=(V_{13}\,\Sigma_{13}^{1/2})\,R^{\!\top}\)
+to align all three views. 
+
+This SVD baseline recovers \(\{\mu_{v,q,c}\}\) up to the permutation/sign ambiguity inherent in any orthogonal transform.
+
+\subsection{General CARE Setup}
+\noindent \textbf{Extension Beyond the Gaussian Observation Model.} The multivariate-Gaussian assumption for $J|H$ is convenient—its first two or three moments already encode all information needed for the sparse + low-rank and tensor steps—but it is not a requirement. Because CARE learns the \emph{graphical} structure, the same pipeline applies whenever each judge’s conditional distribution lies in an exponential family or, more generally, a latent-variable generalized linear model (GLM):
+
+% The same graphical structure carries over whenever the conditional distribution of each judge’s score belongs to an exponential‐family or an appropriate latent-variable generalized linear model:
+
+\begin{itemize}[leftmargin=*]
+% \item \textbf{Categorical or Ordinal Scores.} If judges provide Likert or pairwise-preference labels, we may instead take:
+% \[J_i|H \sim \text{Categorical(softmax(}W_i^\top H)),\]
+% with some weight parameters $W$ or an ordered-logit link. 
+% The edges among judges and latents are unchanged; only the local likelihood is replaced, and the global model can still be learned by (i) estimating a sparse graphical structure from conditional mutual information or pseudo-likelihood, and (ii) factorising higher-order cross-moments of indicator functions (e.g.,$\mathbb{E}\bigl[\mathbf{1}_{\{J_a=\ell\}}\;\mathbf{1}_{\{J_b=m\}}\;\mathbf{1}_{\{J_c=n\}}\bigr] = \Pr\bigl(J_a=\ell,\;J_b=m,\;J_c=n\bigr).$)
+
+\item \textbf{Categorical or ordinal scores.}  For Likert ratings or pairwise preferences we can set
+\begin{equation}
+J_i \mid H \;\sim\;
+\begin{cases}
+\mathrm{Bernoulli}\!\bigl(\sigma(W_i^{\!\top}H)\bigr),
+& \text{(Binary / pairwise preference)},\\[4pt]
+\mathrm{Categorical}\!\bigl(\softmax(W_i^{\!\top}H)\bigr),
+& \text{(Categorical)},\\[4pt]
+\mathrm{OrderedLogit}\!\bigl(W_i^{\!\top}H;\boldsymbol{\tau}\bigr),
+& \text{(Ordinal / Likert)}.
+\end{cases}
+\label{eq:judge_conditional}
+\end{equation}
+Here $\sigma(t)=1/(1+e^{-t})$. For $\mathrm{OrderedLogit}(\eta;\boldsymbol{\tau})$ with $\eta=W_i^{\!\top}H$ and
+$-\infty=\tau_0<\tau_1<\cdots<\tau_{R-1}<\tau_R=+\infty$, we use
+\[
+\Pr(J_i \le r \mid H)=\sigma(\tau_r-\eta),
+\qquad
+\Pr(J_i=r \mid H)=\sigma(\tau_r-\eta)-\sigma(\tau_{r-1}-\eta).
+\]
+The graph—hence the sparse mask $S$—is unchanged; only the node-wise likelihoods differ.  We still recover $S$ from conditional‐mutual-information or pseudo-likelihood scores, and we still factorize higher-order indicator moments such as
+$\mathbb{E}\bigl[\mathbf{1}_{\{J_a=\ell\}}\;\mathbf{1}_{\{J_b=m\}}\;\mathbf{1}_{\{J_c=n\}}\bigr]$.
+
+
+\item \textbf{Mixed Discrete-Continuous Scores.} When some judges output real scores and others categorical flags, we use a mixed conditional distribution:
+\[
+p(J\mid H)=
+\prod_{i\in\text{Cont.}}\!\mathcal{N}(J_i;\mu_{H_i},\sigma_i^2)
+\prod_{j\in\text{Disc.}}\!\mathrm{Bernoulli}(\sigma(W_j^{\!\top}H)).
+\]
+% \[
+% p(J|H) = \left[\Pi_{i\in \text{Cont.}} \mathcal{N}(J_i; \mu_{H_i},\sigma_i^2)\right] \left[\Pi_{j \in \text{Disc.}} \text{Bernoulli}(\sigma(W_j^\top H))\right].
+% \]
+CARE forms mixed raw/indicator moments, and identifiability again follows from standard tensor-decomposition guarantees for mixed conditional means.
+
+\item \textbf{Heavy-tailed or skewed real scores.} When numeric scores are skewed or contain outliers, a multivariate-$t$ or Gaussian scale mixture is appropriate. Up to a scalar factor, the covariance still decomposes as sparse $+$ low-rank, so Steps 1–2 of Algorithm \ref{alg:judge-graph} work after a simple rescaling.
+
+\end{itemize}
+
+Empirically, we find that replacing the Gaussian local likelihood only affects the estimation of sparse structure and extraction of latent factors, not the subsequent symmetry-breaking or posterior computation; thus the overall CARE pipeline generalizes with minimal adjustments.
+
+\subsection{Heuristics and Justifications}
+\noindent \textbf{More Heuristics for Symmetry Breaking in CARE}
+For CARE-SVD, we introduce two complementary heuristics to distinguish the true-quality latent factor from confounders. First, the \emph{human-anchor criterion} uses a small validation set with human ratings: among the estimated factors, we select the one whose loadings best agree with human judgments. Second, a \emph{loading-balance heuristic} prefers a factor that loads broadly and with comparable magnitude across competent judges, while rejecting factors dominated by a small subset (often judge-specific confounders, e.g., length-sensitive factor). 
+
+Additionally for CARE-Tensor, if high-quality labeled samples are available (e.g. known samples with $Q=1$), we can anchor the configuration by aligning the state whose conditional means best match labeled \(Q{=}1\) samples. Without labels, we automate this by taking the leading eigenvector \(v\) of the learned low-rank factor \(\hat L\) (a proxy for the shared “quality” axis), scoring each recovered conditional mean \(\hat\mu_r\) via \(s_r=v^\top\hat\mu_r\), and assigning the highest-scoring state(s) to \(Q{=}1\).
+
+\noindent \textbf{Heuristic for Addressing Orthogonality Violations in CARE (SVD).}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/heuristic_orthogonal.pdf}
+        \caption{Orthogonal}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/heuristic_nonorthogonal.pdf}
+        \caption{Non-Orthogonal}
+    \end{subfigure}
+    \caption{Effect of the proposed heuristic in a fully Gaussian synthetic setup. We estimate the true quality variable $Q$ and report the mean squared error. The heuristic improves estimation in the non-orthogonal setting, but slightly degrades performance in the orthogonal setting where true and confounding components are disjoint.}
+    \label{fig:svd_weighting_heuristic}
+\end{figure}
+
+Existing heuristics for identifying the true quality latent factor can estimate corresponding weights, but they often suffer from bias when the orthogonality assumption—central to the application of SVD—is violated. This issue commonly arises in real-world datasets. We found the following weighting rule effective in both synthetic and real-world settings:
+\[
+w \gets \lambda^\star u^\star - \sum_{u_i \in U \setminus \{u^\star\}} \lambda_i u_i,
+\]
+where $w$ represents the learned weights for each judge, $\lambda^*$ and $u^*$ are the singular value and vector of $L$ that corresponds to the direction that is closest to true quality latent variable, $\lambda_i, u_i$ represent the remaining singular values and vectors, which can be interpreted as spurious/confounding factors.
+
+
+This rule intuitively subtracts the influence of overlapping (non-orthogonal) confounding components from the estimated true score factor.
+
+Figure~\ref{fig:svd_weighting_heuristic} illustrates the effect of this heuristic in a synthetic fully Gaussian setup. In the non-orthogonal case—where confounding components overlap with the true signal—the heuristic improves the estimation of the true latent variable. In contrast, it underperforms in the orthogonal case, where judges influenced by true scores are cleanly separated from those influenced by confounders.
+
+
+% \noindent \textbf{Justification of Decomposing Covariance Matrix.}
+% In the joint-Gaussian setting we decompose the \emph{precision} matrix, whose sparsity pattern directly encodes conditional independences in an undirected graphical model. For a \emph{mixed} Gaussian model, however, each observation $J\in\mathbb{R}^{p}$ is generated by first drawing a latent class label $Q, C\in\{0,1\}^2$ (with probabilities $\pi_{qc}$) and then sampling
+% \[
+% J \mid Q, C = q,c \;\sim\; \mathcal{N}\bigl(\mu_{qc},\,\Sigma\bigr),
+% \]
+% where the within‐component covariance $\Sigma$ does not depend on $q,c$. Because the latent variable only perturbs the mean, the marginal covariance of $J$ splits, via the \emph{law of total covariance}, into
+% \begin{equation}\label{eq:totcov}
+% \operatorname{Cov}(J)
+% \;=\;
+% \underbrace{\mathbb{E}\bigl[\operatorname{Cov}(J\mid Q, C)\bigr]}_{=\Sigma}
+% \;+\;
+% \underbrace{\operatorname{Cov}\bigl(\mathbb{E}[J\mid Q, C]\bigr)}_{=\sum_{q,c}\pi_{qc}\,(\mu_{qc}-\bar\mu)(\mu_{qc}-\bar\mu)^{\!\top}},
+% \quad
+% \bar\mu:=\sum_{q,c}\pi_{qc}\mu_{qc}.
+% \end{equation}
+% The first term, $\Sigma$, is the same sparse block‐diagonal matrix we plant in the simulator to model direct judge–judge interactions; the second term is an outer‐product mixture of at most $4$ linearly independent directions and hence has rank~$\le 4$. Equation~\ref{eq:totcov} therefore exhibits the population covariance as a \emph{sparse + low‐rank} decomposition,
+% \[
+% \operatorname{Cov}(J) \;=\; S \;+\; L,
+% \quad
+% S = \Sigma \;\text{(sparse)}, 
+% \quad
+% L = \operatorname{Cov}\!\bigl(\mathbb{E}[J\mid Q, C]\bigr) \;\text{(low rank)}.
+% \]
+% Because sparsity now lives in $S$, not in the inverse covariance, estimating $S$ and $L$ by fitting a sparse‐plus‐low‐rank model directly to the empirical covariance is both natural and statistically identifiable for the mixed Gaussian case.
+

@@ -1,0 +1,24 @@
+\section{Theoretical Analysis}\label{sec:theory}
+Next, we provide an analysis that characterizes under what conditions $\SYSNAME$ can correct zero-shot errors. First, we consider the following error model on the weights of the representations. For all benign representations, we assume $\alpha_b, \beta_b, \gamma_b \sim \mathcal{N}(0, \sigma_{\text{benign}}^2)$. That is, the magnitudes of benign components are drawn from a Gaussian distribution. The value of $\sigma_{\text{benign}}$ is a function of the amount of data and the training procedure for the zero-shot model. Appendix \ref{sec:concepts} empirically shows that in real scenarios, benign components can be canceled out, indicating that this assumption often holds.
+
+Next, we assume that the insight embedding $v^s = \sum_{i=1}^{k} \gamma_{i,s} z_i$ (where $1 \leq s \leq S$) satisfies the property that for $i \neq s$, $\gamma_{i,s} \sim \mathcal{N}(0, \sigma_{\text{insight}}^2)$, while $\gamma_{s,s}$ is a constant. In other words, the vectors $v^1, \ldots, v^{S}$ spanning the harmful component subspace are well-aligned with genuinely harmful concepts, but are also affected by noise. Similarly, we assume that helpful insights $v^r=\sum_{i=1}^{k} \gamma_{i,r} z_i$ (where $S+1 \leq r \leq S+R)$ satisfy the same property.
+We seek to understand the interplay between this noise, benign noise, and the coefficients of the other vectors (i.e., helpful components). Let the result of $\SYSNAME$ with insight representations $v^1, \ldots , v^{S+R}$ be \[\hat{x}=x-\sum_{s=1}^{S}\cfrac{x^Tv^s}{||v^s||^2}v^s+\sum_{r=S+1}^{S+R}\cfrac{x^Tv^r}{||v^r||^2}v^r = \sum_{i=1}^{S+R+B} A_i z_i.\] We first provide a bound on $A_s$, the targeted harmful concept coefficient after applying $\SYSNAME$.
+
+\begin{theorem}
+\label{thm:coefficient_harmful_bound}
+Under the noise model described above, the post-$\SYSNAME$  coefficient for harmful concept $s$ $(1 \leq s \leq S)$ satisfies
+    \[|\E{A_s}| \leq \left|\cfrac{(k-1)\alpha_s \sigma^2_{insight}}{\gamma_{s,s}^2}\right|+\left|\sum_{t=1, t\neq s}^{S+R}\cfrac{\alpha_s \sigma_{insight}^2}{\gamma_{t,t}^2} \right|,\] where $k$ is the number of concepts ($k=S+R+B$).
+\end{theorem}
+
+The proof is included in Appendix \ref{appendix:theory_details:main_results}. The theorem illustrates how and when the rejection component of $\SYSNAME$ works---it scales down harmful coefficients at a rate inversely proportional to the harmful coefficients of the insight embeddings.
+As we would hope, when insight embeddings have larger coefficients for harmful vectors (i.e., more precise in specifying non-useful terms), $\SYSNAME$ yields better outcomes. In addition, we observe that the harmful coefficients decrease when the insight embeddings have less noise. In fact, we have that
+$\lim_{\sigma_{insight} \to 0}A_s=0$ --- the case of perfectly identifying harmful, helpful concepts.
+
+Next, we provide a bound on $A_r$, the post-$\SYSNAME$ coefficient of a targeted helpful concept.
+
+\begin{theorem}
+\label{thm:coefficient_helpful_bound}
+With an additional assumption $\alpha_s \leq 0 \ (1 \leq s \leq S)$ under the described noise model, the post-$\SYSNAME$ \ coefficient for helpful concept $r \ (S+1 \leq r \leq S+R)$ satisfies \[\E{A_r} \geq \left( 1+\cfrac{\gamma_{r,r}^2}{\gamma_{r,r}^2+(k-1)\sigma_{insight}^2} \right) \alpha_{r}. \] 
+\end{theorem}
+
+Refer to Appendix \ref{appendix:theory_details:main_results} for the proof. Theorem \ref{thm:coefficient_helpful_bound} implies the helpful coefficients are scaled up at a rate inversely proportional to the noise rate $\sigma_{insight}$. When concepts are perfectly identified, i.e. $\sigma_{insight}=0$, the coefficient $\alpha_r$ is doubled, yielding more emphasis on the concept $z_r$ as desired.

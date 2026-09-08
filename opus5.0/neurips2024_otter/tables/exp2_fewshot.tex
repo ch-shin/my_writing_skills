@@ -1,0 +1,22 @@
+\begin{table*}[t!]
+\small
+   \centering
+   \begin{tabular}{lcccccc}
+   ~ & ZS & ZS+BBSE+RW & ZS+BBSE+OT & LP & LP+BBSE+RW & LP+BBSE+OT \\
+   \toprule
+   CIFAR10 & 66.7 & 25.6 & 71.3 & 70.2 & 49.7 & 70.8 \\
+   CIFAR100 & 38.9 & 1.9 & 33.6 & 35.9 & 16.5 & 39.1 \\
+   Food101 & 76.4 & 4.6 & 71.1 & 62.0 & 36.6 & 64.9 \\
+   Flowers102 & 56.8 & 4.6 & 53.9 & 81.3 & 36.7 & 82.9 \\
+   EUROSAT & 32.4 & 14.9 & 31.0 & 71.1 & 49.9 & 72.2 \\
+   PET & 79.1 & 9.7 & 71.1 & 63.7 & 32.9 & 64.2 \\
+   STANFORDCAR & 42.7 & 1.9 & 38.3 & 51.1 & 25.9 & 53.6 \\
+   DTD & 40.5 & 4.4 & 31.6 & 55.4 & 36.3 & 56.3 \\
+   \bottomrule
+   \end{tabular}
+   \caption{Few-shot adaptation accuracy (\%) with $\SYSNAME$ (CLIP RN50). BBSE represents class balance estimation method from \cite{lipton2018detecting}, RW denotes reweighting with $\hat{P}_t(Y)/P_s(Y)$, LP means Linear Probing.}\label{tab:exp2_fewshot}
+ \end{table*}
+
+% Remarks
+% 1. HateXplain experiments seems buggy --- there are only three classes. Too low accuracy even after OT seems unreasonable
+% 2. Binary classification tasks may requires other metrics such as precision, recall, f1 score

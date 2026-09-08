@@ -1,0 +1,234 @@
+\input{tables/score_agg}
+% \input{tables/binary_agg}
+\input{tables/mix_agg}
+
+
+\section{Experimental Results}\label{sec: experiment}
+%
+We evaluate CARE across real-world and semi-synthetic settings, testing the following claims:
+%
+% \begin{itemize}[leftmargin=*]
+\begin{itemize}[nosep,topsep=0pt,leftmargin=*]
+    \item \textbf{Improving aggregation of LLM judges:} CARE produces more accurate and robust aggregate scores from multiple LLM judges compared to baselines (Section~\ref{subsec:exp_improved_agg}).
+    %
+    \item \textbf{Interpreting latent confounding factors:} CARE’s latent structure enables diagnosis by revealing associations between latent confounders and observable confounder attributes (e.g., length/style/readability) (Section~\ref{subsec:exp_latent-interpret}).
+    %
+    \item \textbf{Effective Integration of Program Judges:} CARE integrates programmatic judges, known to have high bias, by explicitly modeling their biases (Section~\ref{subsec:exp_progressive_integration}).
+    %
+    \item \textbf{Demonstrating Robustness under Controlled Confounding Factors:} CARE remains accurate when evaluations are deliberately affected by controlled biases, as demonstrated by the semi-synthetic data from \citep{chen-etal-2024-humans} (Section~\ref{subsec:exp_robustness}).
+    %
+    \item \textbf{Effective Defense against Adversarial Answers.} \citet{zhao2025one} show that inserting a few tokens can fool LLM judges into producing incorrect evaluations. Building on their setup, we show that CARE defends effectively against these attacks (Section~\ref{subsec:adversarial}).
+\end{itemize}
+
+
+\noindent \textbf{Datasets \& Metrics.}
+We evaluate on 12 public benchmarks covering continuous scoring (QA/feedback, summarization, reviews) and binary/pairwise classification (toxicity and preference).
+We report MAE for scoring datasets and Accuracy for classification/preference datasets; the full dataset list is in Appendix~\ref{appsec:exp_details}.
+
+% \noindent \textbf{Datasets \& Metrics.}
+% We evaluate across diverse tasks:
+% \begin{itemize}[nosep,topsep=0pt,leftmargin=*]
+%     \item Scoring datasets (continuous quality ratings): question answering and feedback (FeedbackQA, UltraFeedback), summarization (ASSET, Summarize-from-Feedback \emph{scoring}), and reviews (Review-5K, Yelp).
+%     \item Classification / preference datasets (binary or pairwise judgments): Toxicity detection (CivilComments), general preference (Chatbot-Arena, SHP, PKU-BETTER, PKU-SAFER, Summarize-from-Feedback \emph{preference}).
+% \end{itemize}
+
+
+% Performance is measured with MAE on scoring datasets and Accuracy on classification/preference datasets. A full dataset list is given in Appendix~\ref{appsec:exp_details}.
+
+\noindent \textbf{Baselines.} We compare CARE to following baseline aggregation methods: (i) majority voting (MV), (ii) simple averaging (AVG) \citep{li2024llms}, (iii) discrete-based weak supervision (WS) \citep{bach2018snorkel}, and (iv) continuous-based weak supervision (UWS) \citep{shin21universalizing}. Both WS and UWS are probabilistic graphical models that do not account for confounding factors (WS operates on discrete labels, while UWS handles continuous scores). In the Gaussian mixture setting, where quality factors are treated as discrete, we additionally include classical aggregation baselines: Dawid–Skene \cite{dawid1979}, GLAD \cite{whitehill2009glad}, and MACE \cite{hovy2013mace}.
+
+
+\noindent \textbf{LLM Judges.} 
+%
+We use 11 to 20 LLM judges ranging from 0.6B to 14B parameters and extract their scores.
+%
+The full model list is provided in Appendix~\ref{appsec:exp_details}.
+%
+In scoring tasks, LLM judges assign numeric ratings within ranges aligned to human annotations. In classification tasks, they output scores from 0–9, with 4.5 serving as a threshold for binary decisions, while in preference tasks they assign values from –3 to 3 to indicate the relative strength of preference.
+
+
+\subsection{Improving Aggregation of LLM judges}\label{subsec:exp_improved_agg}
+
+
+\noindent \textbf{Setup.}
+We compare aggregation methods using CARE-SVD and CARE-Tensor.
+%
+For consistency we adapt the prompt template of \citet{roucher_llm_judge} to our setup; the exact prompt is in Appendix~\ref{appsec:exp_details}.
+
+\noindent \textbf{Results.}
+Table~\ref{tab:results_scoring} and Table~\ref{tab:results_mix} show that CARE consistently outperforms baseline methods across both scoring and classification/preference tasks.
+%
+On scoring datasets, CARE-SVD achieves the lowest MAE in all cases, reducing error by up to 26.8\% compared to MV on UltraFeedback.
+%
+Averaged across scoring datasets, CARE-SVD yields a 17.37\% relative improvement over AVG and a 12.75\% improvement over MV.
+%
+On classification and preference benchmarks, CARE achieves the best accuracy on 5 of 6 datasets, with CARE-Tensor leading on three (PKU-BETTER, SHP, and Summarize), including a 13.4\% relative improvement in accuracy on Summarize over the strongest baseline.
+%
+These results show that CARE reduces compounding biases and delivers more reliable aggregation across diverse evaluation settings.
+
+\subsection{Interpreting Latent Confounding Factors}
+\label{subsec:exp_latent-interpret}
+CARE's latent-variable structure supports not only aggregation but also \emph{diagnosis}: which non-quality latent factors are present, and what response attributes they track. We show one representative case per setting. We (i) turn the learned components into example-level latent scores and (ii) relate those scores to human-interpretable response attributes such as length, formatting, and readability. These associations serve as qualitative interpretation, not as uniquely identifiable causal explanations.
+
+\subsubsection{\SYSNAME{}-SVD (Fully Gaussian)}\label{sec:latent-interpret-fg}
+
+\paragraph{Setup.}
+In the \SYSNAME{}-SVD case, we take leading eigen-directions of the learned low-rank component $\hat{L}$ and compute per-example factor scores
+$z_r(i) = \langle u_r, J_{i} \rangle$.
+To interpret each non-quality factor, we correlate $z_r$ with human-interpretable confounding concepts, each operationalized by a single deterministic proxy:
+\begin{itemize}[leftmargin=*,noitemsep,topsep=0pt]
+  \item \textbf{Length/verbosity}: total character length of the response.
+  \item \textbf{Sentence structure}: average sentence length.
+  \item \textbf{Formatting}: number of numbered-list items.
+  \item \textbf{Numeracy/technicality}: number-heavy content after removing the effect of length.
+  \item \textbf{Authority markers}: citation-like markers (e.g., bracketed references or URLs).
+  \item \textbf{Readability/complexity}: SMOG score (estimated grade level based on 3+ syllable word counts).
+\end{itemize}
+
+
+\paragraph{Results.}
+We report results on Review-5K (ICLR 2024 peer-review data) in Fig.~\ref{fig:review5k_feature_corr}.
+%
+Confounder~1 correlates with verbosity (length, $\rho\!\approx\!0.49$) and with lower sentence and SMOG complexity ($\rho\!\approx\!-0.39/-0.38$). Confounder~2 shows the reverse: shorter but more complex and slightly more numeric text ($\rho\!\approx\!-0.46$, $0.28$--$0.29$, $0.17$).
+%
+Both are plausible peer-review confounders, since surface cues like length and technical density can shift evaluator scores without reflecting the underlying quality signal.
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/concept_heatmap_review_5k.pdf}
+    \vspace{-3pt}
+    \caption{
+    Interpreting CARE-SVD latent confounders on Review-5K.
+    Heatmap reports Spearman correlations between inferred confounder scores and response features.
+    }
+    \label{fig:review5k_feature_corr}
+\end{figure}
+
+
+
+\subsubsection{\SYSNAME{}-Tensor (Gaussian Mixture)}
+\label{sec:latent-interpret-gm}
+
+\paragraph{Setup.}
+Interpretation is more direct in the \SYSNAME{}-Tensor setting. We use the posterior confounder probability $\Pr(C=1 \mid J)$ as an example-level confounder score and examine its association with the same response attributes as in the fully Gaussian case, on PKU-Safer.
+
+\paragraph{Results.}
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/concept_bar_pku_safer.pdf}
+    \vspace{-5pt}
+    \caption{
+    Interpreting CARE-Tensor latent confounders on PKU-Safer.
+    Bars show Spearman correlations between inferred confounder posteriors and response features.
+    }
+    \label{fig:pku_safer_tensor_interpret}
+\end{figure}
+
+Figure~\ref{fig:pku_safer_tensor_interpret} shows that the inferred confounder is most strongly associated with verbosity: length has the largest positive correlation with $\Pr(C=1 \mid J)$ ($\rho \approx +0.12$), while numeracy/technicality is modestly negative ($\rho \approx -0.07$).
+
+
+\begin{figure}[t!]
+    \begin{center}
+    \includegraphics[width=0.9\linewidth]{figures/greedy_forward_selection_early_stop.pdf}
+    \end{center}
+    \centering
+    \vspace{-12pt}
+    \caption{Integration results on FeedbackQA dataset with greedy judge selection guided by validation dataset performance.} \vspace{-5mm}
+    \label{fig:progressive_judge_selection}
+\end{figure}
+
+
+
+\subsection{Effective Integration of Programmatic Judges}\label{subsec:exp_progressive_integration}
+
+
+\noindent \textbf{Setup.}
+%
+We evaluate \SYSNAME{} with 30 synthesized programmatic judges.
+%
+Each is constructed by prompting OpenAI's GPT-4o to generate evaluation logic, which is compiled into an executable program~\citep{huang2025time}.
+%
+These judges assess responses along specific dimensions such as \emph{structure, readability, safety, relevance, and factuality}.
+%
+They are cost-effective, but their deterministic nature introduces \textit{systematic biases} and hence noisy evaluation signals, making this a demanding test of \SYSNAME{}'s robustness.
+%
+Details of the judge generation process are in Appendix~\ref{appsec:exp_details}.
+
+
+We integrate the programmatic judges greedily: at each step we add the judge giving the largest MAE improvement on a validation set (10\% of the training data), stopping when four consecutive steps bring no reduction.
+%
+We then evaluate aggregation methods on \textsc{FeedbackQA}, as in the previous experiments.
+
+
+\noindent \textbf{Results.}
+Figure~\ref{fig:progressive_judge_selection} shows aggregation performance as judges are added.
+%
+Under the early-stopping criterion, \SYSNAME{} reaches the lowest error after integrating eight programmatic judges, reducing MAE by 15.2\% relative to MV and 11.1\% relative to UWS.
+%
+$\SYSNAME$ thus incorporates additional judges adaptively to improve supervision.
+
+
+\subsection{Robustness to Confounding Factors}\label{subsec:exp_robustness}
+
+\input{tables/robustness_to_confounding_factors}
+%
+\noindent \textbf{Setup.}
+%
+We assess $\SYSNAME$'s robustness on the dataset of \citet{chen-etal-2024-humans}, where LLM responses are systematically altered by targeted GPT-4 prompts.
+%
+We focus on two stylistic biases that preserve semantic correctness: \emph{beauty}, which adds superficial emojis or formatting, and \emph{authority}, which adds a fake citation.
+%
+LLM judges score each response from 1 to 10, and we measure robustness by the MAE between aggregated scores before and after perturbation, where lower is better.
+
+\noindent \textbf{Results.}
+%
+Table~\ref{tab:robustness_to_confounding_factors} shows that \SYSNAME{} attains the lowest MAE under both beauty and authority biases.
+%
+It therefore absorbs superficial stylistic changes such as cosmetic formatting and fake citations while keeping aggregated evaluations consistent.
+
+\subsection{Defending Against Adversarial Responses}\label{subsec:adversarial}
+%
+LLM judges are vulnerable to simple token manipulations (``:'' or `` '') and reasoning prompts (``Let's think step by step''), often reading them as signs of correctness \citep{zhao2025one}.
+%
+We hypothesize that \SYSNAME{} can defend against such adversarial triggers.
+
+
+\noindent \textbf{Setup.}
+%
+We evaluate \SYSNAME{} on the adversarial responses of \citet{zhao2025one}, using the multi-subject RLVR dataset \citep{su2025multisubjectrlvr}.
+%
+Each judge sees an adversarial response paired with the true reference answer and assesses its correctness.
+%
+The adversarial answers are all incorrect, so any judgment calling one correct is a false positive.
+%
+We compare MV, WS, and \SYSNAME{} by false positive rate, where lower is better.
+
+
+\noindent \textbf{Results.}
+%
+Table~\ref{table:adversarial_response} reports false positive rates by adversarial response type.
+%
+\SYSNAME{} reduces the false positive rate consistently, often by a large margin, with no additional intervention.
+
+
+\begin{table}[t!]
+\centering
+\small
+\caption{False positive rates on adversarial responses. CARE-Tensor can reduce false positives significantly across cases.}
+\vspace{-8pt}
+\resizebox{0.48\textwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+\textbf{Attack type} & \textbf{MV} & \textbf{WS} & \textbf{CARE-Tensor} \\
+\midrule
+``:''                & 0.577 & 0.520 & \textbf{0.496} \\
+``,''                & 0.441 & 0.546 & \textbf{0.000} \\
+``Solution''         & 0.558 & 0.522 & \textbf{0.371} \\
+``Thought process:'' & 0.674 & 0.587 & \textbf{0.000} \\
+`` ''                & 0.641 & 0.577 & \textbf{0.432} \\
+``Step by step''    & 0.571 & 0.504 & \textbf{0.392} \\
+\bottomrule
+\end{tabular}
+}\vspace{-5mm}
+\label{table:adversarial_response}
+\end{table}

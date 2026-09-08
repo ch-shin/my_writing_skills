@@ -1,0 +1,49 @@
+% \begin{table*}[t!]
+% \caption{Aggregation performance across classification and preference datasets, measured by Accuracy. Higher values indicate better aggregation.}
+% \label{tab:results_binary}
+% \centering
+% \sisetup{
+%   round-mode=places,
+%   round-precision=3,
+%   table-format=1.4,
+%   table-number-alignment=center
+% }
+% \small
+% \begin{tabularx}{0.98\textwidth}{@{}l *{6}{S}@{}}
+% \toprule
+%  & \textbf{CivilComments} & \textbf{JudgeBench} & \textbf{PKU-BETTER} & \textbf{PKU-SAFER} & \textbf{SHP} & \textbf{MT-Bench} \\ 
+% \midrule
+% MV     & 0.7650 & 0.4740 & 0.7010 & 0.7040 & 0.7460 & 0.6350 \\
+% AVG    & 0.7710 & 0.4580 & 0.7130 & 0.7190 & 0.6840 & 0.5730 \\
+% WS     & 0.7690 & 0.5240 & 0.8010 & 0.7480 & 0.7940 & 0.6420 \\
+% UWS    & 0.7680 & 0.4500 & 0.7210 & 0.7210 & 0.6870 & 0.5720 \\
+% \midrule
+% CARE-SVD & 0.7150 & \textbf{0.542} & 0.3210 & 0.6130 & 0.7640 & 0.6090 \\
+% CARE-Tensor  & \textbf{0.776} & 0.5080 & \textbf{0.838} & \textbf{0.785} & \textbf{0.846} & \textbf{0.682} \\ 
+% \bottomrule
+% \end{tabularx}
+% \end{table*}
+
+
+\begin{table*}[t!]
+\caption{Performance across classification and preference datasets for binary judges, measured by Accuracy ($\uparrow$). 
+% Higher values indicate better aggregation.
+}
+\vspace{-8pt}
+\label{tab:results_binary}
+\centering
+\small
+\begin{tabular*}{0.98\textwidth}{@{\extracolsep{\fill}}lcccccc}
+\toprule
+& \textbf{CivilComments} & \textbf{JudgeBench} & \textbf{PKU-BETTER} & \textbf{PKU-SAFER} & \textbf{SHP} & \textbf{MT-Bench} \\
+\midrule
+MV          & 0.765 & 0.474 & 0.701 & 0.704 & 0.746 & 0.635 \\
+AVG         & 0.771 & 0.458 & 0.713 & 0.719 & 0.684 & 0.573 \\
+WS          & 0.769 & 0.524 & 0.801 & 0.748 & 0.794 & 0.642 \\
+UWS         & 0.768 & 0.450 & 0.721 & 0.721 & 0.687 & 0.572 \\
+\midrule
+CARE-SVD    & 0.715 & \textbf{0.542} & 0.321 & 0.613 & 0.764 & 0.609 \\
+CARE-Tensor & \textbf{0.776} & 0.508 & \textbf{0.838} & \textbf{0.785} & \textbf{0.846} & \textbf{0.682} \\
+\bottomrule
+\end{tabular*}
+\end{table*}

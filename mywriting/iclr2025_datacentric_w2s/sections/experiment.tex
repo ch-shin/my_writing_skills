@@ -1,0 +1,100 @@
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=.90\textwidth]{figures/exp_overlap_mechanism_main.pdf}
+     \vspace{-3mm}
+    \caption{Overlap density versus performance in weak-to-strong generalization with LLMs. Red lines show strong ceiling model accuracies, blue dashed lines represent weak model test accuracies, and W2S lines represent the accuracies of strong models trained on pseudolabeled data with a controlled proportion of overlap density. In general, \textbf{\emph{the strong model's improvement over the weak model tracks the overlap proportion, suggesting that the \sysx\ is indeed an important mechanism for generalization}}. We can observe three different regimes of weak-to-strong generalization in our experiments: a \textbf{low overlap regime}, where the overlap density is insufficient for effective weak-to-strong generalization (here, few points contain overlaps, so choosing to rely on a large overlap proportion translates to a small train set), a \textbf{medium overlap regime}, where the overlap density improves generalization but still yields performance close to that of the weak model, and a \textbf{high-overlap regime}, where the strong model's performance approaches that of the true strong model due to sufficient overlap points.}
+    \label{fig:exp_overlap_mechanism_main}
+   
+\end{figure*}
+
+\section{Experiments}
+We first validate the role of the data overlap mechanism in weak-to-strong generalization, examining two cases: large language models following the setup of \cite{burns2023weak} and the weak supervision setting, where the weak model is a label model, often a probabilistic graphical model.
+%
+Next, we evaluate the effectiveness of our UCB-based data selection strategy from Algorithm~\ref{alg:data_selection}.
+%
+Afterwards, we confirm our theoretical claims in a controlled setting, showing that the performance gains from overlap density primarily benefit hard-only data points, and that our data selection algorithm maximizes overlap density, improving weak-to-strong generalization. Our code is available at \url{https://github.com/SprocketLab/datacentric_w2s}.
+
+
+\subsection{Weak-to-Strong Generalization via Overlap Density Mechanism}\label{subsec:exp_overlap_density_mechanism}
+We follow the approach in \cite{burns2023weak}, where the goal is to use large language models as proxies for weak agents supervising superintelligent agents. Our hypothesis is that the overlap density mechanism elicits weak-to-strong generalization in this setting. We anticipate that a higher overlap density generally enhances the performance of weak-to-strong models. Additionally, we hypothesize the existence of three regimes of weak-to-strong generalization from datasets can be observed depending on the amount of overlap data points in the dataset and the noise level of overlap detection.
+\begin{itemize} 
+\item \textbf{Low overlap regime}: Insufficient overlap points or overly noisy  detection hinder weak-to-strong generalization, leading to performance worse than $\fw$.
+\item \textbf{Medium overlap regime}: Adequate overlap points and moderate noise levels enable weak-to-strong generalization, resulting in performance comparable to, or slightly better than, $\fw$.
+\item \textbf{High overlap regime}: Sufficient overlap points with minimal noise in overlap detection induce strong weak-to-strong generalization, with performance approaching $\fs$.
+\end{itemize}
+\noindent \textbf{Setup and Procedure.} 
+We split the original training data into two subsets, $\Dtr$ and $\Dws$. The weak models are trained on $\Dtr$ and then generate weak labels for $\Dws$. The weak-to-strong models are subsequently trained on $\Dws$ using these weak labels.  Using the overlap detection algorithm (Algorithm \ref{alg:overlap_detection}), we identified subsets $\hat{D}_{\text{overlap}}$ and $\hat{D}_{\text{nonoverlap}}$, and sampled $\nctrl$ data points to control overlap density between 0\% and 100\%, creating the dataset $\Dctrlalpha$, where $\alpha$ denotes the overlap ratio. The weak-to-strong (W2S) models were then trained on $\Dctrlalpha$. \textbf{\emph{Crucially, if the total quantity of overlap points is small (i.e., because the overlap density is small), building a dataset whose ratio is high translates into fewer overall points for training.}} Details on the distribution of detected easy-only, hard-only, and overlap points can be found in Appendix  \ref{app:exp_details}.
+
+For the language model experiments, we followed the setup described in \cite{eleutherai_weak_to_strong}, which replicates \cite{burns2023weak}. We used the Qwen1.5 0.5B model as the weak model and the Llama3 8B model as the strong model. We used linear probing based on the observation in Appendix D.2 of \cite{burns2023weak} that linear probing results often align with those from full fine-tuning.  We used 19 datasets from \cite{eleutherai_weak_to_strong}. 
+%
+For the weak supervision setting, we used 9 datasets from the WRENCH weak supervision benchmark \citep{zhang2021wrench}. We used Snorkel \citep{Ratner18} as the label model (weak model), and a 4-layer MLP was used as the strong model.
+
+
+\noindent \textbf{Results.} Figure \ref{fig:exp_overlap_mechanism_main} presents the results of this experiment. As expected, we observe that the strong model performance improves as the overlap proportion increases, \emph{providing evidence for the overlap density mechanism's role} in weak-to-strong generalization. Also, we were able to observe three regimes of weak-to-strong generalization by our overlap detection method. We showcased each case in LLM and weak supervision settings, respectively. Full experimental results are provided in Appendix \ref{appsubsec:exp_overlap_density_mechanism_full}. Additionally, the ablation study on model architecture in the weak supervision setting is presented in Appendix \ref{appsubsec:ws_other_architecture}, and the transferability study in Appendix \ref{appsubsec:ws_transferrability}.
+
+
+\subsection{Data Source Selection via Overlap Detection}\label{subsec:data_selection}
+
+Next, we validate our data selection procedure instantiated in Algorithm~\ref{alg:data_selection}. We hypothesize that the UCB-based overlap maximization strategy leads to better weak-to-strong generalization by identifying the optimal data source given multiple sources with varying overlap densities.
+
+\noindent \textbf{Setup and Procedure.} We used a similar setup and datasets as in the large language model experiments. Overlap density in the training sets was identified using our proposed method (Algorithm \ref{alg:overlap_detection}), and the weak-to-strong training dataset was split into $D_1$ and $D_2$ with overlap densities of 0.9 and 0.1, respectively. With these two data sources, we ran Algorithm \ref{alg:data_selection} and compared its performance to random sampling. The number of rounds was set to $T=25$.
+
+\begin{figure}[!t]
+	\centering
+\includegraphics[width=0.9\textwidth]{figures/llm_data_selection_linear_probing_main.pdf}
+\vspace{-3mm}
+\caption{Data selection results with Algorithm \ref{alg:data_selection} for Amazon Polarity and DREAM datasets. We report the average of 20 repeated experiments with different seeds. We observe that the data source selection procedure, based on overlap density estimation, can produce enhancements over random sampling across data sources.}
+    \label{fig:llm_data_selection}
+\vspace{-3mm}
+\end{figure}
+
+\noindent \textbf{Results.}  The results are presented in Figure \ref{fig:llm_data_selection}. We observe that the UCB-based overlap maximization algorithm can lead to better weak-to-strong generalization. We note that we do not \emph{always} expect to obtain results such as those in Figure \ref{fig:llm_data_selection}. Indeed, if there simply are very few overlap points---or if the procedure for identifying them is very noisy --- we will not observe these types of results---or any type of weak-to-strong generalization. Full experimental results are provided in Appendix \ref{appsubsec:exp_data_selection_full}.
+
+\subsection{Synthetic Experiments}\label{subsec:exp_synthetic}
+We verify our overlap density mechanism and data selection algorithm in fully controllable settings. 
+
+\subsubsection{Overlap Density Mechanism}\label{subsubsec:exp_synthetic_overlap_mechanism}
+We validate the claim that overlap density enhances the performance of a weak-to-strong model on hard data points, while the weak model exhibits random accuracy on those same points.
+
+\noindent \textbf{Setup and Procedure.}
+We simulate weak-to-strong generalization using a simple mixture of Gaussians setup with logistic regression models, as described in Section~\ref{sec:method}. In this setup, the hard features are intentionally blocked (set to \textbf{0}) for the weak models to mimic the common scenario where weak models lack access to these features. Full details are provided in Appendix \ref{app:exp_details}. The weak model $\fw$ is trained on a dataset $\Dtr$ and generates pseudolabels for $\Dws$. The weak-to-strong model $\fwtos$ is then trained on $\Dws$ using these pseudolabels and evaluated on $D_{\text{test}}$. We set $n_{\text{easy}}=100$ and $n_{\text{hard}}=100$, incrementing $n_{\text{overlap}}$ by 5 in each iteration. The performance of the weak-to-strong model is assessed on easy-only, hard-only, and overlap data points in the test set, respectively.
+
+\textbf{Results.}
+Figure \ref{fig:synthetic_experiment} illustrates how accuracy varies with the overlap ratio across easy-only, hard-only, and overlap data points. As expected, the most substantial performance improvement over the weak pseudolabeler occurs on the hard-only data points. On the easy-only data, the weak-to-strong model initially underperforms compared to the weak model due to label noise. However, as the overlap density increases, the weak-to-strong model’s performance approaches that of the weak model. On overlap data points, the weak-to-strong model also starts off performing worse due to similar label noise, but as it learns hard patterns, it eventually outperforms the weak model.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/synthetic_exp_original_analysis.pdf}
+    \vspace{-3mm}
+    \caption{ Accuracy in each data region in synthetic experiments. As expected, the performance gain mainly comes from hard data points as the overlap density increases.}
+\label{fig:synthetic_experiment}
+\end{figure*}
+
+\subsubsection{Data Source Selection}
+We validate the claim that the algorithm effectively identifies data sources with higher overlap density and progressively maximizes it with each round, leading to improved weak-to-strong generalization.
+
+\paragraph{Setup.} We set $K=5$ data sources, each characterized by different overlap densities: [0.1, 0.15, 0.2, 0.05, 0.8]. For the nonoverlap distribution, we assumed that the half of the nonoverlap distribution is easy-only, and the rest half is hard-only. We compare our data source selection algorithm against random sampling and an oracle setting, where data are always sampled from the data source with the optmal overlap density. In each round, 100 data points were sampled from the selected data source, with the total number of rounds set to $T=50$.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.67\textwidth]{figures/synthetic_data_selection.pdf}
+    \vspace{-5mm}
+    \caption{Synthetic data selection experiment. Our algorithm demonstrates better data efficiency than random sampling by consistently identifying the data source with the highest overlap density.}
+\label{fig:synthetic_data_selection}
+\vspace{-3mm}
+\end{figure*}
+
+
+\paragraph{Results.} Figure \ref{fig:synthetic_data_selection} presents the experimental results. As the rounds progress, our algorithm increasingly identifies the optimal data source, achieving better weak-to-strong generalization compared to random sampling. Additional experimental results on easy-only and hard-only training are provided in Appendix \ref{appsubsec:synthetic-easy-only-and-hard-only}, along with a sensitivity analysis for overlap detection noise in Appendix \ref{appsubsec:synthetic-noise-in-overlap-detection}.
+
+% Explain the purpose of this synthetic experimentand hypothesis
+% Setup and Procedure
+% Results
+
+
+
+
+% \vspace{-8mm}
+% \end{wrapfigure}
+

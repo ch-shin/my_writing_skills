@@ -1,0 +1,19 @@
+Next, we evaluate our approach on the problem of geodesic regression on a Riemannian manifold $M$, specifically, a hyperbolic space with curvature $K=-50$. The goal of this task is analogous to Euclidean linear regression, except the dependent variable lies on a geodesic in hyperbolic space. Further background appears in Appendix \ref{appendix:extended-experimental-details}. 
+
+\noindent {\bf Approach, Datasets, LFs, Results} 
+%We generate our synthetic dataset by first fixing an intercept $p \in M$, sample $n=100$ points in $\mathbb{R}$, $x_i \sim \mathcal{U}_{[-5, 5]}$, and then apply the exponential map for hyperbolic space, denoted $\exp_{q}(z)$ for $q \in M$ and $z$ in the tangent space of $q$, to generate true points along the geodesic $y^{*}_i = \exp_p(x_i \beta)$ where $\beta$ is a vector in the tangent space of $p$. 
+We generate $y_i^*$ by taking points along a geodesic (a generalization of a line) parametrized by a tangent vector $\beta$ starting at $p$, then adding noise.
+%However, since this problem is an analogue to traditional linear regression, we desire noisy estimates of $y^{*}_i$, which we produce by adding standard normal noise mapped to the tangent space of $y^{*}_i$ using parallel transport: $y_i = \exp_{y^{*}_i}(\varepsilon_i)$. We repeat the procedure to generate another $100$ examples as a test set. 
+The objective of the end model is to recover parameters $p$ and $\beta$, which is done using Riemannian gradient descent (RGD) to minimize the least-squares objective: $\hat{p}, \hat{\beta} = \arg \min_{q, \alpha} \sum_{i=1}^n d(\exp_q(x_i \alpha), y_i)^2$ where $d(\cdot, \cdot)$ is the hyperbolic distance. To generate each LF $\lambda_j$, we use noisier estimates of $y^{*}_i$, where the distribution is $\mathcal{N}(0, \sigma_j^2)$ and $\sigma_j^2 \sim \mathcal{U}_{[1.5 + (15 z_j), 4.5 + (15 z_j)]}$, $z_j \sim \text{Bernoulli}(0.5)$ to simulate heterogeneity across LFs; the noise vectors are parallel transported to the appropriate space. For label model learning, we used the isotropic Gaussian simplification. Finally, inference used RGD to compute \eqref{eq:weightedkem}. We include MV \eqref{eq:mvdef} as a baseline.
+%to obtain the weighted Fr\'{e}chet mean $\hat{y_i} = \arg \min_y \sum_{j} \hat{\theta}_j d(\lambda^j(i), y)^2$ where $\hat{\theta}_j$ are the accuracy estimates of each LF. As a baseline, we compare to the unweighted Fréchet mean. 
+%TODO add details about accuracy estimates
+%\paragraph{Results} 
+We compare fully supervised end models each with $n \in \{80, 90, 100\}$ labeled examples to weak supervision using only weak labels. In Figure~\ref{fig:geodesics} we see that the Fréchet mean baseline and our approach both outperform fully supervised geodesic regression despite the total lack of labeled examples. Intuitively, this is because with multiple noisier labels, we can produce a better pseudolabel than a single (but less noisy) label. As expected, our approach yields consistently lower test loss than the Fr\'{e}chet mean baseline. 
+
+%\begin{figure}
+%	\centering
+%\includegraphics[width=0.5\textwidth]{figures/synthetics/geodesic_numLFs.pdf}
+%\vspace{-4mm}
+%\caption{Comparison between our approach, \eqref{eq:mvdef}, and fully-supervised in geodesic regression.}
+%	\label{fig:geodesics}
+%\end{figure}

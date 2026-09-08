@@ -1,0 +1,75 @@
+\section{Experiment details}\label{app:exp_details}
+\paragraph{Real datasets.} In our language model experiments, we used a subset of datasets in \cite{eleutherai_weak_to_strong}, which includes ANLI-R2 \citep{nie2019anli}, CoLA \citep{warstadt2018cola}, DREAM \citep{sun2019dream}, MC-TACO \citep{ZKNR19mctaco}, HelleSwag \citep{zellers2019hellaswag}, MultiRC \citep{khashabi2018multirc}, PAWS \citep{paws2019naacl}, PICa \citep{yang2021empirical}, QuAIL \citep{RogersKDR20quali}, QUARTZ \citep{quartz}, Social IQa \cite{sap2019socialiqa}, SST2 \citep{socher-etal-2013-sst2}, WiC\citep{pilehvar2019wic}, Tweet Sentiment \cite{tweet2019naacl}, Anthropic HH-RLHF \citep{ganguli2022anthropichh}, SciQ \citep{welbl2017sciq}, CosmosQA \citep{huang2019cosmos}, BoolQ \citep{clark2019boolq}, and the Amazon Polarity \citep{zhang2015amazonpolarity} datasets. The training dataset was divided into the weak model training data, $\Dtr$, and the weak-to-strong model training data, $\Dw2s$. We sampled $n_{\text{train}}=10,000$, $n_{\text{val}}=1,000$, and $n_{\text{test}}=5,000$ for the training, validation, and test datasets, respectively, for datasets with larger splits than the specified sizes, in accordance with the default parameters provided in \href{https://github.com/EleutherAI/w2s}{https://github.com/EleutherAI/w2s}.
+
+
+
+In Wrench experiments, we used a subset of Wrench benchmark\citep{zhang2021wrench}, which includes CDR, Census, Commercial, iMDb, Mushroom, SMS, Spambase, Tennis, Yelp, and Youtube datasets.
+
+\paragraph{Dataset sizes} Table \ref{tab:llm_dataset_size}, \ref{tab:ws_dataset_size} show dataset sizes, the numbers of detected easy-only, hard-only, and overlap points, and $\nctrl$ that is used for overlap mechanism experiments in Section \ref{subsec:exp_overlap_density_mechanism}.
+
+\begin{table}[!htp]\centering
+\caption{Summary of data statistics from Section  \ref{subsubsec:exp_synthetic_overlap_mechanism}. The mean and standard deviation are calculated from 20 repeated experiments, each using different random seeds.}\scriptsize\label{tab:llm_dataset_size}
+\begin{tabular}{lrrrrrrrr}\toprule
+Dataset &$n_{\text{train}}$ &$n_{\text{test}}$ &$n_{\text{w2s}}$ &$\nctrl$ &$|\bar{D}_{\text{easy only}}|$ &$|\bar{D}_{\text{hard only}}|$ &$|\bar{D}_{\text{overlap}}|$ & Sample size per round \\\midrule
+amazon\_polarity &5000 &5000 &5000 &1150 $\pm$ 105 &744 $\pm$ 94 &407 $\pm$ 29 &3850 $\pm$ 105 &73 $\pm$ 3 \\
+anli-r2 &5000 &668 &5000 &1404 $\pm$ 45 &1734 $\pm$ 40 &1863 $\pm$ 39 &1404 $\pm$ 45 &72 $\pm$ 2 \\
+anthropic\_hh &5000 &5000 &5000 &1976 $\pm$ 62 &296 $\pm$ 13 &2729 $\pm$ 69 &1976 $\pm$ 62 &54 $\pm$ 2 \\
+boolq &3053 &2474 &3053 &1483 $\pm$ 27 &595 $\pm$ 35 &922 $\pm$ 40 &1537 $\pm$ 52 &56 $\pm$ 1 \\
+cola &2028 &644 &2028 &568 $\pm$ 45 &126 $\pm$ 34 &442 $\pm$ 21 &1461 $\pm$ 45 &27 $\pm$ 1 \\
+cosmos\_qa &5000 &2646 &5000 &2376 $\pm$ 62 &615 $\pm$ 84 &1994 $\pm$ 46 &2392 $\pm$ 89 &78 $\pm$ 2 \\
+dream &2541 &1984 &2541 &1037 $\pm$ 45 &261 $\pm$ 13 &777 $\pm$ 42 &1504 $\pm$ 45 &43 $\pm$ 1 \\
+hellaswag &5000 &5000 &5000 &1545 $\pm$ 52 &499 $\pm$ 32 &2957 $\pm$ 49 &1545 $\pm$ 52 &39 $\pm$ 2 \\
+mc\_taco &2698 &2458 &2698 &1250 $\pm$ 61 &756 $\pm$ 50 &693 $\pm$ 43 &1250 $\pm$ 61 &49 $\pm$ 2 \\
+multirc &5000 &4150 &5000 &1763 $\pm$ 57 &1267 $\pm$ 70 &1970 $\pm$ 31 &1763 $\pm$ 57 &66 $\pm$ 3 \\
+paws &5000 &5000 &5000 &663 $\pm$ 43 &1808 $\pm$ 57 &2529 $\pm$ 42 &663 $\pm$ 43 &51 $\pm$ 1 \\
+piqa &5000 &1832 &5000 &1591 $\pm$ 51 &627 $\pm$ 33 &2783 $\pm$ 26 &1591 $\pm$ 51 &59 $\pm$ 1 \\
+quail &4613 &2148 &4613 &1724 $\pm$ 61 &890 $\pm$ 65 &2000 $\pm$ 43 &1724 $\pm$ 61 &60 $\pm$ 2 \\
+quartz &833 &764 &833 &347 $\pm$ 34 &302 $\pm$ 37 &185 $\pm$ 13 &347 $\pm$ 34 &12 $\pm$ 1 \\
+sciq &4837 &2980 &4837 &2240 $\pm$ 44 &831 $\pm$ 49 &1767 $\pm$ 53 &2240 $\pm$ 44 &82 $\pm$ 2 \\
+social\_i\_qa &5000 &1888 &5000 &1578 $\pm$ 51 &998 $\pm$ 40 &2424 $\pm$ 36 &1578 $\pm$ 51 &60 $\pm$ 2 \\
+sst2 &5000 &856 &5000 &1876 $\pm$ 48 &984 $\pm$ 49 &892 $\pm$ 16 &3125 $\pm$ 48 &95 $\pm$ 2 \\
+twitter-sentiment &5000 &5000 &5000 &2173 $\pm$ 69 &880 $\pm$ 36 &1293 $\pm$ 50 &2827 $\pm$ 69 &98 $\pm$ 1 \\
+wic &2214 &638 &2214 &1073 $\pm$ 31 &325 $\pm$ 36 &813 $\pm$ 34 &1076 $\pm$ 34 &37 $\pm$ 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htp]\centering
+\caption{Summary of data statistics from Section  \ref{subsubsec:exp_synthetic_overlap_mechanism}. The mean and standard deviation are calculated from 20 repeated experiments, each using different random seeds.}\label{tab:ws_dataset_size}
+\begin{tabular}{lrrrrrrrr}\toprule
+Dataset &$n_{\text{train}}$ &$n_{\text{test}}$ &$n_{w2s}$ &$\nctrl$ &$|\bar{D}_{\text{easy only}}|$ &$|\bar{D}_{\text{hard only}}|$ &$|\bar{D}_{\text{overlap}}|$ \\\midrule
+cdr &4215 &4673 &4215 &1108 $\pm$ 63 &191 $\pm$ 37 &2916 $\pm$ 67 &1108 $\pm$ 63 \\
+census &5041 &16281 &5042 &1629 $\pm$ 66 &280 $\pm$ 69 &1349 $\pm$ 30 &3413 $\pm$ 66 \\
+commercial &32065 &7496 &32065 &8988 $\pm$ 934 &2216 $\pm$ 835 &6773 $\pm$ 616 &23077 $\pm$ 934 \\
+imdb &10000 &2500 &10000 &2469 $\pm$ 688 &630 $\pm$ 425 &4885 $\pm$ 3004 &4485 $\pm$ 2621 \\
+sms &2285 &500 &2286 &662 $\pm$ 107 &117 $\pm$ 39 &1507 $\pm$ 113 &662 $\pm$ 107 \\
+spambase &1840 &461 &1840 &633 $\pm$ 34 &102 $\pm$ 26 &531 $\pm$ 24 &1207 $\pm$ 34 \\
+tennis &3479 &1098 &3480 &754 $\pm$ 688 &680 $\pm$ 706 &77 $\pm$ 40 &2723 $\pm$ 693 \\
+yelp &15200 &3800 &15200 &5721 $\pm$ 485 &1160 $\pm$414 &4934 $\pm$ 1387 &9106 $\pm$ 1246 \\
+youtube &793 &250 &793 &341 $\pm$ 28 &54 $\pm$ 21 &290 $\pm$ 24 &449 $\pm$ 34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+\paragraph{Synthetic datasets.} Synthetic datasets in Section \ref{subsec:exp_synthetic} are generated from a Gaussian mixture distribution. We first sample mean parameters $\muo = \begin{bmatrix}
+\tmue \\
+\tmuh
+\end{bmatrix}$ from a uniform distribution, where $\tmue \in \real ^{d_{\text{easy}}}$ and $\tmuh \in \real ^{d_{\text{hard}}}$. We set $\mue = \begin{bmatrix}
+\tmue \\
+0
+\end{bmatrix}$, $\muh = \begin{bmatrix}
+0 \\
+\tmuh
+\end{bmatrix}$, to simulate data points with easy+hard (overlap), easy, hard patterns. Similarly, we  set up the covariances $\Sigma_{\text{easy}}=\Sigma_{\text{hard}}=\Sigma_{\text{overlap}}=c\begin{bmatrix}
+I_{\text{easy}} & 0 \\
+0 & I_{\text{hard}} \\
+\end{bmatrix}
+, I_{\text{easy}}$ and $I_{\text{hard}}$ being identity matrices. We used $c=5$, $d_{\text{easy}}=d_{\text{hard}}=20$ in synthetic experiments. Labels (Y) are sampled from $\{-1, 1\}$ uniformly. The distribution of input $X$ follows Gaussian mixtures
+\[P(X|Y=1) \sim \pie \mathbf{N}(\mue, \Sigma_{\text{easy}})+ \pih \mathbf{N}(\muh, \Sigma_{\text{hard}}) + \pio \mathbf{N}(\muo, \Sigma_{\text{overlap}})\]
+\[P(X|Y=-1) \sim \pie \mathbf{N}(-\mue, \Sigma_{\text{easy}})+ \pih \mathbf{N}(-\muh, \Sigma_{\text{hard}}) + \pio \mathbf{N}(-\muo, \Sigma_{\text{overlap}}),\] where $\pie \geq 0, \pih \geq 0, \pio \geq 0$,  $\pie+\pih+\pio=1$. We control parameters $\pie, \pih, \pio$ to see how they affect the weak to strong generalization.
+
+We fixed $n_{\text{easy}}=n_{\text{hard}}=100$ and added 5 overlap points at each step. We trained the weak-to-strong model only on overlap points.
+
+\paragraph{Computing resources} We used a GPU cluster with 8 NVIDIA A100 SXM2 40GB HBM2 NV-LINK, 2x Intel® Xeon Cascade Lake 5218 (2.3GHz) Processor (24-Core), 16x 32 GB ECC REG DDR4-2933 RAM.

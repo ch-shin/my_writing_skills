@@ -1,0 +1,160 @@
+\section{Theoretical Results} \label{sec:theoretical_results}
+In practical scenarios, label distribution specifications are frequently subject to noise, and prediction probabilities may not be well-calibrated. To understand the impact of these factors, we examine how errors in label distribution specification and calibration influence the transport plan. 
+%
+Our theoretical analysis yields the following findings: (a) $\SYSNAME$ can recover the Bayes-optimal classifier in the label shift setting, (b) with a noisy cost matrix and label distribution specification, suboptimality can be bounded by their deviations, and (c) \ROTTER \ effectively addresses label shift when learned from $y_{\SYSNAME}$ as pseudolabels.
+
+\paragraph{Classification as optimal transport.}
+We first show that standard classification---expressed as $\hat{y}_i = \arg \max_{j \in [K]} P_\theta(Y=j|X=x_i)$---can be interpreted as a (trivial) solution derived from optimal transport.
+\begin{theorem}\label{thm:classification_as_ot}
+Let $\nu^{ZS}_j=\frac{1}{n}\sum_{i=1}^n\mathbbm{1}[\hat{y}^{ZS}_i=j]$, where
+$\hat{y}^{ZS}_{i} = \arg \max_{j' \in [K]} P_\theta(Y=j'|X=x_i)$. Then, given $C_{ij} = -\log P_\theta(Y=j|X=x_i)$,
+\begin{align*}
+    &\pi = \arg \min_{\gamma \in \Pi(\mu, \nu^{ZS})} \ip{\gamma}{C}, \\
+    &\hat{y}^{OT}_i = \arg \max_{j \in [K]}\pi_{ij}.
+\end{align*}
+Assuming there are no ties in scores, i.e. $P_\theta(Y=j|X=x_i) \neq P_\theta(Y=j'|X=x_i), \text{ for all } j \neq j'$, the \SYSNAME \ predictions are equivalent to zero-shot predictions, i.e. $\hat{y}^{OT}_i = \hat{y}^{ZS}_i$ for all $i \in [n]$.
+\end{theorem}
+This theorem has the following implications. First, it suggests that the predictions will remain unchanged if we set $\hat{\nu}=\nu^{ZS}$. Second, Bayes-optimal classifiers can be derived through optimal transport, using a (true) cost matrix defined as $C^*_{ij} = -\log P_t(Y=j|X=x_i)$, coupled with the true label distribution $\nu^*$. 
+
+% This statement is wrong, OT+label shift return lots of refs: Although the application of optimal transport in the context of label shift has not been explored, it has an useful property for addressing the label shift. ---> right, no paper regarding zeroshot + labelshift
+Our analysis begins with the label shift setup, which is a commonly-studied type of distribution shift---as well as a prominent issue when applying zero-shot models. We demonstrate that when the label distribution is correctly specified, optimal transport preserves Bayes-optimal classifier predictions under label shift. Next, we consider general perturbations in label distribution and cost matrix as well as their impact on the resulting  solutions.
+
+\subsection{Label Shift Invariance} 
+% We demonstrate that $\SYSNAME$ is an effective tool for addressing label shift, a common issue arising from the use of zero-shot models.
+In this setting, we assume features follow the same conditional distribution across source and target distributions, i.e. $P_s(X|Y)=P_t(X|Y)$. Furthermore, we suppose that the prediction scores are accurately calibrated in the training dataset, such that $s_\theta(x, j) = P_s(Y=j|X=x)$. For zero-shot models, we often lack access to $P_s$. This is a typical scenario in zero-shot model applications: after training on large-scale corpora, we use the pretrained model without the source dataset.
+
+For a given downstream task with the target label distribution  $\nu^*=P_t(Y)$, one standard approach to achieve the Bayes-optimal classifier for the target distribution is to reweight the score function outputs using the ratio $\frac{P_t(Y=j)}{P_s(Y=j)}$. This adjustment leads to:
+% \begin{align*}
+% \tilde{s}_\theta(x, j) &= s_\theta(x,j) \cdot \frac{P_t(Y=j)}{P_s(Y=j)} \\
+% & \propto P_s(Y=j, X=x) \cdot \frac{P_t(Y=j)}{P_s(Y=j)} \\
+% & = P_s(X=x|Y=j) \cdot P_s(Y=j) \cdot \frac{P_t(Y=j)}{P_s(Y=j)} \\
+% %\end{align*}
+% %\begin{align*}
+% & = P_t(X=x|Y=j) \cdot P_t(Y=j) \\
+% & \propto P_t(Y=j|X=x).
+% \end{align*}
+\begin{align*}
+\tilde{s}_\theta(x, j) &= s_\theta(x,j) \cdot \frac{P_t(Y=j)}{P_s(Y=j)} \propto P_t(X=x|Y=j) \cdot P_t(Y=j) \propto P_t(Y=j|X=x).
+\end{align*}
+This reweighted score function aligns with the target distribution, thus  correcting label shift.
+
+Although reweighting the score function is a popular solution, it faces an important obstacle when applied to zero-shot models like CLIP, where the source distribution $P_s(Y)$ is typically unknown. We show that $\SYSNAME$ successfully induces a Bayes classifier for the target distribution, represented as $f_t(x) = \arg\max_{j \in [K]} P_t(Y=j| X=x)$, without requiring access to $P_s(Y)$. This allows zero-shot models to adapt without explicit knowledge of the source distribution.
+
+The following theorem formalizes this result.
+\begin{theorem}\label{thm:label_shift_invariance}
+Suppose the pretrained model is well-calibrated for the source distribution,
+%\[C_{ij}=-\log P_\theta(Y=j|X=x_i)=-\log P_s(Y=j|X=x_i)\] 
+\begin{align*}
+    P_\theta(Y=j|X=x_i)=P_s(Y=j|X=x_i)
+\end{align*}
+and there is no tie probability, for all $j\neq j', i \in [n]$  
+\[P_\theta(Y=j|X=x_i) \neq  P_\theta(Y=j'|X=x_i).\] Denote the Bayes optimal predictions in the target distribution as $\hat{y}^*_i=\arg\max_{j \in [K]} \log P_t(Y=j|X=x_i)$. Then $\SYSNAME$ predictions $\hat{y}=\SYSNAME(\mathbf{X}, \nu^*, C)$ are the same as Bayes optimal predictions $\hat{y}^*$.
+\end{theorem}
+
+ %Theorem \ref{thm:label_shift_invariance} 
+ That is, $\SYSNAME$ recovers a Bayes classifier in the target distribution without access to the source distribution, given the target distribution and a well-calibrated model for the source dataset.
+
+
+\subsection{General Perturbation Sensitivity} \label{sec:perturbTheory}
+In practical applications, calibration error could extend beyond noise in the elements of the cost matrix. A key source of error is label distribution estimation error. Hence, we address a more general setting, examining the impact of simultaneous perturbations in the label distribution and cost matrix of the transport plan. Our result applies techniques from perturbation theory for linear programming . 
+
+We rewrite our optimal transport problem $\min_{\pi \in \Pi(\mu, \nu)}\ip{\pi}{C}$ as a linear programming problem. Let $\pi$ and $C$ be the transport plan and cost matrix respectively. Matrix $G$ and vector $g$ are used to denote the row and column constraints on $\pi$ to form a feasible plan which transports distribution from $\mu$ to $\nu$.
+\[H:=\begin{bmatrix}
+\mathbf{1}_n^T \otimes \mathbbm{I}_K \\
+\mathbbm{I}_n \otimes \mathbf{1}_K^T \\
+\end{bmatrix}, G=\begin{bmatrix}
+    H \\
+    -H
+\end{bmatrix}, g=\begin{bmatrix}
+    \mu \\
+    \nu \\
+    -\mu \\
+    -\nu
+\end{bmatrix}.\]
+
+Then, we have the equivalent linear programming problem, 
+\begin{equation}\label{eq: LP_primal}
+\min \left\{\sum_{i,j} C_{i,j} \pi_{i,j}|G \cdot \text{vec}(\pi) \geq g, \pi \geq 0 \right\}.
+    % min \{\text{vec}(C)^T \text{vec}(\pi)| G \cdot \text{vec}(\pi) \leq g, \text{vec}(\pi)\geq 0 \}
+\end{equation}
+
+
+We adapt a theorem from \citet{robinson1973bounds} with our optimal transport problem notation.
+
+\begin{theorem}\label{thm:perturbation_bound}
+    Let the primal linear programming problem be defined as in equation (\ref{eq: LP_primal}), and its dual problem be $\max \{w^T g | w^T G \leq \text{vec}(C)^T, w\geq 0 \}$. 
+    Suppose the perturbed cost matrix is $\hat{C} = C+\Delta_C$, the perturbed class distribution $\hat{\nu}=\nu + \Delta_{\nu}$, such that $\hat{g} = g+\Delta_g$ where \[\Delta_g=\begin{bmatrix}
+    0 \\
+    \hat{\nu}-\nu \\
+    0 \\
+    -\hat{\nu}+\nu
+\end{bmatrix}.
+\]
+Assume that primal and dual problems are solvable. Denote the original solutions as $\pi, w$ and perturbed solutions as $\hat{\pi}$ and $\hat{w}$. Then,
+\[ 
+\|\pi - \hat{\pi} \|_F^2 \leq \kappa^2
+    \left(\| \Delta_\nu \|_2^2 
+    + \|[\text{vec}(\Delta_C)]_+ \|_2^2 +\|\text{vec}(C)^T \text{vec}(\hat{\pi}) - g^T \hat{w} \|_2^2\right) - \|w-\hat{w}\|_2^2\]
+, where $1 \leq p \leq \infty$ and $\kappa$ is a Hoffman constant that only relates to the original problem \cite{hoffman1952approximate}. 
+    
+% \begin{align*}
+%     &\begin{Vmatrix}
+%     \begin{pmatrix}
+%     \text{vec}(\pi) \\
+%     w
+%     \end{pmatrix} - \begin{pmatrix}
+%     \text{vec}(\hat{\pi}) \\
+%     \hat{w}
+%     \end{pmatrix}
+%     \end{Vmatrix}_2 \leq \kappa
+%     (\| \Delta_\nu \|_2 
+%     + \|[\text{vec}(\Delta_C)]_+ \|_2 +\|\text{vec}(C)^T \text{vec}(\hat{\pi}) - g^T \hat{w} \|_2 ),
+% \end{align*}
+%     % \begin{Vmatrix}
+%     % \Delta_\nu\\
+%     % [vec(\Delta_C)]^+ \\
+%     % vec(C)^T vec(\hat{\pi}) - g^T \hat{w}
+%     % \end{Vmatrix}_2
+
+\end{theorem}
+
+% The constant term can be bounded as follows and we defer the proof to appendix.
+%     \[\kappa \leq \sqrt{1+(\sum_i \min_j C_{i,j}+\sum_j \min_i C_{i,j})^2}.\]
+Ignoring the constant and the subtraction part, the upper bound can be decomposed into three components,
+\begin{itemize}[topsep=1pt, partopsep=1pt, itemsep = 0pt]
+        \item $\Delta_\nu$: noise (or the estimation error) of the target balance,
+        \item $[\text{vec}(\Delta_C)]_+$: noise (or the calibration error) of the cost matrix,
+        \item $ \text{vec}(C)^T \text{vec}(\hat{\pi}) - g^T \hat{w}$: the suboptimality of perturbed solution $\hat{w}.$
+    \end{itemize}
+Theorem \ref{thm:perturbation_bound} implies that the deviation of the perturbed solution from the true solution is bounded by the magnitude of perturbations and suboptimality of the perturbed solution. From this result, we can expect prediction accuracy to deteriorate with perturbations in the label distribution and calibration.
+
+
+% Both transport plans are non-negative matrices of size $n\times K$, each row $i$ contains one $1/n$ at column $j$ and all other entries are zero, implying assigning the data point $i$ to class $j$.
+
+% \begin{corollary}\label{cor:prediction_acc_bound}
+% Let $\pi$ and $\hat{\pi}$ be the ground-truth and perturbed transport plan defined in \ref{thm:perturbation_bound}. Define the classification rule determined by transportation plan as $f_\pi$ and $f_{\hat{\pi}}$. The prediction error rate of the perturbed transport plan can be upper bounded as:
+% \begin{equation*}
+%     Err(f_\pi, f_{\hat{\pi}}) = \sum_{i=1}^n \mathbf{1}[f_\pi(x_i)= f_{\hat{\pi}}(x_i)]/n \geq 1-\frac{n \epsilon_n^2 }{2},
+% \end{equation*}
+% where $\epsilon_n = \kappa
+%     (\| \Delta_\nu \|_2 
+%     + \|[\text{vec}(\Delta_C)]_+ \|_2 +\|\text{vec}(C)^T \text{vec}(\hat{\pi}) - g^T \hat{w} \|_2 )$.
+% \end{corollary}
+
+% \begin{proof}
+% Since one wrong prediction in $\hat{\pi}$ induces $\sqrt{2/n^2}$ $L_2$ error between $vec(\pi)$ and $vec(\hat{\pi})$, an error bounded by $\epsilon$ suggests at most $\epsilon^2 n^2/2$ wrong predictions.
+%     \begin{align*}
+%         Acc(f_{\hat{\pi}}) &= \sum_{i=1}^n \mathbf{1}[f_\pi(x_i)= f_{\hat{\pi}}(x_i)]/n \\
+%         &=(n-\sum_{i=1}^n \mathbf{1}[f_\pi(x_i)\neq f_{\hat{\pi}}(x_i)])/n \\
+%         &\geq 1-\frac{n \epsilon^2 }{2}.
+%     \end{align*}
+% \end{proof}
+%     If $\|vec(\pi)-vec(\hat{\pi})\|_2 \leq \epsilon$, then:
+
+\subsection{Effectiveness of \ROTTER} We show that R-OTTER can learn optimal reweighting parameters from $\hat{y}_{\SYSNAME}$ as pseudolabels, and produce identical predictions to $\SYSNAME$ \ once the optimal parameter is obtained in the label shift setup.
+
+
+\begin{theorem}\label{thm:rotter}
+Under the same assumptions as in Theorem \ref{thm:label_shift_invariance}, the parameter $r^* = P_t(Y)/P_s(Y)$ is optimal when learning with $y_{\SYSNAME}$ as pseudolabels. \end{theorem}
+
+The proof is provided in Appendix \ref{appsubsec:rotter_proof}.

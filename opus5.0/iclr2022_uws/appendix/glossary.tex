@@ -1,0 +1,38 @@
+\section{Glossary} \label{appendix:glossary}
+\label{sec:gloss}
+The glossary is given in Table~\ref{table:glossary} below.
+\begin{table*}[h]
+\centering
+\begin{tabular}{l l}
+\toprule
+Symbol & Definition \\
+\midrule
+$\mathcal{X}$ & feature space \\
+$\mathcal{Y}$ & label metric space\\
+$d_{\mathcal{Y}}$ & label metric\\
+$x_1,x_2, \ldots, x_n$ & unlabeled datapoints from $\mathcal{X}$\\
+$y_1, y_2, \ldots, y_n$ & latent (unobserved) labels from $\mathcal{Y}$\\
+$s^1, s^2, \ldots, s^m$ & labeling functions / sources \\
+$\lambda^1, \lambda^2, \ldots, \lambda^m$ & output of labeling functions \\
+$n$ & number of data points \\
+$m$ & number of LFs \\
+$\lambda^a(i)$ & output of $a$th labeling function applied to $i$th sample $x_i$\\
+$\theta_a, \theta_{a,b}$ & canonical parameters in model \eqref{eq:expmodelnat}\\
+$\mathbb{E}[d_a(\lambda^a, y)], \mathbb{E}[d_a(\lambda^a, \lambda^b)]$ & mean parameters in \eqref{eq:expmodelnat}\\
+$g$ & injective mapping $g: \mathcal{Y} \rightarrow \mathbb{R}^d$ or $\{ \pm 1\}^d$\\
+$\rho$ & number of items in ranking setting \\
+$e_{a,b} $& $E[g(\lambda^a)_ig(\lambda^b)_i]$\\
+$O_{a,b}$ & $P(g(\lambda^a)_i=1,g(\lambda^b)_i=1)$\\
+$l_a$ & $P(g(\lambda^a)_i =1)$\\
+$S_\rho$ & symmetric group on $\{1,...,\rho\}$\\
+$\pi$ & permutation $\in S_\rho$\\
+$d_{\tau}(\cdot,\cdot)$ & Kendall tau distance on permutations \citep{Kendall38}\\
+%$\Sigma$ & covariance matrix of $[g(\lambda^1),...,g(\lambda^m),y]$\\
+
+\toprule
+\end{tabular}
+\caption{
+	Glossary of variables and symbols used in this paper.
+}
+\label{table:glossary}
+\end{table*}

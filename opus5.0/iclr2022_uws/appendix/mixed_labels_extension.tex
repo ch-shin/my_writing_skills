@@ -1,0 +1,13 @@
+\section{Extension to mixed label types} \label{appendix:extended-algorithmic-details}
+
+
+The body of the paper considers tasks with a single label type. The approach extends easily to multiple label types, such as a classification task where weak sources emit both a class label and a confidence value, i.e., one discrete and one continuous label type. The idea is to build a finite product space from the individual label types. Given $k$ label types $\mathcal{Y}_{1}, \mathcal{Y}_{2}, \cdots, \mathcal{Y}_{k}$, we form the label space as the Cartesian product $$\mathcal Y=\mathcal{Y}_{1} \times \mathcal{Y}_{2} \times \cdots \times \mathcal{Y}_{k}.$$ It remains to define the distance: \[d^2_{\mathcal{Y}}(y_{1}, y_{2}) = \sum_{i=1}^{k} d^2_{\mathcal{Y}_{i}}(\text{proj}_{i}(y_{1}), \text{proj}_{i}(y_{2})),\] where $\text{proj}_{i}$ is projection onto the $i$-th factor space. This extends the exponential family model \eqref{eq:expmodelnat} to
+\begin{align*}
+p(\lambda^1, \ldots, \lambda^m | y)
+&= \frac{1}{Z} \exp\big(\sum_{a=1}^{m} \sum_{i=1}^{k} - \theta^{(i)}_{a} d_{\mathcal{Y}_{i}}(\text{proj}_{i}(\lambda^a), \text{proj}_{i}(y)) 
+\\ & \qquad \qquad + \sum_{(a,b) \in E} \sum_{i=1}^{k} -\theta^{(i)}_{a,b} d_{\mathcal{Y}_{i}}(\text{proj}_{i}(\lambda^a), \text{proj}_{i}(\lambda^b))  \big).
+\end{align*}
+
+The parameters $\theta^{(i)}_{a}, \theta^{(i)}_{a, b}$ are learned by Algorithm \ref{alg:overall} as before, and the inference procedure \eqref{eq:weightedkem} extends to $$\hat{y}_{j} = \argmin_{z \in \mathcal{Y}} \sum_{a=1}^{m} \sum_{i=1}^{k} d_{\hat{\theta}^{(i)}_a}(\text{proj}_{i}(\lambda^a(j)), \text{proj}_{i}(z)).$$
+
+Two further points. First, the scales of the distances in the factor spaces may differ, letting one dominate; normalizing each label space's distance weights them properly. Second, adding an abstention symbol to each space lets LFs emit one label type without producing a full vector, which the algorithm handles by permitting abstains as in \citet{fu2020fast}.

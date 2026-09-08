@@ -1,0 +1,27 @@
+\clearpage
+\section{Experiments details}\label{appendix:exp_details}
+\subsection{Datasets}
+\label{appendix:dataset}
+Table \ref{table:dataset_details} gives details of the datasets used in our experiments. For Gender Bias \cite{gender_bias_1, gender_bias_2} we test on the train set to obtain more data; for all other datasets we use the default test set. For Amazon-WILDS \cite{amazon_data} we convert the original 5-class rating task into a binary one by dropping rating 3 and mapping ratings 1 and 2 to \textit{bad} and 4 and 5 to \textit{good}.
+\input{appendix/table/dataset_deets}
+
+% \clearpage
+\subsection{Prompt templates}
+\label{appendix:prompt}
+\input{appendix/table/prompt_template}
+\input{appendix/table/nlp_prompt_template}
+\input{appendix/table/class_prompts}
+Table \ref{table:prompt_images} gives the prompts used to obtain $v^{harmful}$ and $v^{helpful}$ on the image datasets. As noted in the main body, we use only $v^{harmful}$ for the NLP datasets, constructing it from the demographic mention annotations for CivilComments-WILDS \cite{civilcomments, koh2021wilds} and HateXplain \cite{mathew2021hatexplain}. Table \ref{table:prompt_nlp} gives the prompts used to obtain $v^{harmful}$ for Amazon-WILDS \cite{amazon_data, koh2021wilds} and Gender Bias \cite{gender_bias_1, gender_bias_2}, and Table \ref{table:class_prompt} gives the class prompts.
+
+\subsection{Direct Prompting Prompt templates}
+\label{sec:direct_prompting_template}
+\input{appendix/table/direct_prompting_prompts}
+Table \ref{table:direct_prompting_prompts} shows the prompts used for Direct Prompting ChatGPT baseline in Table \ref{tab:text_performance}. For BART-MNLI, we directly use the dataset labels as label input to the model.
+
+% \clearpage
+\subsection{$\SYSNAME$ Experiment Details}
+All $\SYSNAME$ experiments use frozen weights and embeddings from huggingface (\href{https://huggingface.co/docs/transformers/model_doc/align}{ALIGN}, \href{https://huggingface.co/docs/transformers/model_doc/altclip}{AltCLIP}) and \href{https://github.com/mlfoundations/open_clip}{open-clip} (CLIP ViT-B-32 and ViT-L-14, BiomedCLIP), and no training is involved. There is no randomness in the $\SYSNAME$ experiment results reported in the main body of the paper.
+
+\subsection{LFA Experiment Details} \label{sec:lfa_exp_details}
+\input{appendix/table/lfa_exp_details}
+Table \ref{tab:lfa_hyperparams} lists the hyperparameters we tune over for the LFA experiments. We use the SGD optimizer with PyTorch's default momentum, train for a fixed maximum of 300 epochs, and select the model by validation performance.

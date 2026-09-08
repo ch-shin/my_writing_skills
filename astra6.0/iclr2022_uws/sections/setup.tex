@@ -1,0 +1,179 @@
+%!TEX root = ../wshc-uai-draft.tex
+
+
+\section{Problem Formulation and Label Model}
+\label{sec:setup}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/uws_figure_v3.pdf}
+  \caption{Applications enabled by our approach (left) and weak supervision pipeline (right).}
+  \label{fig:uws-framework}
+\end{figure}
+
+We introduce weak supervision and formalize the problem, then describe the universal label model and its special cases. An embedding reduces label model learning to two tractable cases; the resulting pseudolabels are used to train an end model.
+
+\noindent {\bf Background:} 
+WS frameworks are a principled way to integrate weak or noisy information to produce label estimates. These weak sources include small pieces of code expressing heuristic principles, crowdworkers, lookups in external knowledge bases, pretrained models, and many more \citep{karger2011iterative, mintz2009distant, gupta2014improved, Dehghani2017, Ratner18}. Given an unlabeled dataset, users construct a set of \emph{labeling functions} (LFs) based on weak sources and apply them to the data. The estimates produced by each LF are synthesized to produce pseudolabels that can be used to train a downstream model.
+
+\noindent {\bf Problem Formulation:} Let $x_1, x_2, \ldots, x_n$ be a dataset of unlabeled datapoints from $\mathcal{X}$. Associated with these are labels from an arbitrary metric space $\mathcal{Y}$ with metric $d_{\mathcal{Y}}$\footnote{We slightly abuse notation by allowing $d_{\mathcal{Y}}$ to be $d^c$, where $d$ is some base metric and $c$ is an exponent. This permits us to use, for example, the squared Euclidean distance---not itself a metric---without repeatedly writing the exponent $c$.}. In conventional supervised learning, we would have pairs $(x_1, y_1), \ldots, (x_n, y_n)$; however, in WS, we \emph{do not} have access to the labels. Instead, we have estimates of $y$ from $m$ labeling functions (LFs). Each such LF $s : \mathcal{X} \rightarrow \mathcal{Y}$ produces an estimate of the true label $y$ from a datapoint $x$. We write $\lambda^a(i) \in \mathcal{Y}$ for the output of the $a$th labeling function $s^a$ applied to the $i$th sample.
+%
+Our goal is to obtain an estimate of the true label $y_i$ using the LF outputs $\lambda^1(i), \ldots, \lambda^m(i)$. This estimate $\hat{y}$ is used to train a downstream model.
+To produce it, we learn the \emph{label model} $P(\lambda^1, \lambda^2, \ldots, \lambda^m | y)$. The main challenge is that \emph{we never observe samples of $y$}; it is \emph{latent}. 
+
+We can summarize the weak supervision procedure in two steps: 
+\begin{itemize}[leftmargin=*,topsep=0pt,noitemsep]\setlength\itemsep{2pt}
+    \item \textbf{Learning the label model}: use the samples $\lambda^a(i)$ to learn the label model $P(\lambda^1, \lambda^2, \ldots, \lambda^m | y)$, %($1 \leq i \leq n$ and $1 \leq a \leq m$) to learn the label model $P(\lambda^1, \lambda^2, \ldots, \lambda^m | y)$,
+    \item \textbf{Perform inference}: compute $\hat{y}_i$, or $P(y_i | \lambda^1(i), \ldots, \lambda^m(i))$, or a related quantity.
+\end{itemize}
+
+\noindent {\bf Modeling the sources}
+Previous approaches, e.g., \cite{Ratner19}, select a particular parametric choice to model $p(\lambda^1, \ldots, \lambda^m | y)$ that balances two goals: (i) model richness that captures differing LF accuracies and correlations, and (ii) properties that permit efficient learning.
+%
+Our setting demands greater generality. However, we still wish to exploit the properties of exponential family models. The natural choice is
+\begin{align}
+p(\lambda^1, \ldots, \lambda^m | y) = \frac{1}{Z} \exp\big(\underbrace{\sum_{a=1}^m -\theta_a d_{\mathcal{Y}}(\lambda^a, y)}_{\text{Accuracy Potentials}} + \underbrace{\sum_{(a,b) \in E} -\theta_{a,b} d_{\mathcal{Y}}(\lambda^a, \lambda^b)}_{\text{Correlation Potentials}}  \big).
+\label{eq:expmodelnat}
+\end{align}
+Here, the set $E$ encodes correlations corresponding to the graphical representation of the model (Figure~\ref{fig:uws-framework}, right). Source quality is modeled in \eqref{eq:expmodelnat}. If the value of $\theta_a$ is very large, any disagreement between the estimate $\lambda^a$ and $y$ is penalized through the distance $d_{\mathcal{Y}}(\lambda^a, y)$ and so has low probability. If $\theta_a$ is very small, such disagreements will be common; the source is \emph{inaccurate}. 
+
+We also consider a more general version of \eqref{eq:expmodelnat}. We replace $-\theta_a d_{\mathcal{Y}}(\lambda^a, y)$ with a per-source distance $d_{\theta_a}$. For example, for $\mathcal{Y} = \{\pm 1\}^d$, $d_{\theta_a}(\lambda^a, y) = -\theta_a^{T} |\lambda^{a} - y|$, with $\theta_a \in \mathbb{R}^d$, generalizes the Hamming distance. Similarly, for $\mathcal{Y} = \mathbb{R}^d$, we can generalize $-\theta_a \|\lambda^a-y\|^2$ with $d_{\theta_a}(\lambda^a, y) = -(\lambda^a-y)^T \theta_a (\lambda^a-y)$, with $\theta_a \in \mathbb{R}^{d \times d}$ p.d., so that LF errors are not necessarily isotropic. In Appendix \ref{appendix:related-work}, we detail variations and special cases of such models along with relationships to existing  weak supervision work. Below, we give a selection of examples, noting that the last three cannot be tackled with existing methods.
+\begin{itemize}[leftmargin=*,topsep=-1pt,noitemsep]\setlength\itemsep{2pt}
+\item {\bf Binary classification}: $\mathcal{Y} = \{\pm 1\}$, $d_{\mathcal{Y}}$ is the Hamming distance: this yields a shifted Ising model for standard binary classification, as in \cite{fu2020fast}. 
+\item {\bf Sequence learning}:  $\mathcal{Y} = \{\pm 1\}^d$, $d_{\mathcal{Y}}$ is the Hamming distance: this yields an Ising model for sequences, as in \cite{sala2019multiresws} and \cite{Bach20}.
+\item {\bf Ranking}:  $\mathcal{Y} = S_{\rho}$, the permutation group on $\{1, \ldots, \rho\}$, $d_{\mathcal{Y}}$ is the Kendall tau distance. This is a \emph{heterogeneous Mallows model}, where rankings are produced from varying-quality sources. If $m=1$, we obtain a variant of the conventional Mallows model \citep{mallows57God}.
+\item {\bf Regression}: $\mathcal{Y} =  \mathbb{R}$, $d_{\mathcal{Y}}$ is the squared $\ell_2$ distance: it produces sources in $\mathbb{R}^d$ with Gaussian errors.
+\item {\bf Learning on Riemannian manifolds}: $\mathcal{Y} = M$, a Riemannian manifold (e.g., hyperbolic space), $d_{\mathcal{Y}}$ is the Riemannian distance $d_M$ induced by the space's Riemannian metric.
+\end{itemize}
+%Briefly, note that taking $\mathcal{Y} = \mathbb{R}$ 
+
+\noindent {\bf Majority Vote (MV) and its Relatives} 
+ A simplifying approach often used as a baseline in weak supervision is the \emph{majority vote}. Assume that the sources are conditionally independent (i.e. $E$ is empty in \eqref{eq:expmodelnat}) and all accuracies are identical. In this case, there is no need to learn the model \eqref{eq:expmodelnat}; instead, the most ``popular'' label is used. For binary labels, this is the majority label. In the universal setting, a natural generalization is 
+\begin{align}
+    \label{eq:mvdef}
+    \ymv = \argmin_{z \in \mathcal{Y}} \frac{1}{m} \sum\nolimits_{a=1}^m d_{\mathcal{Y}}(\lambda^a, z).
+\end{align}
+Special cases of \eqref{eq:mvdef} have their own name; for $S_{\rho}$, it is the Kemeny rule \citep{Kemeny59}. For $d_M$, the squared Riemannian manifold distance, $\ymv$ is called the \emph{Fr\'{e}chet} or \emph{Karcher mean}.
+
+Majority vote is insufficient when source qualities vary. We must learn the label model. However, generically learning \eqref{eq:expmodelnat} is an ambitious goal. Even cases that specialize \eqref{eq:expmodelnat} in multiple ways have only recently been fully solved, e.g., the permutation case for identical $\theta_a$'s was fully characterized by \cite{Mukherjee16}. To overcome the challenge of generality, we opt for an embedding approach that reduces our problem to two tractable cases.
+
+\begin{table}[]
+\centering
+\footnotesize
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+\bf Problem               & \bf Set          & \bf Distance             & \bf MV Equivalent              & $\text{Im}(g)$ & \bf End Model                        \\ \hline
+Binary Classification & $\{\pm 1\}$  & $\ell_1$              & Majority Vote                         & $\{\pm 1\}$           & Binary Classifier                \\ \hline
+Ranking      & $S_{\rho}$   & Kendall tau           & Kemeny Rule & $\{\pm 1\}^{\binom{\rho}{2}}$         & Learning to Rank \\ \hline
+Regression            & $\mathbb{R}$ & squared-$\ell_2$               & Arithmetic Mean                                  & $\mathbb{R}$          & Linear Regression                \\ \hline
+Riemannian Manifold   & $M$          & Riemannian     & Fr\'{e}chet Mean                          & $\mathbb{R}^d$        & Geodesic Regression              \\  \hline
+Dependency Parsing & $\mathcal{T}$ & $\ell_2$  &  Fr\'{e}chet Mean   & $\mathbb{R}^{d \times d}$ & Parsing Model \\ \hline
+\end{tabular}
+\label{table:setups}
+\caption{A variety of problems enabled by universal WS, with specifications for sets, distances, and models.}
+\end{table}
+
+\noindent {\bf Universality via Embeddings} To handle this generality, we reduce the problem to two metric spaces: the boolean hypercube $\{-1, +1\}^d$ and Euclidean space $\mathbb{R}^d$. To do so, let $g : \mathcal{Y} \rightarrow \{\pm 1\}^d$ (or $g : \mathcal{Y} \rightarrow \mathbb{R}^d$) be an injective \emph{embedding function}. The advantage of this approach is that if $g$ is \emph{isometric}---distance preserving---then probabilities are preserved under $g$. This is because the sufficient statistics are preserved: for example, for $g : \mathcal{Y} \rightarrow \mathbb{R}^d$, $-\theta_a d_{\mathcal{Y}}(\lambda^a, y) = -\theta_a d(g(\lambda^a), g(y)) = -\theta_a \|g(\lambda^a)-g(y) \|^c$
+% \begin{align*}
+% p(\lambda^1, \ldots, \lambda^m | y) &= \frac{1}{Z} \exp\big(\sum_{a=1}^m -\theta_a d_{\mathcal{Y}}(\lambda^a, y)^c + \sum_{(a,b) \in E} -\theta_{a,b} d_{\mathcal{Y}}(\lambda^a, \lambda^b)^c \big) \\
+% &= \frac{1}{Z} \exp\big(\sum_{a=1}^m -\theta_a d(g(\lambda^a), g(y))^c + \sum_{(a,b) \in E} -\theta_{a,b} d(g(\lambda^a), g(\lambda^b))^c \big) \\
+% &= \frac{1}{Z} \exp\big(\sum_{a=1}^m -\theta_a \|g(\lambda^a)-g(y) \|^c + \sum_{(a,b) \in E} -\theta_{a,b} \|g(\lambda^a) - g(\lambda^b)\|^c \big) .
+% \end{align*}
+, so that if $g$ is a bijection, we obtain a multivariate normal for $c=2$. If $g$ is not isometric, there is a rich literature on \emph{low-distortion} embeddings, with Bourgain's theorem as a cornerstone result \citep{Bourgain85}. This can be used to bound the error in recovering the parameters for any label type.
+
+\noindent {\bf End Model} Once we have produced pseudolabels---either by applying generalized majority vote or by learning the label model and performing inference---we can use the labels to train an end model. Table~\ref{table:setups} summarizes examples of problem types, explaining the underlying label set, the metric, the generalization of majority vote, the embedding space $\text{Im}(g)$, and an example of an end model.
+\vspace{-1em}
+%%%%%%%%%%%%%%%%%%%
+
+% \section{Problem Formulation and Label Model}
+% \label{sec:setup}
+% We begin with background on weak supervision frameworks, then give the problem formulation, and then finally describe our choice of universal label model.
+
+% \paragraph{Background} 
+% Weak supervision frameworks are a principled way to integrate weak or noisy information to produce label estimates. These weak sources include small pieces of code expressing heuristic principles, crowdworkers, lookups in external knowledge bases, pretrained models, and many more \citep{karger2011iterative, mintz2009distant, gupta2014improved, Dehghani2017, Ratner18}. Given an unlabeled dataset, users construct a set of \emph{labeling functions} (LFs) based on weak sources and apply them to the datapoints. The noisy estimates produced by each LF are synthesized to produce pseudolabels that can be used to train a downstream model.
+
+% \paragraph{Problem Formulation} Let $x_1, x_2, \ldots, x_n$ be a dataset of unlabeled datapoints from $\mathcal{X}$. Associated with these are labels from a arbitrary space $\mathcal{Y}$. In conventional supervised learning, we would have pairs $(x_1, y_1), \ldots, (x_n, y_n)$
+% %to train a model
+% ; however, in weak supervision, we \emph{do not} have access to these. Instead, we have estimates of $y$ from $m$ labeling functions (LFs). Each such LF $s : \mathcal{X} \rightarrow \mathcal{Y}$ produces an estimate of the true label $y$ from a datapoint $x$. We write $\lambda^a(i)$ for the output of the $a$th labeling function $s^a$ applied to the $i$th sample.
+% %
+% Our goal is to obtain an estimate of the true label $y_i$ using the LF outputs $\lambda^1(i), \ldots, \lambda^m(i)$. This estimate, e.g., the probabilistic pseudolabel $P(y_i | \lambda^1(i), \ldots, \lambda^m(i))$, is used to train a downstream model.
+% %This estimate could be a probabilistic pseudolabel $P(y_i | \lambda^1(i), \ldots, \lambda^m(i))$, or the estimate $\E{y_i | \lambda^1(i), \ldots, \lambda^m(i)}$, or potentially some other quantity to be used to train a downstream model.
+% To produce it, we learn the \emph{label model} $P(\lambda^1, \lambda^2, \ldots, \lambda^m, y)$. The main challenge is that \emph{we never observe samples of $y$}; it is a \emph{latent} variable. 
+
+% We can summarize the weak supervision procedure in two steps: 
+% \begin{itemize}[topsep=0pt,topsep=0pt]
+%     \item \textbf{Learning the label model}: use the samples $\lambda^a(i)$ ($1 \leq i \leq n$ and $1 \leq a \leq m$) to learn the label model $P(\lambda^1, \lambda^2, \ldots, \lambda^m, y)$,
+%     \item \textbf{Perform inference}: compute $P(y_i | \lambda^1(i), \ldots, \lambda^m(i))$ or a related quantity.
+% \end{itemize}
+
+% \paragraph{Modeling the Sources}
+% Previous approaches, e.g., \cite{Ratner19,fu2020fast}, select a particular parametric choice to model $P(\lambda^1, \ldots, \lambda^m, y)$ that balances two desiderata: first, producing a rich family of models that capture differing LF accuracies and potential correlations between then, and (ii) desirable properties that permit efficient learning.
+% %
+% Our setting demands greater generality, since we wish to allow for arbitrary label sets $\mathcal{Y}$. However, we still desire to exploit the useful properties of exponential family models. To enable this, we construct an injective mapping $g : \mathcal{Y} \rightarrow \mathcal{U}^d$, where $\mathcal{U}$ is either $\mathbb{R}$ or $\{\pm1\}$, and then construct an exponential model over the entries in $\mathcal{U}$. In other words, we move the richness needed for universality into $g$, but maintain the simplicity of the exponential model over binary or real values. Our general data model is
+% \begin{align}
+% p(\lambda^1, \ldots, \lambda^m , y) = \frac{1}{Z} \exp\big(\underbrace{\sum_{a=1}^m g(\lambda^a)^T \theta_{a} g(y)}_{\text{Accuracies}} + \underbrace{\sum_{(a,b) \in E} g(\lambda^a)^T \theta_{a,b} g(\lambda^b)}_{\text{Correlations}} + \underbrace{ \sum_i \theta_{y} g(y)_i}_{\text{Class Prior}} \big).
+% \label{eq:expmodel}
+% \end{align}
+% Here, $E$ is a set of correlations (these can be separately learned with structure learning), $Z$ is the partition function, and the $\theta_a, \theta_{a,b}$ parameters are symmetric (and, when $\mathcal{U} = \mathbb{R}$, negative-definite) $d \times d$ matrices . Potentials include \emph{accuracies}, which capture the quality of LFs (i.e., a  large $\theta_i$ encodes a high chance of agreement), \emph{correlations} over LF pairs, and a singleton for the class prior.
+
+% Specific choices of $\mathcal{Y}, \mathcal{U}$, and the map $g$ produce cases of interest; some of these have been tackled, while several are new. These include the following problem types: binary and non-binary classification, learning over sequences, segmentation, learning to rank, regression, and graph learning.
+% \begin{itemize}
+% \item {\bf Binary classification}: $\mathcal{Y} = \mathcal{U} = \{\pm 1\} $ and $g$ is the identity map: this yields the Ising model for standard binary classification, as in \cite{fu2020fast}. Here, $d=1$ and $\theta_{a}$ is a scalar.
+% \item {\bf Non-binary classification}:  $\mathcal{Y} = \{0,1,\ldots, k-1\}$, $\mathcal{U} = \{\pm 1\}$, and $g$ maps non-binary values to binary sequences. This is the categorical classification case \citep{Ratner19}.
+% \item {\bf Sequence learning}:  $\mathcal{Y} = \mathcal{U}^d = \{\pm 1\}^d$, $g$ is identity: this yields an Ising model for sequences, as in \cite{sala2019multiresws} and \cite{Bach20}.
+% \item {\bf Segmentation}:  $\mathcal{Y} = \mathcal{U}^{I \times J \times K \times T} = \{\pm 1\}^{I \times J \times K \times T}$ is used for segmentation of 3-D volumes (the $I,J,K$ dimensions) that evolve over time in \cite{Hooper21}.
+% \item {\bf Learning to rank}:  $\mathcal{Y} = S_{\rho}$, the group of permutations on $\{1, \ldots, \rho\}$. Here, $\mathcal{U} = \{\pm 1\}$, and for $\pi \in S_\rho$, let $g(\pi)$ be a vector of length $\binom{\rho}{2}$. The entries of $g(\pi)$ correspond to pairs $(i,j)$ with $i<j$, and each such entry is $1$ if $i < j$ in $\pi$ and $-1$ otherwise. This yields a \emph{heterogeneous Mallows model}, where rankings are produced from varying-quality sources. If $m=1$, we obtain a variant of the conventional Mallows model \citep{mallows57God}.
+% \item {\bf Regression}: $\mathcal{Y} = \mathcal{U} = \mathbb{R}$ and $g$ is identity. $\theta_{i,Y}$ is a scalar: this is a regression variant.
+% \item {\bf Graph learning}: Let $\mathcal{Y}$ be a collection of unweighted graphs $G=(V,E)$. Let $\mathcal{U} = \{\pm 1\}$ and $g$ to take a graph's adjacency matrix's upper left-corner to a vector in $\{\pm 1\}^{|V|(|V|-1)/2}$.
+% \end{itemize}
+% There are even more possible problem types (e.g., mixed models). Rather than attempting to solve each such problem separately, we seek a universal approach that can handle any of them.
+
+% \paragraph{Limitations} Our assumption, similar to previous works in weak supervision, is that the the true distribution of the LFs and latent label is an exponential family model. While exponential families contain many distributions, they do not contain \emph{all} distributions. While we believe an extension of this model and our approach to mixture models can approximate any distribution as well as desired, as discussed in the appendix, the universal approach tends to be more challenging in this setting.
+
+%%%%%%%%%%%%%%%%%%%%%%
+
+%Note the general principle: our model for the labeling function involves an exponential family that captures \emph{accuracies} (the terms involving $\lambda_i$ and $y$) and potentially correlations (terms including pairs of sources $\lambda_i, \lambda_j$). Beyond this, we need only
+%\newline \newline
+%In the discrete case, when $\mathcal{U}=\{\pm 1\},$ we also define corresponding discrepancy functions $D(\cdot,\cdot): \mathcal{Y}\times \mathcal{Y} \to \mathbb{R}.$ In the case of Ising models, $D(\lambda,Y) = \norm{g(\lambda)- g(Y)}_1$, and in the rankings case, $D(\lambda,Y)$ is the Kendall Tau distance.
+%\subsection{Distribution over Rankings}
+%\textbf{Mallows Model:} The classical Mallows distribution \cite{mallows57God} is a unimodal exponential model over permutations. For some center permutation $\pi^* \in S_k$ and parameter $\theta \in \mathbb{R}$, the distribution is given by
+%\begin{align}
+%P_{\theta, \pi^*}(\pi) = \frac{1}{Z(\theta)} \exp(-\theta d_{\tau}(\pi, \pi^*)),
+%\label{eq:mallows}
+%\end{align}
+%where $Z$ is the partition function and $d_{\tau}$ is the Kendall tau distance. A typical problem is to estimate $\theta$ or $\pi^*$ or both given samples $\pi_1, \pi_2, \ldots, \pi_m$ from $P_{\theta, \pi^*}$. 
+
+%\textbf{Selective Mallows Model:} Above Mallows model is defined for full-rankings. While in practice we often encounter partial(incomplete) rankings and it is not very straightforward to have a probabilistic model over those.(cite some works..). A very recent work  \cite{fotakis21Selective} proposed Selective-Mallows model for partial rankings. In this model a subset $S_{\ell}$ of alternatives is given and then it gives probabilities over permutations of this subset. 
+%\begin{align}
+%	P_{\theta, \pi^*}(\pi_\ell) = \frac{1}{Z(\theta,S_\ell)} \exp(-\theta d_{\tau}(\pi_\ell, \pi^*)),
+%	\label{eq:mallows}
+%\end{align}
+
+%\textbf{Weak Supervision}:
+%   some high level details and cite some recent works.
+
+%\textbf{Problem Statement}:
+%In our setting, weak supervision sources $\lambda_1, \ldots, \lambda_m$ will produce noisy rankings over each datapoint, i.e., $\lambda_i(x_j) = \pi^i_j$. However, each source $\lambda_i$ may have a different accuracy, so that we cannot draw such permutations from the same model as in \eqref{eq:mallows}. Instead, we introduce the following generalized model. 
+%\begin{align}
+%P_{\theta_1, \theta_2, \ldots, \theta_m}&(\pi_1, \pi_2, \ldots, \pi_m | \pi^*) = \nonumber \\
+%& \qquad\frac{1}{Z} \exp \left(-\sum_{i=1}^m \theta_i d(\pi_i , \pi^*) \right),
+%\label{eq:ourmallows}
+%\end{align}
+
+%This model has a simple interpretation. Each draw from $P_{\theta_1, \theta_2, \ldots, \theta_m}(\pi_1, \pi_2, \ldots, \pi_m | \pi^*)$ produces $m$ rankings with differing accuracies depending on the canonical parameters $\theta_1, \ldots, \theta_m$. 
+% we expect to have $m$ rankers, each produce a permutation $\pi$, but we know that they're not all from the same distribution. Instead, we expect them to have different accuracies; these accuracies are encoded in the parameter $\theta$ in \eqref{eq:mallows}. 
+%Specifically, imagine that this parameter is very large; in this case, the accuracy is quite good. If the $\theta$ instead goes to 0, then we get a uniform distribution over permutations, which means that we're completely inaccurate.
+%To model this,One important thing to note---the $\theta_i$ accuracy parameters are not themselves a function of $\pi^*$.
+%We run the model above in the following way, We sample $\pi^* \sim \mathcal{D}$ (for any distribution $\mathcal{D}$ over $S_k$) $n$ times. This provides $m$ estimates of $\pi^*$. Our goal is to learn the sequence of permutation centers $\pi^*_1, \ldots, \pi^*_n$. This will then permit us to obtain an estimate of the most likely classes for each point in our dataset, as desired.
+
+%\paragraph{Properties of the generalization} Our new task subsumes traditional learning in the Mallows model \eqref{eq:mallows} in two ways. While we have $n$ samples from each marginal model with parameter $\theta_i$, these are for different center permutations---so we cannot directly aggregate them. That is, for source $j$, we get to observe $\pi_j^1, \ldots, \pi_j^n$. However, these are sampled from different conditional models $P(\cdot | \pi^*)$, with a different $\pi^*$ for each draw, so we can't aggregate them. If all of our $\pi^*$'s are identical, we would return to the standard setting.
+
+%On the other hand, we observe $m$ views of the same permutation $\pi^*$ for each draw from $\mathcal{D}$. But, unlike in standard Mallows setting, these views do not have identical accuracy. Instead the $\theta$ accuracy parameter is the changing value. However, if $\theta$ is identical (same accuracy) for all $m$ sources, we again return to the standard case.
+
+%\subsection{Continuous Weak Supervision}
+%In this setting, rather than permitting the $\lambda$ sources to output a permutation in $S_k$, we instead introduce a discrete-to-continuous invertible map $g : \{0,1,\ldots, k-1\} \rightarrow \mathbb{R}$ and compose it with the source outputs; with minor abuse of notation we write $\lambda_i : \mathbb{R}^d \rightarrow \mathbb{R}$. This is the regression setting. Our goal is then to estimate $\hat{Y} = \mathbb{E}[Y | \Lambda]$.
+
+%For our theoretical model, we suppose that $Y \in \mathbb{R}$ and that our set of sources $\Lambda = (\lambda_1, \ldots, \lambda_m) \in \mathbb{R}^m$ are drawn as $(\Lambda, Y) \sim \mathcal{N}(0, \Sigma)$. Our goal is to learn a model for $(\Lambda, Y)$; this will permit us to compute the estimates $\hat{Y} = \mathbb{E}[Y | \Lambda]$. Then, we will produce the discrete estimate $g^{-1}(\hat{Y})$. 
+
+%\paragraph{Challenges} In this setting, there are two key questions. The first is how to efficiently estimate the joint distribution $(\Lambda, Y)$; this is a latent Gaussian parameter estimation problem. The second is how to determine a good map $g$. 
+

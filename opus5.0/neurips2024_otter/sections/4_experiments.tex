@@ -1,0 +1,270 @@
+\section{Experiments} \label{sec:experiments}
+Our experiments aim to (1) validate that $\OTTER$ improves zero-shot model performance given accurate label distribution estimates and (2) measure its sensitivity to perturbations. On real datasets (Section \ref{subsec:exp_real}), we confirm that $\SYSNAME$ improves zero-shot classification substantially across a variety of settings. On synthetic data (Section \ref{subsec:synthetic_exp}), we validate our theoretical claims---label shift invariance and sensitivity to perturbation---in a fully controllable setting. We then combine \OTTER \ with label distribution estimation methods in the few-shot learning setting (Section \ref{subsubsec:exp2_fewshot}), report results for H-OTTER, which leverages label hierarchy (Section \ref{subsubsec:exp_hierarchy}), and for \ROTTER, which removes the batched prediction requirement (Section \ref{subsubsec:exp_rotter}). Finally, we apply
+\SYSNAME \ to mitigate LLM selection bias (Section \ref{subsec:exp_selection_bias}). Our code is available at \href{https://github.com/SprocketLab/OTTER}{https://github.com/SprocketLab/OTTER}.
+
+
+\subsection{Real Data Experiments}\label{subsec:exp_real}
+\begin{table*}[t!]
+\setlength\tabcolsep{1.5pt} 
+    \centering
+    \small
+    \begin{tabular}{l|ccc|l|ccc}
+        ~ & Zero-shot & Prior Matching & \SYSNAME & ~ & Zero-shot & Prior Matching & \SYSNAME\\ 
+        \toprule
+        CIFAR10 & 88.3 & 91.3 ($\pm 0.0$) & \hl{91.7} & Oxford-IIIT-Pet & 83.8 & 82.0 ($\pm 0.3$)& \hl{88.8} \\ 
+        CIFAR100 & 63.8 & 64.1 ($\pm 2.7$)& \hl{67.9} & Stanford-Cars & 55.7 & 39.8 ($\pm 2.6$) & \hl{59.7} \\
+        Caltech101 & 79.8 & 59.3 ($\pm 15.4$)& \hl{88.7} & STL10 & 98.0 & 98.4 ($\pm 0.0$) & \hl{98.6} \\ 
+        Caltech256 & 79.8 & 9.5 ($\pm 1.5$)& \hl{87.0} & SUN397 & 47.1 & 6.7 ($\pm 1.6$) & \hl{54.1} \\
+        Country211 & 19.8 & 19.0 ($\pm 0.1$) & \hl{21.1} & CUB & 46.0 & 40.4 ($\pm 0.0$)& \hl{50.4} \\
+        DTD & 39.0 & 42.1 ($\pm 0.1$)& \hl{44.4} & ImageNet & 60.2 & 53.6 ($\pm 0.1$)& \hl{62.9} \\
+        EUROSAT & 32.9 & 41.6 ($\pm 0.8$) & \hl{42.0} & ImageNet-r & 68.9 & 16.7 ($\pm 3.5$) & \hl{72.4}\\
+        Flowers102 & 64.0 & 54.0 ($\pm 14.1$)& \hl{70.8}& ImageNet-Sketch & 39.8 & 36.5 ($\pm 0.4$) & \hl{44.5}\\
+        Food101 & 85.6 & 86.8 ($\pm 3.1$)& \hl{89.9} \\
+        \midrule
+        Amazon review & 74.0 & 58.8 ($\pm 46.4$) & \hl{91.7} & GenderBias & 84.1 & 41.4 ($\pm 39.6)$ & \hl{91.9}\\
+        CivilComments & 48.4 & 57.2 ($\pm 37.7$)& \hl{81.4} & HateXplain & 30.9 & 31.3 ($\pm 3.3$)& \hl{34.3} \\
+        % Average & 61.91 & 49.50 & \hl{66.76}\\
+        \bottomrule
+    \end{tabular}
+    \caption{Accuracy (\%) in zero-shot image classification (ViT-B/16) and text classification (BERT). We use the true label distribution as the label distribution specification. The numbers in parenthesis of Prior Matching represent the standard deviation of 10 different samplings of the validation set. $\SYSNAME$ produces improvements nearly across-the-board, with an average lift 4.9\% in image classification and 15.5\% in text classification, outperforming a powerful baseline, prior matching in almost all cases.}\label{tab:exp1_true_balance_img}
+\end{table*}
+% In real data settings, we show that $\OTTER$ can improve zero-shot classification accuracy. Additionally, we investigate few-shot learning where our method can be combined with label distribution estimation methods
+We hypothesize that model performance improves substantially when the label distribution specification is exact.
+
+\noindent \textbf{Setup and Procedure.} We used 17 image classification datasets and 4 text classification datasets, with CLIP \cite{CLIP_base} for image zero-shot classification and BERT \cite{devlin2018bert} for text. The full list of datasets and experiment details are in Appendix \ref{appsec:experiment_details}.
+
+\noindent \textbf{Baseline.}
+We use Prior Matching (PM) \citep{liusie2023mitigating} as a baseline; it optimizes score weighting parameters to align with the label distribution specification, and is described in Appendix \ref{appsec:algorithm_details}. \emph{Prior Matching is highly sensitive to hyperparameters such as temperature and learning rate}, and the best values vary across datasets. We selected hyperparameters by grid search on a validation set of 10 labeled examples per class. $\SYSNAME$, by contrast, is tuning-free.  %as it employs linear programming and reliably converges to global solutions in most cases.
+
+\noindent \textbf{Results.} Table \ref{tab:exp1_true_balance_img} shows image classification results with CLIP (ViT-B/16) and text classification results with BERT. $\SYSNAME$ \emph{improves average accuracy by 4.8\% on image and 15.5\% on text zero-shot classification}. Prior Matching is competitive when tuned well, but often struggles: hyperparameter tuning fails on class-imbalanced datasets such as Caltech256, SUN397, and ImageNet-r (Appendix \ref{appsec:experiment_details}, Table \ref{tab:data_imbalance}). Its hyperparameter selection appears to require a validation set whose label distribution resembles the target distribution, which is unavailable in zero-shot scenarios. More details and additional experiment results --- including the sensitivity study on the label distribution specification error, computation time, and combination with other prompting methods --- are provided in Appendix \ref{appsec:exp1_exact_prior}.
+
+
+
+% 1. Synthetic experiments (TBD)
+\subsection{Synthetic Experiments}\label{subsec:synthetic_exp}
+
+We hypothesize that $\SYSNAME$ is invariant to label shift under the conditions of Theorem \ref{thm:label_shift_invariance}, and we measure its sensitivity to perturbations of the cost matrix and the label distribution.
+
+\noindent \textbf{Setup and Procedure.} We simulate label shift in logistic regression. Suppose $X|Y=0 \sim \mathcal{N}(-1,1)$ and $X|Y=1 \sim \mathcal{N}(1,1)$. Training data is sampled from a mixture of Gaussians $X_s \sim \nu^s_{0}\mathcal{N}(-1,1)+\nu^s_{1}\mathcal{N}(1,1)$ such that $P_s(Y=0)=\nu^s_0, P_s(Y=1)=\nu^s_1$, $\nu^s_0+\nu^s_1=1$. Similarly, we sample the test data from $X_t \sim \nu^t_{0}\mathcal{N}(-1,1)+\nu^t_{1}\mathcal{N}(1,1)$. We fix the training set label distribution as $\nu^s_0=0.1, \nu^s_1=0.9$ and vary test set label distribution $\nu^t$ to simulate label shift. We train a logistic regression model with 10,000 samples from the source distribution, and test the model with 10,000 samples from the target distribution. A Bayes-optimal classifier in the target distribution is given by $f_{Bayes}(x)=\mathbbm{1}[x\geq \frac{1}{2}(\log \frac{\nu^t_0}{\nu^t_1} +1)$]. The naive classifier is defined as the maximizer of the predicted score. The $\OTTER$  predictions are produced with Algorithm \ref{alg:main}, with the cost matrix $C_{ij}=-\log P_\theta(Y=j|X=x_i)$ and the label distribution specification $\nu^t$, where $P_\theta(Y|X)$ represents the logistic regression model scores. 
+
+We study the effect of perturbing the prediction score matrix and the label distribution specification separately. For perturbed prediction scores, we fix the label distribution to the true one and add noise $\delta \sim \mathcal{N}(0, \sigma^2)$ at varying levels $\sigma$ to $P_\theta(Y=1|X)$. For a perturbed label distribution specification, we fix the prediction scores to the true scores and add noise $\epsilon$: $\hat{\nu}=\nu^t+(\epsilon, -\epsilon)$. We then compare the resulting perturbed solutions with the ground-truth solution.
+
+\begin{figure*}[!t]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+\includegraphics[width=\linewidth]{figures/LS_cost.png}
+    \caption{Prediction accuracy changes with perturbed confidence score.}
+    \label{fig:sub1}
+  \end{subfigure}%
+  \hspace{3mm}
+  \begin{subfigure}[b]{0.48\linewidth}
+\includegraphics[width=\linewidth]{figures/LS_class.png}
+    \caption{Prediction accuracy changes with perturbed label distribution.}
+  \end{subfigure}
+  \caption{Synthetic experiment results. X-axis represents total variation distance between the source and the target distribution, describing label shift severity. Y-axis represents prediction accuracy. Curves represent different methods and noise levels. Our approaches dramatically outperform the baseline at higher mismatch levels.}  
+  \label{fig:synthetic}
+\end{figure*}
+
+
+\noindent \textbf{Results.} Figure \ref{fig:synthetic} shows how accuracy changes with label shift under perturbed prediction scores and under a perturbed label distribution specification. The naive classifier degrades as the total variation distance between source and target distributions grows, confirming its sensitivity to label shift. Without perturbation, \emph{$\SYSNAME$ is unaffected by label distribution shift}, which validates the invariance result of Section \ref{sec:theoretical_results}.
+
+Under confidence perturbation, the accuracy of both the naive classifier and OTTER falls as the perturbation level rises. We omit the naive classifier's curves for different noise levels, since zero-mean noise barely changes its accuracy. OTTER outperforms the naive method whenever label shift is significant. The same holds for label distribution perturbation: $\SYSNAME$'s accuracy degrades as the noise level $\epsilon$ increases, but remains better when label shift is severe.
+
+These results indicate that using prediction scores directly leads to inaccurate zero-shot predictions under label shift, while $\SYSNAME$ is robust to label shift in the absence of perturbations. Perturbing either the predicted scores or the label distribution specification degrades accuracy, as expected, but $\SYSNAME$ still beats the naive baseline.
+
+
+\begin{table}[!t]\small
+\setlength\tabcolsep{1.5pt} 
+    \centering
+    \begin{tabular}{c|ccc|ccc}
+        Dataset & ZS & ZS BBSE+PM & ZS BBSE+OT & LP & LP BBSE+PM & LP BBSE+OT \\
+        \toprule
+        CIFAR10 & 88.3 & 72.7 & 87.5 & \ohl{90.2} & 89.8 & 90.0 \\ 
+        CIFAR100 & \ohl{63.8} & 3.2 & 59.1 & 58.3 & 24.4 & 60.5 \\
+        Caltech101 & 79.8 & 32.5 & 80.7 & \ohl{91.5} & 87.5 & 91.4 \\
+        Caltech256 & 79.8 & 6.0 & 80.3 & 84.5 & 58.4 & \hl{85.4} \\
+        Country211 & \ohl{19.8} & 1.5 & 15.9 & 12.4 & 9.2 & 13.2 \\
+        DTD & 39.0 & 3.2 & 31.2 & 58.6 & 49.0 & \hl{59.3} \\ 
+        EUROSAT & 32.9 & 19.2 & 34.0 & 74.6 & 71.6 & \hl{75.9} \\
+        Flowers102 & 64.0 & 40.3 & 60.8 & 89.0 & 87.8 & \hl{90.2} \\ 
+        Food101 & \ohl{85.6} & 15.3 & 82.3 & 79.1 & 60.6 & 79.8 \\
+        Oxford-IIIT-Pet & \ohl{83.8} & 43.3 & 71.4 & 75.7 & 72.0 & 75.6 \\
+        Stanford-Cars & 55.7 & 2.3 & 51.7 & 64.5 & 65.4 & \hl{66.3} \\ 
+        STL10 & \ohl{98.0} & 97.4 & 96.9 & 97.7 & 97.5 & 97.6 \\ 
+        SUN397 & \ohl{47.1} & 6.9 & 25.6 & 0.2 & 0.2 & 0.2 \\ 
+        cub & 46.0 & 3.3 & 45.5 & 72.2 & 63.3 & \hl{75.6} \\ ImageNet & \ohl{60.2} & 0.8 & 57.7 & 56.8 & 53.6 & 59.8 \\
+        ImageNet-r & \ohl{68.9} & 1.7 & 63.3 & 54.9 & 47.6 & 57.1 \\
+        ImageNet-Sketch & 39.8 & 0.8 & 40.4 & 43.4 & 37.9 & \hl{48.3} \\
+        \midrule
+        Amazon & 74.0 & 47.9 & \hl{89.1} & 71.3 & 66.9 & 71.3 \\
+        CivilComments & 48.3 & \ghl{69.1} & 55.8 & 53.8 & 45.5 & 53.8 \\
+        Gender & 84.0 & 57.0 & \hl{87.8} & 78.0 & 71.2 & 78.5 \\
+        HateXplain & 30.4 & 34.4 & \hl{35.2} & 32.8 & 32.7 & 32.3 \\ \bottomrule
+    \end{tabular}
+    \caption{Accuracy (\%) with $\SYSNAME$ combined with class balance estimation. ZS BBSE denotes BBSE label distribution estimation based on zero-shot prediction scores, and LP BBSE denotes BBSE label distribution estimation based on linear probing prediction scores. We report the mean of 10 different random samplings of the validation set. $\SYSNAME$ produces moderate improvements when comined with linear probing in image classification tasks. In text classification tasks, $\SYSNAME$ significantly improves accuracy, up to 15.1\%, even with noisy label distribution estimation.} \label{tab:exp2_fewshot_full}
+\end{table}
+
+
+\begin{wrapfigure}{L}{0.60\textwidth}
+\begin{minipage}{\linewidth}
+\centering
+\begin{subfigure}{0.46\linewidth}
+\includegraphics[width=\linewidth]{figures/num_samples_CIFAR100_main.pdf}
+% \vspace{-2em}
+    % \caption{$TV(P_t(Y), \hat{P}_t(Y))$}
+    \caption{BBSE estimation error}
+    \label{fig:sub1}
+  \end{subfigure}%
+  \begin{subfigure}[b]{0.46\linewidth}
+\includegraphics[width=\linewidth]{figures/num_samples_LPvsOTTER_CIFAR100_main.pdf}
+% \vspace{-2em}
+    \caption{Accuracy}
+  \end{subfigure}
+  % \vspace{-2em}
+  \captionof{figure}{Ablation on the number of samples in few-shot learning. In (a), We can observe that BBSE estimation get more precise as the number of samples increases. Following this, OTTER gets better accuracy in (b). Additionally, OTTER consistently improves linear probing when combined. }\label{fig:num_sample_ablation_main}
+  %We can observe that BBSE estimation get more precise as the number of samples increases, and OTTER gets better accuracy, enhancing linear probing as well.}
+  \vspace{-5mm}
+\end{minipage}\hfill
+\end{wrapfigure}
+
+\subsection{Few-shot adaptation with label distribution estimation}\label{subsubsec:exp2_fewshot} 
+We expect $\OTTER$ to be usable in few-shot learning when combined with label distribution estimation methods: it should improve zero-shot classification when the estimation error is small enough, and should also improve linear probing, a standard few-shot approach.
+
+
+\noindent \textbf{Setup and Procedure.} We use the same datasets as the previous experiment in a 10-shot setting: 10 labeled samples per class. The labeled samples have a uniform label distribution, while the target label distribution \emph{may not be uniform}, so label distribution estimation methods from label shift adaptation are needed \cite{lipton2018detectingbbse,azizzadenesheli2019regularizedrlls,garg2020unifiedmlls}. We estimate the target label distribution with Black Box Shift Estimation (BBSE) \cite{lipton2018detectingbbse}, which estimates the target balance from a confusion matrix under the label shift assumption; see Appendix \ref{appsec:algorithm_details}.
+
+% \noindent \textbf{Expected Results.} We expect $\OTTER$ can improve zero-shot classification if the label distribution estimation error is sufficiently small. Also, we expect $\OTTER$ can improve linear probing, which is one of standard approaches for few-shot learning.
+
+\noindent \textbf{Results.} Table \ref{tab:exp2_fewshot_full} shows image and text zero-shot classification results with BBSE label distribution estimation and linear probing. On images, $\SYSNAME$ yields a mild improvement over linear probing even with estimation error, and Figure \ref{fig:num_sample_ablation_main} shows this improvement is consistent across the number of samples used for linear probing.
+On text, $\OTTER$ improves zero-shot classification when the number of classes is small ($K=2$ or $3$). Variance is relatively high due to the small sample size (20--30), but average accuracy improves substantially over zero-shot classification. More detailed analysis regarding label distribution estimation error and the number of samples is provided in Appendix \ref{appsec:exp2_fewshot}.
+
+
+% \begin{wrapfigure}{L}{0.6\textwidth}
+% \begin{minipage}[t]{\linewidth}
+% \centering
+% \begin{subfigure}[b]{0.46\linewidth}
+% \includegraphics[width=\linewidth]{figures/num_samples_CIFAR100_main.pdf}
+% % \vspace{-2em}
+%     % \caption{$TV(P_t(Y), \hat{P}_t(Y))$}
+%     \caption{BBSE estimation error}
+%     \label{fig:sub1}
+%   \end{subfigure}%
+%   \begin{subfigure}[b]{0.46\linewidth}
+% \includegraphics[width=\linewidth]{figures/num_samples_LPvsOTTER_CIFAR100_main.pdf}
+% % \vspace{-2em}
+%     \caption{Accuracy}
+%   \end{subfigure}
+%   % \vspace{-2em}
+%   \captionof{figure}{Ablation on the number of samples in few-shot learning. In (a), We can observe that BBSE estimation get more precise as the number of samples increases. Following this, OTTER gets better accuracy in (b). Additionally, OTTER consistently improves linear probing when combined. }\label{fig:num_sample_ablation_main}
+%   %We can observe that BBSE estimation get more precise as the number of samples increases, and OTTER gets better accuracy, enhancing linear probing as well.}
+% \end{minipage}\hfill
+% \end{wrapfigure}
+% \begin{minipage}[b]{0.4\linewidth}
+%     \small
+%     \begin{tabular}{lccc}
+%         ~ & \SYSNAME & H-\SYSNAME \\ 
+%         \toprule
+%         RN50 & 38.5 ($\pm 4.9$) & \rhl{43.6 ($\pm 3.1$)} \\
+%         RN101 &  39.9 ($\pm 6.9$) & \rhl{44.8 ($\pm 5.1$)} \\
+%         ViT-B/32 &  59.0 ($\pm 3.1$) & \rhl{59.3 ($\pm 2.9$)} \\
+%         ViT-B/16 &  54.6 ($\pm 8.3$) & \rhl{58.2 ($\pm 3.6$)} \\
+%         ViT-L/14 &  \hl{71.3 ($\pm 3.9$)} & 69.4 ($\pm 5.2$) \\
+%         % \midrule
+%         % Average & 52.7 & \hl{55.1} \\
+%         \bottomrule
+%     \end{tabular}
+%     \caption{Accuracy (\%) with hierarchical $\SYSNAME$ (H-$\SYSNAME$). (H-$\SYSNAME$) yields additional improvements over $\SYSNAME$, up to 5.1\%, using the hierarchy information of labels.}\label{tab:exp3_hotter}
+% \end{minipage}
+% \end{table}
+
+
+\begin{wraptable}{L}{0.45\textwidth}
+\begin{minipage}{\linewidth}
+    \small
+    \begin{tabular}{lccc}
+        ~ & \SYSNAME & H-\SYSNAME \\ 
+        \toprule
+        RN50 & 38.5 ($\pm 4.9$) & \rhl{43.6 ($\pm 3.1$)} \\
+        RN101 &  39.9 ($\pm 6.9$) & \rhl{44.8 ($\pm 5.1$)} \\
+        ViT-B/32 &  59.0 ($\pm 3.1$) & \rhl{59.3 ($\pm 2.9$)} \\
+        ViT-B/16 &  54.6 ($\pm 8.3$) & \rhl{58.2 ($\pm 3.6$)} \\
+        ViT-L/14 &  \hl{71.3 ($\pm 3.9$)} & 69.4 ($\pm 5.2$) \\
+        % \midrule
+        % Average & 52.7 & \hl{55.1} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Accuracy (\%) with hierarchical $\SYSNAME$ (H-$\SYSNAME$). (H-$\SYSNAME$) yields additional improvements over $\SYSNAME$, up to 5.1\%, using the hierarchy information of labels.}\label{tab:exp3_hotter}
+\end{minipage}
+\vspace{-5mm}
+\end{wraptable}
+
+\subsection{Zero-shot prediction improvement with class hierarchy}\label{subsubsec:exp_hierarchy} 
+We hypothesize that class hierarchy information improves few-shot label distribution estimation and thus zero-shot predictions.
+
+% adaptation scenario for the following reasons. First, in theory, BBSE is expected to be more accurate with the smaller number of classes, thus superlevel label distribution estimation is expected to be more accurate . Secondly, superclass have more samples by aggregating their respective sublevel class samples.
+
+\noindent \textbf{Setup and Procedure.}
+We use a subset of CIFAR100 with the WordNet hierarchy, taking `fish' and `tree' as superclasses with 5 subclasses each, and assume access to 10 labeled samples per subclass. We first apply $\SYSNAME$ with the superlevel label distribution estimate to produce superlevel pseudolabels on the test set, then use those to estimate the sublevel label distribution and apply $\SYSNAME$ again.
+
+\noindent \textbf{Results.}
+Table \ref{tab:exp3_hotter} presents the results. As expected, accuracy improves over plain $\SYSNAME$, with the largest gains for RN50, RN101, and ViT-B/16, which we attribute to the reduced label distribution estimation error. Further details are provided in Appendix \ref{appsec:exp_hierarch}.
+
+
+\subsection{Effectiveness of \ROTTER}\label{subsubsec:exp_rotter}
+We show empirically that \ROTTER \ performs comparably to \OTTER.
+
+\paragraph{Setup and Procedure.} We use the setup of Section \ref{subsec:exp_real}. \ROTTER \ learns reweighting parameters on a validation set using $y_{\OTTER}$; the validation set need not be labeled, since $y_{\OTTER}$ serves as pseudolabels.
+
+\paragraph{Results.} \ROTTER \ is suboptimal relative to $\OTTER$ because of generalization error, but it still corrects the label distribution and improves accuracy over zero-shot predictions. We also provide synthetic experiments for \ROTTER \ in Appendix \ref{appsubsec:rotter_synthetic}.
+
+\begin{table}[!t]
+    \setlength\tabcolsep{1.5pt} 
+    \centering
+    \small
+    \begin{tabular}{l|ccc|l|ccc}
+        &Zero-shot &OTTER &R-OTTER & &Zero-shot &OTTER &R-OTTER \\\midrule
+        CIFAR10 &88.3 &91.7 &88.4 &Oxford-IIIT-Pet &83.8 &88.8 &85.7 \\
+        CIFAR100 &63.8 &67.9 &65.3 &Stanford-Cars &55.7 &59.7 &51.0 \\
+        Caltech101 &79.8 &88.7 &88.2 &STL10 &98.0 &98.6 &98.1 \\
+        Caltech256 &79.8 &87.0 &79.6 &SUN397 &47.1 &54.1 &46.6 \\
+        Country211 &19.8 &21.1 &19.5 &CUB &46.0 &50.4 &44.4 \\
+        DTD &39.0 &44.4 &44.0 &ImageNet &60.2 &62.9 &59.8 \\
+        EUROSAT &32.9 &42.0 &39.3 &ImageNet-r &68.8 &72.4 &68.5 \\
+        Flowers102 &64.0 &70.8 &69.7 &ImageNet-Sketch &39.8 &44.5 &39.3 \\
+        Food101 &85.6 &89.9 &88.5 & & & & \\
+        \bottomrule
+    \end{tabular}
+    \caption{Accuracy (\%) of naive zero-shot, \OTTER, and \ROTTER \ in zero-shot image classification (ViT-B/16)}\label{tab:exp6_rotter}    
+    \vspace{-3mm}
+\end{table}
+
+
+\subsection{Mitigating selection bias in LLM multiple-choice questions}\label{subsec:exp_selection_bias}
+Selection bias is the tendency of LLMs to favor certain prefix tokens in multiple-choice questions \citep{zheng2023selectionbias1,dalvidiscovering,choi2024selectionbias2,wei2024selectionbias3}. We show that \SYSNAME\ mitigates it by randomly shuffling the options and enforcing a uniform class balance.
+
+\paragraph{Setup and Procedure.} We follow the setup of \citet{zheng2023selectionbias1} on the MMLU \citep{hendrycks2020mmlu}, ARC-Challenge \citep{clark2018arcchallenge}, and CommonsenseQA (CSQA) \citep{talmor2019csqa} datasets. We test llama-2(-chat)-7/13B \citep{touvron2023llama} and vicuna-v1.3-7/13B \citep{vicuna2023}, treating the probabilities of each option token (A/B/C/D) as prediction probabilities, and apply \SYSNAME\ under a uniform distribution assumption. We use 0-shot predictions and report accuracy and the standard deviation of recalls (RStd).
+
+\paragraph{Results.}
+
+\begin{table}[!t]\centering
+\scriptsize
+\begin{tabular}{l|rr|rr|rr|rr|rr|rr}\toprule
+&\multicolumn{4}{c}{\textbf{ARC-Challenge}} &\multicolumn{4}{c}{\textbf{CommonsenseQA (CSQA)}} &\multicolumn{4}{c}{\textbf{MMLU }} \\\midrule
+&\multicolumn{2}{c}{Naive} &\multicolumn{2}{c}{OTTER} &\multicolumn{2}{c}{Naive} &\multicolumn{2}{c}{OTTER} &\multicolumn{2}{c}{Naive} &\multicolumn{2}{c}{OTTER} \\
+\textbf{Model} &Acc.$(\uparrow)$ &RStd $(\downarrow)$&Acc. &RStd &Acc. &RStd &Acc. &RStd &Acc. &RStd &Acc. &RStd \\
+\midrule
+Llama-2-7b &36.0 &27.4 &\textbf{45.5} & \textbf{1.7} &31.9 &28.4 & \textbf{42.7} & \textbf{3.8} & 36.1 & 22.5 & \textbf{40.0} & \textbf{0.9} \\
+Llama-2-13b & \textbf{62.9} &6.0 &62.8 & \textbf{1.5} &57.0 &10.2 &\textbf{58.1} & \textbf{2.0} &51.1 &6.9 & \textbf{51.8} & \textbf{1.3} \\
+\cdashline{1-13}
+Llama-2-7b-chat &56.5 &12.4 & \textbf{57.4} & \textbf{1.3} &56.5 &15.2 & \textbf{60.4} & \textbf{3.5} &45.9 &13.1 & \textbf{46.6} &	\textbf{0.5}\\
+Llama-2-13b-chat &64.4 &13.7 & \textbf{66.2} & \textbf{2.5} &64.0 &9.8 &\textbf{66.4} & \textbf{1.8} &52.3 &13.9 & \textbf{53.8} & \textbf{1.0} \\
+\cdashline{1-13}
+vicuna-7b &53.5 &8.6 & \textbf{54.1} & \textbf{2.3} &56.9 &8.3 & \textbf{57.6} & \textbf{1.0} &46.6 &5.8 & \textbf{46.9} & \textbf{0.3} \\
+vicuna-13b &62.9 &8.3 & \textbf{63.3} & \textbf{2.4} &63.4 &12.9 & \textbf{64.5} & \textbf{3.1} &50.5 &9.9 & \textbf{50.7} & \textbf{1.1} \\
+\bottomrule
+\end{tabular}
+\caption{Mitigation of selection bias via \SYSNAME.}\label{tab:selection_bias}
+\vspace{-5mm}
+\end{table}
+
+Table \ref{tab:selection_bias} presents the results. OTTER substantially reduces selection bias, improving accuracy by up to 10.6\% and lowering RStd by as much as 25.7\%.

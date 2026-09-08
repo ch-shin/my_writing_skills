@@ -1,0 +1,56 @@
+\section{Background and Related Work} \label{sec:setup}
+%
+We give background on weak supervision and on fairness in machine learning, then present our setup and problem statement.
+
+\paragraph{Weak Supervision} 
+Weak supervision frameworks build labeled training sets \emph{with no access to ground truth labels}.
+%
+Instead, they exploit multiple sources that provide noisy estimates of the label.
+%
+These sources include heuristic rules, knowledge base lookups, pretrained models, and more \cite{karger2011iterative, mintz2009distant, gupta2014improved, Dehghani2017, Ratner18}.
+%
+Because sources have different and unknown accuracies and dependencies, their outputs must be modeled to produce a combination that can serve as a high-quality pseudolabel.
+
+Concretely, there is a dataset $\{(x_1, y_1), \ldots, (x_n, y_n)\}$ with unobserved true label $y_i \in\{-1, +1\}$.
+%
+We can access the outputs of $m$ sources (labeling functions) $\lambda^{1}, \lambda^{2}, \ldots, \lambda^{m}: \mathcal{X} \rightarrow \{-1, +1\}$.
+%
+These outputs are modeled via a generative model called the \emph{label model}, $p_{\theta}(\lambda^1, \ldots, \lambda^m, y)$. The goal is to estimate the parameters $\theta$ of this model, without accessing the latent $y$, and to produce a pseudolabel estimate $p_{\hat{\theta}}(y|\lambda^1, \ldots, \lambda^m)$.
+%
+For more background, see \cite{zhang2022survey}.
+% 
+\paragraph{Machine Learning and Fairness}
+%
+%{\color{red}FS: add PU learning and fairness paper, add Kristys generative models paper }
+Fairness in machine learning is a large and active field that seeks to understand and mitigate biases.
+%
+We introduce the notions that will be useful in the weak supervision setting, starting with fairness metrics.
+%
+Two popular choices are demographic parity \cite{dwork2012fairness} and equal opportunity \cite{hardt2016equality}.
+%
+Demographic parity asks that individuals of different groups receive equal treatment, i.e., if $A$ is the group attribute,
+$P(\hat{Y}=1|A=1)=P(\hat{Y}=1|A=0)$.
+%
+Equal opportunity requires that predictive error be equal across groups, i.e., 
+$P(\hat{Y}=1|Y=1, A=1)=P(\hat{Y}=1|Y=1, A=0)$.
+%
+Many works study, measure, and seek to improve fairness in different machine learning settings using these metrics.
+%
+These works typically assume that the underlying dataset differs across groups in a way that leads a trained model to violate, say, equal opportunity.
+%
+We instead focus on the additional violations of fairness induced by weak supervision pipelines, which can create substantial unfairness even when the true dataset is perfectly fair.
+%
+In the same spirit, \cite{Wu22PU} considers fairness in positive-and-unlabeled (PU) settings, where true labels are available, but only for one class, while other points are unlabeled. Another related line of research is fairness under noisy labels \cite{wang2021fair, konstantinov2022fairness, wei2023fairness, zhang2023fair}. These works consider the noise rate of labels in fair learning, enhancing the robustness of fair learning methods.
+\emph{A crucial difference between such works and ours: in weak supervision, we have multiple sources of noisy labels---and we can exploit these to directly improve dataset fairness.}
+
+\paragraph{Counterfactual Fairness}
+%
+The notion of fairness we use is most closely related to \emph{counterfactual fairness}.
+%
+\cite{kusner2017counterfactual} introduced this notion, which requires that changing the sensitive attribute $A$, while holding fixed the variables not causally dependent on $A$, leaves the outcome unchanged.
+%
+It presumes a causal structure behind the ML task, but connects to our work in that our method removes the causal effect of $A$ through particular transformations.
+%
+A more recent line of work bypasses the need for causal structures and tackles counterfactual fairness directly through optimal transport \cite{gordaliza2019obtaining, black2020fliptest, silvia2020general, si2021testing, buyl2022optimal}, detecting or mitigating unfairness by mapping one group onto another.
+%
+We build on these tools to improve fairness while avoiding the accuracy-fairness tradeoff common to most settings.

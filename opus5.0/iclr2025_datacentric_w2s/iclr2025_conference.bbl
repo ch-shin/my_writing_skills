@@ -1,0 +1,448 @@
+\begin{thebibliography}{65}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2022)Agarwal, D'souza, and
+  Hooker]{agarwal2022estimating_diffeval1}
+Chirag Agarwal, Daniel D'souza, and Sara Hooker.
+\newblock Estimating example difficulty using variance of gradients.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pp.\  10368--10378, 2022.
+
+\bibitem[Amini et~al.(2023)Amini, Feofanov, Pauletto, Hadjadj, Devijver, and
+  Maximov]{amini2023selftraining}
+Massih-Reza Amini, Vasilii Feofanov, Loic Pauletto, Lies Hadjadj, Emilie
+  Devijver, and Yury Maximov.
+\newblock Self-training: A survey, 2023.
+
+\bibitem[Ankner et~al.(2024)Ankner, Blakeney, Sreenivasan, Marion, Leavitt, and
+  Paul]{ankner2024perplexed}
+Zachary Ankner, Cody Blakeney, Kartik Sreenivasan, Max Marion, Matthew~L
+  Leavitt, and Mansheej Paul.
+\newblock Perplexed by perplexity: Perplexity-based data pruning with small
+  reference models.
+\newblock \emph{arXiv preprint arXiv:2405.20541}, 2024.
+
+\bibitem[Arazo et~al.(2020)Arazo, Ortego, Albert, O’Connor, and
+  McGuinness]{arazo2020pseudo}
+Eric Arazo, Diego Ortego, Paul Albert, Noel~E O’Connor, and Kevin McGuinness.
+\newblock Pseudo-labeling and confirmation bias in deep semi-supervised
+  learning.
+\newblock In \emph{2020 International joint conference on neural networks
+  (IJCNN)}, pp.\  1--8. IEEE, 2020.
+
+\bibitem[Auer(2002)]{auer2002ucb}
+P~Auer.
+\newblock Finite-time analysis of the multiarmed bandit problem, 2002.
+
+\bibitem[Baldock et~al.(2021)Baldock, Maennel, and
+  Neyshabur]{baldock2021deep_diffeval2}
+Robert Baldock, Hartmut Maennel, and Behnam Neyshabur.
+\newblock Deep learning through the lens of example difficulty.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  34:\penalty0 10876--10889, 2021.
+
+\bibitem[Ben~Zhou \& Roth(2019)Ben~Zhou and Roth]{ZKNR19mctaco}
+Qiang~Ning Ben~Zhou, Daniel~Khashabi and Dan Roth.
+\newblock “going on a vacation” takes longer than “going for a walk”: A
+  study of temporal commonsense understanding.
+\newblock In \emph{EMNLP}, 2019.
+
+\bibitem[Blum \& Mitchell(1998)Blum and Mitchell]{Blum98}
+Avrim Blum and Tom Mitchell.
+\newblock Combining labeled and unlabeled data with co-training.
+\newblock In \emph{Proceedings of the Eleventh Annual Conference on
+  Computational Learning Theory}, 1998.
+
+\bibitem[Burns et~al.(2023)Burns, Izmailov, Kirchner, Baker, Gao,
+  Aschenbrenner, Chen, Ecoffet, Joglekar, Leike, et~al.]{burns2023weak}
+Collin Burns, Pavel Izmailov, Jan~Hendrik Kirchner, Bowen Baker, Leo Gao,
+  Leopold Aschenbrenner, Yining Chen, Adrien Ecoffet, Manas Joglekar, Jan
+  Leike, et~al.
+\newblock Weak-to-strong generalization: Eliciting strong capabilities with
+  weak supervision.
+\newblock \emph{arXiv preprint arXiv:2312.09390}, 2023.
+
+\bibitem[Campi \& Garatti(2023)Campi and Garatti]{campi2023compression}
+Marco~C Campi and Simone Garatti.
+\newblock Compression, generalization and learning.
+\newblock \emph{Journal of Machine Learning Research}, 24\penalty0
+  (339):\penalty0 1--74, 2023.
+
+\bibitem[Charikar et~al.(2024)Charikar, Pabbaraju, and
+  Shiragur]{charikar2024quantifyingw2s}
+Moses Charikar, Chirag Pabbaraju, and Kirankumar Shiragur.
+\newblock Quantifying the gain in weak-to-strong generalization.
+\newblock \emph{arXiv preprint arXiv:2405.15116}, 2024.
+
+\bibitem[Chen \& Guestrin(2016)Chen and Guestrin]{chen2016xgboost}
+Tianqi Chen and Carlos Guestrin.
+\newblock Xgboost: A scalable tree boosting system.
+\newblock In \emph{Proceedings of the 22nd acm sigkdd international conference
+  on knowledge discovery and data mining}, pp.\  785--794, 2016.
+
+\bibitem[Clark et~al.(2019)Clark, Lee, Chang, Kwiatkowski, Collins, and
+  Toutanova]{clark2019boolq}
+Christopher Clark, Kenton Lee, Ming-Wei Chang, Tom Kwiatkowski, Michael
+  Collins, and Kristina Toutanova.
+\newblock Boolq: Exploring the surprising difficulty of natural yes/no
+  questions.
+\newblock In \emph{Proceedings of the 2019 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies, Volume 1 (Long and Short Papers)}, pp.\  2924--2936, 2019.
+
+\bibitem[Dasgupta et~al.(2005)Dasgupta, Kalai, and
+  Monteleoni]{dasgupta2005analysis}
+Sanjoy Dasgupta, Adam~Tauman Kalai, and Claire Monteleoni.
+\newblock Analysis of perceptron-based active learning.
+\newblock In \emph{International conference on computational learning theory},
+  pp.\  249--263. Springer, 2005.
+
+\bibitem[El-Yaniv \& Wiener(2010)El-Yaniv and Wiener]{Yaniv2010Selective}
+Ran El-Yaniv and Yair Wiener.
+\newblock On the foundations of noise-free selective classification.
+\newblock \emph{JMLR}, 11:\penalty0 1605–1641, aug 2010.
+\newblock ISSN 1532-4435.
+
+\bibitem[EleutherAI(2021)]{eleutherai_weak_to_strong}
+EleutherAI.
+\newblock Weak to strong generalization: Some theoretical perspectives.
+\newblock \url{https://blog.eleuther.ai/weak-to-strong/}, 2021.
+\newblock Accessed: 2024-09-26.
+
+\bibitem[Fu et~al.(2020)Fu, Chen, Sala, Hooper, Fatahalian, and
+  R\'e]{fu2020fast}
+Daniel~Y. Fu, Mayee~F. Chen, Frederic Sala, Sarah~M. Hooper, Kayvon Fatahalian,
+  and Christopher R\'e.
+\newblock Fast and three-rious: Speeding up weak supervision with triplet
+  methods.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning (ICML 2020)}, 2020.
+
+\bibitem[Ganguli et~al.(2022)Ganguli, Lovitt, Kernion, Askell, Bai, Kadavath,
+  Mann, Perez, Schiefer, Ndousse, et~al.]{ganguli2022anthropichh}
+Deep Ganguli, Liane Lovitt, Jackson Kernion, Amanda Askell, Yuntao Bai, Saurav
+  Kadavath, Ben Mann, Ethan Perez, Nicholas Schiefer, Kamal Ndousse, et~al.
+\newblock Red teaming language models to reduce harms: Methods, scaling
+  behaviors, and lessons learned.
+\newblock \emph{arXiv preprint arXiv:2209.07858}, 2022.
+
+\bibitem[Geifman \& El-Yaniv(2017)Geifman and El-Yaniv]{Yaniv2017Selective}
+Yonatan Geifman and Ran El-Yaniv.
+\newblock Selective classification for deep neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+
+\bibitem[Ghorbani \& Zou(2019)Ghorbani and Zou]{ghorbani2019data}
+Amirata Ghorbani and James Zou.
+\newblock Data shapley: Equitable valuation of data for machine learning.
+\newblock In \emph{International conference on machine learning}, pp.\
+  2242--2251. PMLR, 2019.
+
+\bibitem[Hanneke(2014)]{Hanneke2014Book}
+Steve Hanneke.
+\newblock Theory of disagreement-based active learning.
+\newblock \emph{Found. Trends Mach. Learn.}, 7\penalty0 (2–3):\penalty0
+  131–309, jun 2014.
+\newblock ISSN 1935-8237.
+
+\bibitem[Huang et~al.(2019)Huang, Le~Bras, Bhagavatula, and
+  Choi]{huang2019cosmos}
+Lifu Huang, Ronan Le~Bras, Chandra Bhagavatula, and Yejin Choi.
+\newblock Cosmos qa: Machine reading comprehension with contextual commonsense
+  reasoning.
+\newblock In \emph{Proceedings of the 2019 Conference on Empirical Methods in
+  Natural Language Processing and the 9th International Joint Conference on
+  Natural Language Processing (EMNLP-IJCNLP)}, pp.\  2391--2401, 2019.
+
+\bibitem[Karr et~al.(2006)Karr, Sanil, and Banks]{karr2006data}
+Alan~F Karr, Ashish~P Sanil, and David~L Banks.
+\newblock Data quality: A statistical perspective.
+\newblock \emph{Statistical Methodology}, 3\penalty0 (2):\penalty0 137--173,
+  2006.
+
+\bibitem[Khashabi et~al.(2018)Khashabi, Chaturvedi, Roth, Upadhyay, and
+  Roth]{khashabi2018multirc}
+Daniel Khashabi, Snigdha Chaturvedi, Michael Roth, Shyam Upadhyay, and Dan
+  Roth.
+\newblock Looking beyond the surface: A challenge set for reading comprehension
+  over multiple sentences.
+\newblock In \emph{Proceedings of the 2018 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies, Volume 1 (Long Papers)}, pp.\  252--262, 2018.
+
+\bibitem[Koh \& Liang(2017)Koh and Liang]{koh2017understanding}
+Pang~Wei Koh and Percy Liang.
+\newblock Understanding black-box predictions via influence functions.
+\newblock In \emph{International conference on machine learning}, pp.\
+  1885--1894. PMLR, 2017.
+
+\bibitem[Lang et~al.(2024)Lang, Sontag, and Vijayaraghavan]{lang2024theory}
+Hunter Lang, David Sontag, and Aravindan Vijayaraghavan.
+\newblock Theoretical analysis of weak-to-strong generalization, 2024.
+\newblock URL \url{https://arxiv.org/abs/2405.16043}.
+
+\bibitem[Lattimore \& Szepesv{\'a}ri(2020)Lattimore and
+  Szepesv{\'a}ri]{lattimore2020bandit}
+Tor Lattimore and Csaba Szepesv{\'a}ri.
+\newblock \emph{Bandit algorithms}.
+\newblock Cambridge University Press, 2020.
+
+\bibitem[Lee(2013)]{lee2013pseudo}
+Dong-Hyun Lee.
+\newblock Pseudo-label: The simple and efficient semi-supervised learning
+  method for deep neural networks.
+\newblock In \emph{ICML Workshop on Challenges in Representation Learning},
+  2013.
+
+\bibitem[Li et~al.(2024)Li, Fang, Smyrnis, Ivgi, Jordan, Gadre, Bansal, Guha,
+  Keh, Arora, et~al.]{li2024datacomp}
+Jeffrey Li, Alex Fang, Georgios Smyrnis, Maor Ivgi, Matt Jordan, Samir Gadre,
+  Hritik Bansal, Etash Guha, Sedrick Keh, Kushal Arora, et~al.
+\newblock Datacomp-lm: In search of the next generation of training sets for
+  language models.
+\newblock \emph{arXiv preprint arXiv:2406.11794}, 2024.
+
+\bibitem[Ling et~al.(2009)Ling, Du, and Zhou]{Ling09}
+Charles~X. Ling, Jun Du, and Zhi-Hua Zhou.
+\newblock When does co-training work in real data?
+\newblock In \emph{Proceedings of the Pacific-Asia Conference on Knowledge
+  Discovery and Data Mining (PAKDD) 2009}, 2009.
+
+\bibitem[Matiisen et~al.(2020)Matiisen, Oliver, Cohen, and
+  Schulman]{MatiisenStudentTeacher20}
+Tambet Matiisen, Avital Oliver, Taco Cohen, and John Schulman.
+\newblock Teacher–student curriculum learning.
+\newblock \emph{IEEE Transactions on Neural Networks and Learning Systems},
+  2020.
+
+\bibitem[Naji(2012)]{tweet2019naacl}
+Ibrahim Naji.
+\newblock {TSATC: Twitter Sentiment Analysis Training Corpus}.
+\newblock In \emph{thinknook}, 2012.
+
+\bibitem[Natarajan et~al.(2013)Natarajan, Dhillon, Ravikumar, and
+  Tewari]{natarajan2013learning}
+Nagarajan Natarajan, Inderjit~S Dhillon, Pradeep~K Ravikumar, and Ambuj Tewari.
+\newblock Learning with noisy labels.
+\newblock \emph{Advances in neural information processing systems}, 26, 2013.
+
+\bibitem[Nie et~al.(2020)Nie, Williams, Dinan, Bansal, Weston, and
+  Kiela]{nie2019anli}
+Yixin Nie, Adina Williams, Emily Dinan, Mohit Bansal, Jason Weston, and Douwe
+  Kiela.
+\newblock Adversarial nli: A new benchmark for natural language understanding.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the Association
+  for Computational Linguistics}. Association for Computational Linguistics,
+  2020.
+
+\bibitem[Ouali et~al.(2020)Ouali, Hudelot, and Tami]{ouali2020overview}
+Yassine Ouali, C{\'e}line Hudelot, and Myriam Tami.
+\newblock An overview of deep semi-supervised learning.
+\newblock \emph{arXiv preprint arXiv:2006.05278}, 2020.
+
+\bibitem[Paccagnan et~al.(2024)Paccagnan, Campi, and Garatti]{paccagnan2024p2l}
+Dario Paccagnan, Marco~C. Campi, and Simone Garatti.
+\newblock The pick-to-learn algorithm: empowering compression for tight
+  generalization bounds and improved post-training performance.
+\newblock NIPS '23. Curran Associates Inc., 2024.
+
+\bibitem[Pilehvar \& Camacho-Collados(2019)Pilehvar and
+  Camacho-Collados]{pilehvar2019wic}
+Mohammad~Taher Pilehvar and Jose Camacho-Collados.
+\newblock Wic: the word-in-context dataset for evaluating context-sensitive
+  meaning representations.
+\newblock In \emph{Proceedings of the 2019 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies, Volume 1 (Long and Short Papers)}, pp.\  1267--1273, 2019.
+
+\bibitem[Ratner et~al.(2016)Ratner, Sa, Wu, Selsam, and R\'{e}]{Ratner16}
+A.~J. Ratner, Christopher M.~De Sa, Sen Wu, Daniel Selsam, and C.~R\'{e}.
+\newblock Data programming: Creating large training sets, quickly.
+\newblock In \emph{Proceedings of the 29th Conference on Neural Information
+  Processing Systems (NIPS 2016)}, Barcelona, Spain, 2016.
+
+\bibitem[Ratner et~al.(2018)Ratner, Bach, Ehrenberg, Fries, Wu, and
+  R\'{e}]{Ratner18}
+Alexander Ratner, Stephen~H. Bach, Henry Ehrenberg, Jason Fries, Sen Wu, and
+  Christopher R\'{e}.
+\newblock Snorkel: Rapid training data creation with weak supervision.
+\newblock In \emph{Proceedings of the 44th International Conference on Very
+  Large Data Bases (VLDB)}, Rio de Janeiro, Brazil, 2018.
+
+\bibitem[Rogers et~al.(2020)Rogers, Kovaleva, Downey, and
+  Rumshisky]{RogersKDR20quali}
+Anna Rogers, Olga Kovaleva, Matthew Downey, and Anna Rumshisky.
+\newblock Getting closer to {AI} complete question answering: {A} set of
+  prerequisite real tasks.
+\newblock In \emph{The Thirty-Fourth {AAAI} Conference on Artificial
+  Intelligence, {AAAI} 2020, The Thirty-Second Innovative Applications of
+  Artificial Intelligence Conference, {IAAI} 2020, The Tenth {AAAI} Symposium
+  on Educational Advances in Artificial Intelligence, {EAAI} 2020, New York,
+  NY, USA, February 7-12, 2020}, pp.\  8722--8731. {AAAI} Press, 2020.
+\newblock URL \url{https://aaai.org/ojs/index.php/AAAI/article/view/6398}.
+
+\bibitem[Sap et~al.(2019)Sap, Rashkin, Chen, Le~Bras, and
+  Choi]{sap2019socialiqa}
+Maarten Sap, Hannah Rashkin, Derek Chen, Ronan Le~Bras, and Yejin Choi.
+\newblock Social iqa: Commonsense reasoning about social interactions.
+\newblock In \emph{Proceedings of the 2019 Conference on Empirical Methods in
+  Natural Language Processing and the 9th International Joint Conference on
+  Natural Language Processing (EMNLP-IJCNLP)}, pp.\  4463--4473, 2019.
+
+\bibitem[Scudder(1965)]{ScudderOld}
+H.~Scudder.
+\newblock Probability of error of some adaptive pattern-recognition machines.
+\newblock \emph{IEEE Transactions on Information Theory}, 1965.
+
+\bibitem[Seedat et~al.(2024)Seedat, Imrie, and van~der
+  Schaar]{seedat2024dissecting_diffeval3}
+Nabeel Seedat, Fergus Imrie, and Mihaela van~der Schaar.
+\newblock Dissecting sample hardness: A fine-grained analysis of hardness
+  characterization methods for data-centric ai.
+\newblock \emph{arXiv preprint arXiv:2403.04551}, 2024.
+
+\bibitem[Sen \& Srivastava(1975)Sen and Srivastava]{sen1975binseg}
+Ashish Sen and Muni~S Srivastava.
+\newblock On tests for detecting change in mean.
+\newblock \emph{The Annals of statistics}, pp.\  98--108, 1975.
+
+\bibitem[Shin et~al.(2022)Shin, Li, Vishwakarma, Roberts, and
+  Sala]{shin2022universalizing}
+Changho Shin, Winfred Li, Harit Vishwakarma, Nicholas~Carl Roberts, and
+  Frederic Sala.
+\newblock Universalizing weak supervision.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Socher et~al.(2013)Socher, Perelygin, Wu, Chuang, Manning, Ng, and
+  Potts]{socher-etal-2013-sst2}
+Richard Socher, Alex Perelygin, Jean Wu, Jason Chuang, Christopher~D. Manning,
+  Andrew Ng, and Christopher Potts.
+\newblock Recursive deep models for semantic compositionality over a sentiment
+  treebank.
+\newblock In \emph{Proceedings of the 2013 Conference on Empirical Methods in
+  Natural Language Processing}, pp.\  1631--1642, Seattle, Washington, USA,
+  October 2013. Association for Computational Linguistics.
+\newblock URL \url{https://www.aclweb.org/anthology/D13-1170}.
+
+\bibitem[Somerstep et~al.(2024)Somerstep, Polo, Banerjee, Ritov, Yurochkin, and
+  Sun]{somerstep2024statisticalw2s}
+Seamus Somerstep, Felipe~Maia Polo, Moulinath Banerjee, Ya'acov Ritov, Mikhail
+  Yurochkin, and Yuekai Sun.
+\newblock A statistical framework for weak-to-strong generalization.
+\newblock \emph{arXiv preprint arXiv:2405.16236}, 2024.
+
+\bibitem[Sun et~al.(2019)Sun, Yu, Chen, Yu, Choi, and Cardie]{sun2019dream}
+Kai Sun, Dian Yu, Jianshu Chen, Dong Yu, Yejin Choi, and Claire Cardie.
+\newblock Dream: A challenge data set and models for dialogue-based reading
+  comprehension.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  7:\penalty0 217--231, 2019.
+
+\bibitem[Sun et~al.(2024)Sun, Yu, Shen, Liu, Yang, Welleck, and
+  Gan]{sun2024easy}
+Zhiqing Sun, Longhui Yu, Yikang Shen, Weiyang Liu, Yiming Yang, Sean Welleck,
+  and Chuang Gan.
+\newblock Easy-to-hard generalization: Scalable alignment beyond human
+  supervision.
+\newblock \emph{arXiv preprint arXiv:2403.09472}, 2024.
+
+\bibitem[Tafjord et~al.("2019")Tafjord, Gardner, Lin, and Clark]{quartz}
+Oyvind Tafjord, Matt Gardner, Kevin Lin, and Peter Clark.
+\newblock "quartz: An open-domain dataset of qualitative relationship
+  questions".
+\newblock "2019".
+
+\bibitem[Truong et~al.(2020)Truong, Oudre, and Vayatis]{truong2020ruptures}
+Charles Truong, Laurent Oudre, and Nicolas Vayatis.
+\newblock Selective review of offline change point detection methods.
+\newblock \emph{Signal Processing}, 167:\penalty0 107299, 2020.
+
+\bibitem[Wainwright(2019)]{wainwright2019high}
+Martin~J Wainwright.
+\newblock \emph{High-dimensional statistics: A non-asymptotic viewpoint},
+  volume~48.
+\newblock Cambridge university press, 2019.
+
+\bibitem[Warstadt et~al.(2018)Warstadt, Singh, and Bowman]{warstadt2018cola}
+Alex Warstadt, Amanpreet Singh, and Samuel~R Bowman.
+\newblock Neural network acceptability judgments.
+\newblock \emph{arXiv preprint arXiv:1805.12471}, 2018.
+
+\bibitem[Wei et~al.(2022)Wei, Shen, Chen, and Ma]{wei2022theoretical}
+Colin Wei, Kendrick Shen, Yining Chen, and Tengyu Ma.
+\newblock Theoretical analysis of self-training with deep networks on unlabeled
+  data.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Welbl et~al.(2017)Welbl, Liu, and Gardner]{welbl2017sciq}
+Johannes Welbl, Nelson~F Liu, and Matt Gardner.
+\newblock Crowdsourcing multiple choice science questions.
+\newblock In \emph{Proceedings of the 3rd Workshop on Noisy User-generated
+  Text}, pp.\  94--106, 2017.
+
+\bibitem[Wettig et~al.(2024)Wettig, Gupta, Malik, and Chen]{wettig2024qurating}
+Alexander Wettig, Aatmik Gupta, Saumya Malik, and Danqi Chen.
+\newblock Qurating: Selecting high-quality data for training language models.
+\newblock \emph{arXiv preprint arXiv:2402.09739}, 2024.
+
+\bibitem[Xia et~al.(2024)Xia, Malladi, Gururangan, Arora, and Chen]{xialess}
+Mengzhou Xia, Sadhika Malladi, Suchin Gururangan, Sanjeev Arora, and Danqi
+  Chen.
+\newblock Less: Selecting influential data for targeted instruction tuning.
+\newblock In \emph{Forty-first International Conference on Machine Learning},
+  2024.
+
+\bibitem[Xie et~al.(2023)Xie, Santurkar, Ma, and
+  Liang]{xie2023importanceresample}
+Sang~Michael Xie, Shibani Santurkar, Tengyu Ma, and Percy~S Liang.
+\newblock Data selection for language models via importance resampling.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  36:\penalty0 34201--34227, 2023.
+
+\bibitem[Yang et~al.(2022)Yang, Gan, Wang, Hu, Lu, Liu, and
+  Wang]{yang2021empirical}
+Zhengyuan Yang, Zhe Gan, Jianfeng Wang, Xiaowei Hu, Yumao Lu, Zicheng Liu, and
+  Lijuan Wang.
+\newblock An empirical study of gpt-3 for few-shot knowledge-based vqa.
+\newblock In \emph{AAAI}, 2022.
+
+\bibitem[Yoon et~al.(2020)Yoon, Arik, and Pfister]{yoon2020data}
+Jinsung Yoon, Sercan Arik, and Tomas Pfister.
+\newblock Data valuation using reinforcement learning.
+\newblock In \emph{International Conference on Machine Learning}, pp.\
+  10842--10851. PMLR, 2020.
+
+\bibitem[Zellers et~al.(2019)Zellers, Holtzman, Bisk, Farhadi, and
+  Choi]{zellers2019hellaswag}
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi.
+\newblock Hellaswag: Can a machine really finish your sentence?
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association
+  for Computational Linguistics}, pp.\  4791--4800, 2019.
+
+\bibitem[Zhang et~al.(2021)Zhang, Yu, Li, Wang, Yang, Yang, and
+  Ratner]{zhang2021wrench}
+Jieyu Zhang, Yue Yu, Yinghao Li, Yujing Wang, Yaming Yang, Mao Yang, and
+  Alexander Ratner.
+\newblock Wrench: A comprehensive benchmark for weak supervision.
+\newblock \emph{arXiv preprint arXiv:2109.11377}, 2021.
+
+\bibitem[Zhang et~al.(2015)Zhang, Zhao, and LeCun]{zhang2015amazonpolarity}
+Xiang Zhang, Junbo Zhao, and Yann LeCun.
+\newblock Character-level convolutional networks for text classification.
+\newblock \emph{Advances in neural information processing systems}, 28, 2015.
+
+\bibitem[Zhang et~al.(2019)Zhang, Baldridge, and He]{paws2019naacl}
+Yuan Zhang, Jason Baldridge, and Luheng He.
+\newblock {PAWS: Paraphrase Adversaries from Word Scrambling}.
+\newblock In \emph{Proc. of NAACL}, 2019.
+
+\bibitem[Zhu \& Goldberg(2022)Zhu and Goldberg]{zhu2022introduction}
+Xiaojin Zhu and Andrew~B Goldberg.
+\newblock \emph{Introduction to semi-supervised learning}.
+\newblock Springer Nature, 2022.
+
+\end{thebibliography}

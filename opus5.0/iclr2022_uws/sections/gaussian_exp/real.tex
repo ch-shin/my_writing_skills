@@ -1,0 +1,79 @@
+%\subsubsection{Real Data Experiment}
+We apply universal WS to regression, expecting that more LFs yield increasingly high-quality pseudolabels that eventually match fully-supervised baselines.% We expect that \eqref{eq:mvdef} (here, the arithmetic mean) rule~\eqref{eq:continf}.
+
+\noindent {\bf Approach, Datasets, Labeling Functions, End Model, Results}
+We use Algorithm~\ref{alg:overall} with the continuous triplets approach~\ref{alg:continuous}, and the Gaussian simplification for inference. As before, we compare against fully-supervised models trained on a fraction of the true labels (20\%, 50\%, and so on) and against MV \eqref{eq:mvdef}.
+%
+We use the Movies rating dataset, with the label being the average TMDb review score across users, and the BGG dataset, with the label being the average board game rating, splitting 75\% for training and 25\% for test. The real-world LFs are the other movie ratings in the movies dataset; Appendix \ref{appendix:extended-experimental-details} describes the synthetic LF generation procedure.%, we used the conditional distribution $\Lambda | Y$ to generate samples of $\Lambda$. Specifically, where $\Lambda | Y \sim \mathcal{N}(\bar{\mu}, \bar{\Sigma})$, where $\bar{\mu}=\Sigma_{\Lambda Y}\Sigma^{-1}_{Y}y$ and $\bar{\Sigma}=\Sigma_{\Lambda}-\Sigma_{\Lambda Y}\Sigma^{-1}_{Y}\Sigma_{Y\Lambda}$, from the assumption $(\Lambda, Y) \sim \mathcal{N}(0, \Sigma)$. 
+ The end model is gradient boosting \citep{friedman2001greedy}, and the metric is MSE.
+% \paragraph{Weak Label Generation}
+% As in the synthetic setup, we assumed a normal relationship between $\Lambda \in \mathbb{R}^m$ and $Y \in \mathbb{R}$, and sampled weak labels from $$ \Lambda | Y \sim \mathcal{N}(\bar{\mu}, \bar{\Sigma}),$$ where $\bar{\mu} = \Sigma_{\Lambda Y} \Sigma_{Y}^{-1} y$ and $\bar{\Sigma} = \Sigma_\Lambda - \Sigma_{\Lambda Y} \Sigma_Y^{-1} \Sigma_{Y \Lambda}$. The only difference is that we used the empirical mean, variance of Y (the average rating) instead of predetermined population parameters.
+%\paragraph{Results}
+% \begin{figure}
+% 	\centering
+% 	\subfigure [Movies dataset]{
+% \includegraphics[width=0.35\textwidth]{figures/real/movies-regression-realData-syntheticLFs.pdf}}
+% \subfigure[BoardGameGeek dataset]{\includegraphics[width=0.35\textwidth]{figures/real/boardgames-regression-realData-syntheticLFs.pdf}}
+% \vspace{-4mm}
+% \caption{End model performance with regression LFs (Left: Movies dataset, Right: BGG Dataset). Results from training a model on pseudolabels are compared to fully-supervised baselines on varying proportions of the dataset. Baseline is the averaging of weak labels. Metric is (MSE); lower is better.}
+% \label{fig:regression-real}
+% \end{figure}
+
+
+% \begin{table}
+% \small
+% \begin{center}
+% \begin{tabular}{|c c|c c|}
+%  \hline
+%  Setting &  MSE (mean $\pm$ std) & Setting &  MSE (mean $\pm$ std) \\ [0.5ex] 
+%  \hline\hline
+%  Fully supervised (10\%)  & 0.3357 $\pm$ 0.0180 & \cellcolor{gray!10} WS (One LF, IMDb score) & \cellcolor{gray!10} 0.2990 $\pm$ 0.0014 \\ 
+%  Fully supervised (25\%)  & 0.2705 $\pm$ 0.0147 & \cellcolor{gray!10} WS (One LF, Movie Lens score) & \cellcolor{gray!10} 0.2690 $\pm$ 0.0004  \\ 
+%  Fully supervised (50\%)  & 0.2399 $\pm$ 0.0072 &
+%  \cellcolor{gray!10} WS (One LF, Rotten Tomatoes score) & \cellcolor{gray!10} 0.4272 $\pm$ 0.0007 \\
+%  Fully supervised (100\%) & 0.2106 $\pm$ 0.0006 & \cellcolor{gray!25} WS (3 LFs, MV \eqref{eq:mvdef}) & \cellcolor{gray!25}0.2754 $\pm$ 0.0012  \\
+%  & & \cellcolor{gray!25} WS (3 LFs, Ours) & \cellcolor{gray!25} 0.2451 $\pm$ 0.0002 \\
+%  \hline
+% \end{tabular}
+% \caption{
+% Regression performance with real LFs on the movies dataset. Our method yields performance similar with fully supervised model with 50\% data, while outperforming the MV baseline.% shows worse performance than indivudal LF best. The size of full training set is 2439.
+% }
+% \label{table:real_lf_movies_regression}
+% \end{center}
+% \end{table}
+
+Figure \ref{fig:regression-real} (Appendix) compares end model performance under WS against fully supervised training on the movie and board game review datasets, and Figure~\ref{fig:regression-param} reports parameter estimation error. As expected, parameter estimation error falls with the amount of available data, and our label estimator is consistent while majority vote is not. Table \ref{table:real_lf_movies} also reports results with real LFs on movies: MV performs worse than the best individual LF (MovieLens score), while our label model achieves lower MSE than that LF, matching fully supervised learning with 50\% of the training data.
+
+%As expected, the performance of end model with weak supervision improves as the number of LFs is increased. Remarkably, for over six LFs, the performance with weak supervision is comparable to the fully supervised model with 100\% of the data. We also 
+%
+
+
+
+%Even with as few as three LFs, the end model shows a comparable performance to the fully supervised model trained with 50\% of training dataset.
+
+% Figure \ref{fig:regression-synthetic-samples} reports results on synthetic data measuring estimation error for $Y$. No end model was used; we report the output of the inference procedure \eqref{eq:continf} compared to the naive averaging baseline.
+% As expected, estimation improves as the number of samples  (left) and LFs (right) increase. Similar trends hold for parameter estimation error (appendix). As anticipated, due to the difference in LF accuracy, the naive averaging baseline overweights bad LFs and is significantly worse than our approach.
+
+
+% Figure \ref{fig:regression-synthetic-samples} reports results on synthetic data capturing label model estimation error for the accuracy and correlation parameters ($\mu, \sigma$) and for directly estimating the label $Y$. As expected, estimation improves as the number of samples increases. The top-right plot is particularly intuitive: here, our improved inference procedure vastly improves over naive averaging---but only after accessing sufficiently many samples to estimate the label model itself. On the bottom, we observe, as expected, that label estimation significantly improves with access to more labels.
+
+%In Figure \ref{fig:regression-synthetic-num_LFs}, we can observe how the number of labeling functions affect the accuracy of parameter estimations. As expected, it shows the parameter estimations become more accurate as the number of labeling functions grows. Also, the true label estimation with the aggregated weak labels shows better performance as more labeling functions are involved. Particularly, triplet method shows better performance than simple mean estimation as the number of labeling functions grows.
+
+% \begin{figure}
+%   \centering
+%   \subfigure[Number of samples]{
+%   \includegraphics[width=0.48\textwidth]{figures/synthetics/regression_synthetic_samples.pdf}
+%   }
+%   \subfigure[Number of labeling functions]{
+%       \includegraphics[width=0.48\textwidth]{figures/synthetics/regression_synthetic_numLFs.pdf}\
+%   }
+%   \caption{Regression from pseudolabels on synthetic data. We report prediction error for label $Y$. Number of samples varied (left) and number of LFs varied (right).} %The number of label functions was fixed as 8. Shades are given by $\pm$1 standard deviation}
+%   \label{fig:regression-synthetic-samples}
+% \end{figure}
+
+% \begin{figure}
+%   \centering
+%   \includegraphics[width=0.9\textwidth]{figures/synthetics/regression-synthetic-numLFs.pdf}
+%   \caption{$\mu, \Sigma$, Y estimations errors depending on the number of \textbf{the label functions}. The number of sample was fixed as 10000. Shades are given by $\pm$1 standard deviation.}
+%   \label{fig:regression-synthetic-num_LFs}
+% \end{figure}

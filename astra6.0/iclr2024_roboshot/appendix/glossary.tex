@@ -1,0 +1,39 @@
+\section{Glossary} \label{appendix:glossary}
+\label{sec:gloss}
+The glossary is given in Table~\ref{table:glossary}.
+\begin{table*}[h]
+\centering
+\begin{tabular}{l l}
+\toprule
+Symbol & Definition \\
+\midrule
+$x$ & input vector \\
+$X$ & embedding matrix \\
+$X_{proj}$ & $\SYSNAME$ projected embedding matrix \\
+$y$, $\hat{y}$ & class label, prediction \\
+$c^i$ & embedding of class $i$ \\
+$z_1, \ldots, z_k$ & The concept vectors consisting of orthonormal vectors \\
+$v^i, u^j$ & insight representations \\
+$\alpha_{j}$ & The coefficient of input $x$ with respect to the concept $z_j$ (before $\SYSNAME$)\\
+$A_{j}$ & The coefficient of transformed input $\hat{x}$ with respect to the concept $z_j$ (after $\SYSNAME$)\\
+$\beta_{i, j}$ &  The coefficient of $j$-th class embedding with respect to the concept $z_i$ \\
+$\gamma_{i, j}$ &  The coefficient of $j$-th insight vector with respect to the concept $z_i$ \\
+$S$ & the number of harmful concepts \\
+$R$ & the number of helpful concepts \\
+$B$ & the number of benign concepts \\
+$g$ & text encoder to get embeddings \\
+$s^i$ & text string for insight vectors \\
+$\sigma_{\text{benign}}, \sigma_{\text{insight}}$ & noise rates in the coefficients of benign/insight concepts \\
+
+
+
+% \multirow{2}{*}{$\lambda^{j}_{k}$} & Noisy labels of labeling function $j$ from group $k$. If it is used with input (e.g. $\lambda^{j}_{k}(x)$), \\
+% & it denotes labeling function $j$ from group $k$ such that its outputs are noisy labels\\
+
+\toprule
+\end{tabular}
+\caption{
+	Glossary of variables and symbols used in this paper.
+}
+\label{table:glossary}
+\end{table*}
