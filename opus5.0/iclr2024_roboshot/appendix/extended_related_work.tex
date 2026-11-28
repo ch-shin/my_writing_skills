@@ -1,8 +1,0 @@
-\section{Extended Related Work}
-\label{sec:extended_related_work}
-\textbf{Using language to improve visual tasks.} Many works use language to improve performance on vision tasks \cite{CLIP_base, frome2013devise, le2020using}. Most relevant are those focused on robustness, such as \citet{spurious_finetune_1}, which uses text descriptions of spurious attributes in a fine-tuning loss. We instead use textual concepts to improve zero-shot robustness without fine-tuning. Other zero-shot works target accuracy: \citet{novack2023chils} raises zero-shot accuracy by expanding classes into subclasses (dog into labrador and golden retriever, say) and mapping the prediction back to the superclass.
-%
-Closest to our work are \citet{menon2022visual} and \citet{maniparambil2023enhancing}, which generate class descriptors with GPT-3 and then ground CLIP prediction scores by additively decomposing the scores of prompts with those descriptors. This also requires no fine-tuning, but it grounds predictions through prompting with class descriptors, whereas we remove harmful concepts and boost helpful ones in the embedding space, which improves robustness on difficult slices.
-
-
-\textbf{Language models as priors.} Our work rests on the observation that language models contain information usable as a prior for other tasks. \citet{kiciman2023causal} finds that LLMs perform causal reasoning tasks well, substantially outperforming existing methods. \citet{choi2022lmpriors} prompts LLMs for task-specific priors, improving feature selection, reinforcement learning, and causal discovery. We share the spirit of these approaches, using the insights embedded in language models to improve zero-shot robustness.
